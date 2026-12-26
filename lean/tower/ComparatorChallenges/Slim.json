@@ -10,7 +10,8 @@
     "SedenionPG32.CD.Ratio.row_stability",
     "SedenionPG32.CD.Ratio.row_excess",
     "SedenionPG32.CD.Ratio.equality_iff",
-    "SedenionPG32.CD.Ratio.attained"
+    "SedenionPG32.CD.Ratio.attained",
+    "SedenionPG32.CD.Ratio.spanning_iff"
   ],
   "definition_names": [],
   "permitted_axioms": [],

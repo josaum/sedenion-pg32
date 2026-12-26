@@ -21,7 +21,7 @@ ADAPTIVE = ["cube_law", "cycle_gap", "threshold", "exact_plan", "planned_iq"]
 
 RATIO = ["bounds", "through_64", "violation", "intervals", "replication", "constant_iff", "asymptotic_iff", "strong_square", "fractional", "fano_game", "violation_budget"]
 
-SLIM = ["row_criterion", "row_density", "tailored_bound", "critical_shape", "row_ratio", "row_stability", "row_excess", "equality_iff", "attained"]
+SLIM = ["row_criterion", "row_density", "tailored_bound", "critical_shape", "row_ratio", "row_stability", "row_excess", "equality_iff", "attained", "spanning_iff"]
 
 def require(condition, msg):
     if not condition:
@@ -71,7 +71,7 @@ def main():
                          definition_names=[], permitted_axioms=[], enable_nanoda=False),
             "Unreviewed change in the two-label contract")
     thin = (C/"Slim.lean").read_text()
-    require(re.findall(r"^import (.+)$", thin, re.M) == ["SedenionPG32.CDSharpRows"],
+    require(re.findall(r"^import (.+)$", thin, re.M) == ["SedenionPG32.CDRigiditySeven"],
             "Two-label reference must stop before SlimResults")
     require(re.findall(r"^theorem (\w+)", thin, re.M) == SLIM,
             "Unexpected two-label reference declarations")
@@ -92,7 +92,7 @@ def main():
                                  ("check_adaptive.py","adaptive"),("check_slim.py","slim")]:
             actual = json.loads(run(sys.executable,script))
             require(actual==json.loads((ROOT/"evidence"/(basename+".json")).read_text()),script)
-        print("Reference imports, 34 targets, masks, orbits, seeds, IQ and adaptive controls OK", flush=True)
+        print("Reference imports, 35 targets, masks, orbits, seeds, IQ and adaptive controls OK", flush=True)
         for file in ["lakefile.toml","lake-manifest.json","lean-toolchain"]:
             shutil.copyfile(ROOT/file,d/file)
         for p in (ROOT/"SedenionPG32").glob("*.lean"):
@@ -138,12 +138,12 @@ def main():
             print(test.stdout)
             raise RuntimeError("The reversed sublinear criterion must fail on statement mismatch")
         print("Ratio negative control OK. Comparator rejected the reversed sublinear criterion.")
-        swapped = thin.replace("3*n = 4*m ↔ ∃ r, m = 3*r ∧ Copies S r",
-                               "(∃ r, m = 3*r ∧ Copies S r) ↔ 3*n = 4*m", 1)
-        swapped = swapped.replace("exactCases h t a", "(exactCases h t a).symm", 1)
+        swapped = thin.replace("3*n = 4*m ↔ ∃ r, Spanning S r",
+                               "(∃ r, Spanning S r) ↔ 3*n = 4*m", 1)
+        swapped = swapped.replace("spanningIff h t a", "(spanningIff h t a).symm", 1)
         require(swapped != thin, "The equality mutation did not apply")
         (d/"ComparatorChallenges"/"Reverse.lean").write_text(swapped)
-        target = rows[SLIM.index("equality_iff")]
+        target = rows[SLIM.index("spanning_iff")]
         slim.update(challenge_module="ComparatorChallenges.Reverse", theorem_names=[target])
         (d/"Reverse.json").write_text(json.dumps(slim))
         test = subprocess.run(["lake", "env", "comparator", "Reverse.json"], cwd=d,

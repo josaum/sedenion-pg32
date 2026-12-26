@@ -1,4 +1,4 @@
-import SedenionPG32.CDSharpRows
+import SedenionPG32.CDRigiditySeven
 
 set_option backward.isDefEq.respectTransparency false
 namespace SedenionPG32.CD.Ratio
@@ -42,5 +42,9 @@ theorem equality_iff (h : TwoRows k S) (t : Minimum S n) (a : Maximum S m) :
 theorem attained (r : Nat) :
     TwoRows (2+r) (demand r) ∧ Minimum (demand r) (4*2^r) ∧ Maximum (demand r) (3*2^r) :=
   thinSharp r
+
+theorem spanning_iff (h : TwoRows k S) (t : Minimum S n) (a : Maximum S m) :
+    3*n = 4*m ↔ ∃ r, Spanning S r :=
+  spanningIff h t a
 
 end SedenionPG32.CD.Ratio

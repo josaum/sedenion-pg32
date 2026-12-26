@@ -55,6 +55,46 @@ def contains_ring(mask):
     return any(ring(mask ^ (1 << i)) for i in bits(mask))
 
 
+def equality_test(k, axes):
+    """Recognize equality without computing an optimum. Reject out-of-domain input."""
+    if not isinstance(k, int) or k < 0:
+        raise ValueError("stage must be a natural number")
+    rows = {}
+    vertices = set(axes)
+    for v in vertices:
+        if not isinstance(v, int) or not 0 <= v < 8 << k or v % 8 == 0:
+            raise ValueError("each axis needs a nonzero low label in the given dimension")
+        row = rows.setdefault(v >> 3, [])
+        row.append(v)
+        if len(row) > 2:
+            raise ValueError("at most two axes per row")
+    if len(vertices) % 7:
+        return False
+    seen = set()
+    for start in vertices:
+        if start in seen:
+            continue
+        count = 0
+        stack = [start]
+        while stack:
+            v = stack.pop()
+            if v in seen:
+                continue
+            seen.add(v)
+            count += 1
+            neighbors = [w for w in rows[v >> 3] if v != w]
+            for i in range(k):
+                w = v ^ (8 << i)
+                if w in vertices:
+                    neighbors.append(w)
+            if len(neighbors) != 2:
+                return False
+            stack.extend(neighbors)
+        if count != 7:
+            return False
+    return True
+
+
 def verify():
     pairs = list(itertools.combinations(range(7), 2))
     masks = (3, 14, 22, 25, 29, 37, 42, 45, 49, 54, 58)
@@ -70,13 +110,25 @@ def verify():
         r = int(contains_ring(mask))  # At most 8 vertices, so at most one copy.
         assert 3*n <= 4*m and 3*r <= m and 10*n <= 13*m+r
         assert (3*n == 4*m) == (not mask or (m == 3 and r == 1))
+        assert (3*n == 4*m) == equality_test(2, bits(mask))
         cycles += r
         matches += bool(mask and 3*n == 4*m)
         if not r and n*best[1] > m*best[0]:
             best = n, m
         tally[f"{n},{m}"] += 1
     assert sum(tally.values()) == 29**4
-    return dict(dimension=32, incl_empty=sum(tally.values()), by_theta_alpha=dict(tally),
+    seed = [1, 2, 10, 26, 27, 19, 17]
+    for depth in range(9):
+        axes = [32*t + v + 3*(t.bit_count() % 2) for t in range(1 << depth) for v in seed]
+        assert equality_test(2 + depth, axes)
+        assert not equality_test(2 + depth, axes + [12])
+    for bad in [[0], [8], [1, 2, 3], [-1], [33]]:
+        try:
+            equality_test(2, bad)
+        except ValueError:
+            continue
+        raise AssertionError("out-of-domain axes accepted")
+    return dict(equality_test_max_dimension=8192, dimension=32, incl_empty=sum(tally.values()), by_theta_alpha=dict(tally),
                 nonempty_equality=matches, with_induced_C7=cycles, best_without_C7=list(best),
                 cut_separations=counts)
 

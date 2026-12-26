@@ -35,6 +35,7 @@
     6
   ],
   "dimension": 32,
+  "equality_test_max_dimension": 8192,
   "incl_empty": 707281,
   "nonempty_equality": 840,
   "with_induced_C7": 5040

@@ -701,6 +701,11 @@ import SedenionPG32.SlimResults
 #print axioms SedenionPG32.CD.vertical_base
 #print axioms SedenionPG32.CD.vertical_side
 #print axioms SedenionPG32.CD.vertical_top
+#print axioms SedenionPG32.CD.Ratio.bypass
+#print axioms SedenionPG32.CD.Ratio.bypassFacts
+#print axioms SedenionPG32.CD.Ratio.bypassAt
+#print axioms SedenionPG32.CD.Ratio.Spanning
+#print axioms SedenionPG32.CD.Ratio.fill
 #print axioms SedenionPG32.CD.Ratio.AtMost
 #print axioms SedenionPG32.CD.Ratio.Fits
 #print axioms SedenionPG32.CD.Ratio.Drop
@@ -930,6 +935,9 @@ import SedenionPG32.SlimResults
 #print axioms SedenionPG32.CD.Symmetry.rigidity
 #print axioms SedenionPG32.CD.Symmetry.faithful
 #print axioms SedenionPG32.CD.Symmetry.orbit
+#print axioms SedenionPG32.CD.Ratio.tripleCode
+#print axioms SedenionPG32.CD.Ratio.spanningBound
+#print axioms SedenionPG32.CD.Ratio.spanningIff
 #print axioms SedenionPG32.CD.Ratio.star
 #print axioms SedenionPG32.CD.Ratio.twoLayers
 #print axioms SedenionPG32.CD.Ratio.robust32
@@ -1224,6 +1232,7 @@ import SedenionPG32.SlimResults
 #print axioms SedenionPG32.CD.Ratio.row_excess
 #print axioms SedenionPG32.CD.Ratio.equality_iff
 #print axioms SedenionPG32.CD.Ratio.attained
+#print axioms SedenionPG32.CD.Ratio.spanning_iff
 #print axioms SedenionPG32.CD.Sparse.Action.Pred
 #print axioms SedenionPG32.CD.Sparse.Action.Sends
 #print axioms SedenionPG32.CD.Sparse.Action.Orbit

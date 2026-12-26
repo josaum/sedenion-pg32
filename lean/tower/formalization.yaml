@@ -218,6 +218,11 @@ status:
     file: SedenionPG32/SlimResults.lean
     sorry_count: 0
     axioms: []
+  - comparator_config: ComparatorChallenges/Slim.json
+    declaration: SedenionPG32.CD.Ratio.spanning_iff
+    file: SedenionPG32/SlimResults.lean
+    sorry_count: 0
+    axioms: []
 automation:
   methods:
   - method: agent
