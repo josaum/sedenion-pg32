@@ -196,6 +196,8 @@ import SedenionPG32.RatioResults
 #print axioms SedenionPG32.CD.punctured
 #print axioms SedenionPG32.CD.blocks
 #print axioms SedenionPG32.CD.count_blocks
+#print axioms SedenionPG32.CD.Ratio.ledger
+#print axioms SedenionPG32.CD.Ratio.exposure
 #print axioms SedenionPG32.CD.Ratio.payoff
 #print axioms SedenionPG32.CD.Ratio.off
 #print axioms SedenionPG32.CD.Ratio.matrixSum
@@ -1064,6 +1066,7 @@ import SedenionPG32.RatioResults
 #print axioms SedenionPG32.CD.Ratio.strong_square
 #print axioms SedenionPG32.CD.Ratio.fractional
 #print axioms SedenionPG32.CD.Ratio.fano_game
+#print axioms SedenionPG32.CD.Ratio.violation_budget
 #print axioms SedenionPG32.CD.Real.two_sided
 #print axioms SedenionPG32.CD.Universal.rigidity
 #print axioms SedenionPG32.CD.Universal.universal

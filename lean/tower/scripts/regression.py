@@ -19,7 +19,7 @@ EXPECTED = [
 
 ADAPTIVE = ["cube_law", "cycle_gap", "threshold", "exact_plan", "planned_iq"]
 
-RATIO = ["bounds", "through_64", "violation", "intervals", "replication", "constant_iff", "asymptotic_iff", "strong_square", "fractional", "fano_game"]
+RATIO = ["bounds", "through_64", "violation", "intervals", "replication", "constant_iff", "asymptotic_iff", "strong_square", "fractional", "fano_game", "violation_budget"]
 
 def require(condition, msg):
     if not condition:
@@ -58,7 +58,7 @@ def main():
                           definition_names=[], permitted_axioms=[], enable_nanoda=False),
             "Unreviewed change in the ratio contract")
     base = (C/"Ratio.lean").read_text()
-    require(re.findall(r"^import (.+)$", base, re.M) == ["SedenionPG32.CDCutGame"],
+    require(re.findall(r"^import (.+)$", base, re.M) == ["SedenionPG32.CDCredit"],
             "Ratio reference must stop before RatioResults")
     require(re.findall(r"^theorem (\w+)", base, re.M) == RATIO,
             "Unexpected ratio reference declarations")
@@ -79,7 +79,7 @@ def main():
                                  ("check_adaptive.py","adaptive")]:
             actual = json.loads(run(sys.executable,script))
             require(actual==json.loads((ROOT/"evidence"/(basename+".json")).read_text()),script)
-        print("Reference imports, 24 targets, masks, orbits, seeds, IQ and adaptive controls OK", flush=True)
+        print("Reference imports, 25 targets, masks, orbits, seeds, IQ and adaptive controls OK", flush=True)
         for file in ["lakefile.toml","lake-manifest.json","lean-toolchain"]:
             shutil.copyfile(ROOT/file,d/file)
         for p in (ROOT/"SedenionPG32").glob("*.lean"):

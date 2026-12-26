@@ -11,7 +11,8 @@
     "SedenionPG32.CD.Ratio.asymptotic_iff",
     "SedenionPG32.CD.Ratio.strong_square",
     "SedenionPG32.CD.Ratio.fractional",
-    "SedenionPG32.CD.Ratio.fano_game"
+    "SedenionPG32.CD.Ratio.fano_game",
+    "SedenionPG32.CD.Ratio.violation_budget"
   ],
   "definition_names": [],
   "permitted_axioms": [],

@@ -163,6 +163,11 @@ status:
     file: SedenionPG32/RatioResults.lean
     sorry_count: 0
     axioms: []
+  - comparator_config: ComparatorChallenges/Ratio.json
+    declaration: SedenionPG32.CD.Ratio.violation_budget
+    file: SedenionPG32/RatioResults.lean
+    sorry_count: 0
+    axioms: []
 automation:
   methods:
   - method: agent

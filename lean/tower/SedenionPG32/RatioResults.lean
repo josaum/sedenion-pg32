@@ -1,4 +1,4 @@
-import SedenionPG32.CDCutGame
+import SedenionPG32.CDCredit
 
 set_option backward.isDefEq.respectTransparency false
 namespace SedenionPG32.CD.Ratio
@@ -61,5 +61,12 @@ theorem fano_game :
       (∀ i j, i ≠ j → d ≤ earnings fs i j) → 7*d ≤ 11*fs.length) ∧
     (fanoDeck.length = 7 ∧ ∀ i j, i ≠ j → earnings fanoDeck i j = 11) :=
   ⟨fun fs d h => maximin fs d h,minimaxHit.1,minimaxHit.2⟩
+
+theorem violation_budget {k n m c : Nat} {S : V (stage k) → Prop} [DecidablePred S]
+    (t : Minimum S n) (a : Maximum S m) (f : 4*m < 3*n)
+    (h : Covered S c) (u : c ≤ width k S) :
+    ∃ r e, c+r = width k S ∧ 11*width k S + e = votes k S + 4*singles k S ∧
+      width k S + 21*r + 2*e + 7 ≤ 8*singles k S :=
+  by exact exposure t a f h u
 
 end SedenionPG32.CD.Ratio
