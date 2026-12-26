@@ -19,6 +19,8 @@ EXPECTED = [
 
 ADAPTIVE = ["cube_law", "cycle_gap", "threshold", "exact_plan", "planned_iq"]
 
+RATIO = ["bounds", "through_64", "violation", "intervals", "replication", "constant_iff", "asymptotic_iff", "strong_square", "fractional"]
+
 def require(condition, msg):
     if not condition:
         raise RuntimeError(msg)
@@ -49,6 +51,17 @@ def main():
             "Adaptive reference must stop before AdaptiveResults")
     require(re.findall(r"^theorem (\w+)", frozen, re.M) == ADAPTIVE,
             "Unexpected adaptive reference declarations")
+    ratio = json.loads((C/"Ratio.json").read_text())
+    ratios = ["SedenionPG32.CD.Ratio." + key for key in RATIO]
+    require(ratio == dict(challenge_module="ComparatorChallenges.Ratio",
+                          solution_module="SedenionPG32.RatioResults", theorem_names=ratios,
+                          definition_names=[], permitted_axioms=[], enable_nanoda=False),
+            "Unreviewed change in the ratio contract")
+    base = (C/"Ratio.lean").read_text()
+    require(re.findall(r"^import (.+)$", base, re.M) == ["SedenionPG32.CDShannon"],
+            "Ratio reference must stop before RatioResults")
+    require(re.findall(r"^theorem (\w+)", base, re.M) == RATIO,
+            "Unexpected ratio reference declarations")
     for p in ROOT.rglob("*.lean"):
         if ".lake" in p.parts:
             continue
@@ -66,7 +79,7 @@ def main():
                                  ("check_adaptive.py","adaptive")]:
             actual = json.loads(run(sys.executable,script))
             require(actual==json.loads((ROOT/"evidence"/(basename+".json")).read_text()),script)
-        print("Reference imports, fourteen targets, masks, orbits, seeds, IQ and adaptive controls OK", flush=True)
+        print("Reference imports, 23 targets, masks, orbits, seeds, IQ and adaptive controls OK", flush=True)
         for file in ["lakefile.toml","lake-manifest.json","lean-toolchain"]:
             shutil.copyfile(ROOT/file,d/file)
         for p in (ROOT/"SedenionPG32").glob("*.lean"):
@@ -98,5 +111,19 @@ def main():
             print(test.stdout)
             raise RuntimeError("The negative control must fail specifically on the swapped threshold")
         print("Adaptive negative control OK. Comparator rejected the proved threshold converse.")
+        flipped = base.replace("Sublinear a b ↔ Line a b := removeError",
+                               "Line a b ↔ Sublinear a b := removeError.symm", 1)
+        require(flipped != base, "The amplification mutation did not apply")
+        (d/"ComparatorChallenges"/"Asymptotic.lean").write_text(flipped)
+        target = ratios[RATIO.index("asymptotic_iff")]
+        ratio.update(challenge_module="ComparatorChallenges.Asymptotic", theorem_names=[target])
+        (d/"Asymptotic.json").write_text(json.dumps(ratio))
+        test = subprocess.run(["lake", "env", "comparator", "Asymptotic.json"], cwd=d,
+                              stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+        expect = "Challenge and solution theorem statement do not match: '" + target + "'"
+        if test.returncode == 0 or expect not in test.stdout:
+            print(test.stdout)
+            raise RuntimeError("The reversed sublinear criterion must fail on statement mismatch")
+        print("Ratio negative control OK. Comparator rejected the reversed sublinear criterion.")
 if __name__=="__main__":
     main()

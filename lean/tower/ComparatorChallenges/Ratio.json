@@ -1,0 +1,18 @@
+{
+  "challenge_module": "ComparatorChallenges.Ratio",
+  "solution_module": "SedenionPG32.RatioResults",
+  "theorem_names": [
+    "SedenionPG32.CD.Ratio.bounds",
+    "SedenionPG32.CD.Ratio.through_64",
+    "SedenionPG32.CD.Ratio.violation",
+    "SedenionPG32.CD.Ratio.intervals",
+    "SedenionPG32.CD.Ratio.replication",
+    "SedenionPG32.CD.Ratio.constant_iff",
+    "SedenionPG32.CD.Ratio.asymptotic_iff",
+    "SedenionPG32.CD.Ratio.strong_square",
+    "SedenionPG32.CD.Ratio.fractional"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [],
+  "enable_nanoda": false
+}

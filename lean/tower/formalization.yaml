@@ -6,7 +6,7 @@ project:
   - PG32 project contributors
   license: NOASSERTION
   description: Real ambient freedom, lifted GL(3,2) actions, sparse and closed orbits, optimal coordinate
-    covers, packing gaps, exact adaptive plans and finite real and complex measurement laws.
+    covers, quantitative packing bounds, additive amplification, the strong square of a seven-cycle, exact adaptive plans and finite real and complex measurement laws.
 sources:
 - title: Free coordinate supports in the Cayley–Dickson tower
   id: ../../preprints/Free-Supports-Cayley-Dickson/FreeSupports.pdf
@@ -111,6 +111,51 @@ status:
   - comparator_config: ComparatorChallenges/Adaptive.json
     declaration: SedenionPG32.CD.Adaptive.planned_iq
     file: SedenionPG32/AdaptiveResults.lean
+    sorry_count: 0
+    axioms: []
+  - comparator_config: ComparatorChallenges/Ratio.json
+    declaration: SedenionPG32.CD.Ratio.bounds
+    file: SedenionPG32/RatioResults.lean
+    sorry_count: 0
+    axioms: []
+  - comparator_config: ComparatorChallenges/Ratio.json
+    declaration: SedenionPG32.CD.Ratio.through_64
+    file: SedenionPG32/RatioResults.lean
+    sorry_count: 0
+    axioms: []
+  - comparator_config: ComparatorChallenges/Ratio.json
+    declaration: SedenionPG32.CD.Ratio.violation
+    file: SedenionPG32/RatioResults.lean
+    sorry_count: 0
+    axioms: []
+  - comparator_config: ComparatorChallenges/Ratio.json
+    declaration: SedenionPG32.CD.Ratio.intervals
+    file: SedenionPG32/RatioResults.lean
+    sorry_count: 0
+    axioms: []
+  - comparator_config: ComparatorChallenges/Ratio.json
+    declaration: SedenionPG32.CD.Ratio.replication
+    file: SedenionPG32/RatioResults.lean
+    sorry_count: 0
+    axioms: []
+  - comparator_config: ComparatorChallenges/Ratio.json
+    declaration: SedenionPG32.CD.Ratio.constant_iff
+    file: SedenionPG32/RatioResults.lean
+    sorry_count: 0
+    axioms: []
+  - comparator_config: ComparatorChallenges/Ratio.json
+    declaration: SedenionPG32.CD.Ratio.asymptotic_iff
+    file: SedenionPG32/RatioResults.lean
+    sorry_count: 0
+    axioms: []
+  - comparator_config: ComparatorChallenges/Ratio.json
+    declaration: SedenionPG32.CD.Ratio.strong_square
+    file: SedenionPG32/RatioResults.lean
+    sorry_count: 0
+    axioms: []
+  - comparator_config: ComparatorChallenges/Ratio.json
+    declaration: SedenionPG32.CD.Ratio.fractional
+    file: SedenionPG32/RatioResults.lean
     sorry_count: 0
     axioms: []
 automation:
