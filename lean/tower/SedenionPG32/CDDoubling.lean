@@ -101,11 +101,17 @@ theorem dense_both (S : V n → Prop) :
     · exact a x u p y (fun i => (convolution x y i).trans (h i))
     · exact b x u p y (fun i => (right_convolution x y i).trans (h i))
 
-theorem two_sided (S : V n → Prop) [DecidablePred S] : TwoSided S ↔ Compatible S := by
-  apply Iff.trans (dense_both S)
-  have e := (dense_iff false S).trans (free_iff false S)
-  have f := (dense_iff true S).trans (free_iff true S)
-  exact ⟨fun t => e.mp t.1,fun t => ⟨e.mpr t,f.mpr t⟩⟩
+/-- Testing finite inputs suffices in this direction, even without decidable membership. -/
+theorem necessary (S : V n → Prop) (h : TwoSided S) : Compatible S := by
+  apply (free_iff false S).mp
+  intro r t v ne y e
+  have a := ((dense_both S).mp h).1
+  exact a (realize r t) (realize_on r v) (fun f => ne ((null_iff r v).mp f)) y
+    (fun i => (dense_product false r t y i).trans (e i))
+
+theorem sufficient (S : V n → Prop) [DecidablePred S] (h : Compatible S) : TwoSided S :=
+  (dense_both S).mpr ⟨(dense_iff _ _).mpr ((free_iff _ _).mpr h),
+    (dense_iff _ _).mpr ((free_iff _ _).mpr h)⟩
 
 theorem echo_cd {m : Level} (h : Vector m) (bank : Bank n m) (r : Real) (t : Coeffs n) (i : V n) :
     pressure h bank r t i ≈ᵣ cd (feature h bank) (realize r t) i :=

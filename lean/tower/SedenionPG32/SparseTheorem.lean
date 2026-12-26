@@ -113,19 +113,4 @@ theorem realized (k : Nat) (u : Label k) :
   have a : Classifies k (axes k c) u := ⟨c,fun _ _ => Iff.rfl,e⟩
   exact ⟨c,(classify _ _).mpr ⟨_,a,fun _ p => p.unique a⟩,a⟩
 
-/-- No XOR closure, no equality test on real coefficients, either side of the product. -/
-theorem universal (k : Nat) :
-    (∀ (S : Pred k) [DecidablePred S], FreeSupport k S ↔
-       ∃ t, Classifies k S t ∧ ∀ v, Classifies k S v → v = t) ∧
-    (∀ (S T : Pred k) u v, Classifies k S u → Classifies k T v →
-       (Orbit S T ↔ u = v)) ∧
-    (∀ t : Label k, ∃ c : Code k, FreeSupport k (axes k c) ∧ Classifies k (axes k c) t) ∧
-    (∀ t : Label k, GL.Fiber (label k) t (width k t) ∧ Allowed (width k t)) ∧
-    Size (Code k) (tally k) ∧ Size (Label k) (orbitCount k) ∧
-    (tally (k+1) + 1 = 4 * tally k + 2^(k+3+1)) ∧
-    (orbitCount (k+1) + 1 = 4 * orbitCount k + 2^(k+1+1)) ∧
-    (3 * (orbitCount k + 2^(k+1)) = 32 * 4^k + 1) :=
-  ⟨fun S _ => classify k S,fun _ _ _ _ => orbit_iff,realized k,
-   fun t => ⟨fibers k t,sizes k t⟩,number k,count k,Sparse.recStep k,recStep k,formula k⟩
-
 end SedenionPG32.CD.Sparse.Action

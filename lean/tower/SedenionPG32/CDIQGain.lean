@@ -60,11 +60,4 @@ theorem calibrated {f : V n → V l} (ok : Safe f)
   exact e.trans ((total_mul _ _).trans
     ((mulC _ _).trans ((reflexive _).mul (joint ok h g B q))))
 
-theorem unit_phase (k : Nat) (h g : Signal m) (B : Carriers (stage k) m)
-    (q : Vector (stage k)) (c : Tag k → IQ Real) (w : ∀ a, gainSq (c a) ≈ᵣ 1) :
-    total (fun a => dist (adjust (c a) (receive h B (piece (color k) q a)))
-      (adjust (c a) (receive g B (piece (color k) q a)))) ≈ᵣ
-    energy q * dist (response h B) (response g B) :=
-  (calibrated (f:=color k) (band_compatible k) h g B q c 1 w).trans (mulI _)
-
 end SedenionPG32.CD.IQ

@@ -76,44 +76,10 @@ theorem joined_iff (k : Nat) (i j : V (stage k)) : Joined k i j ↔ Adj k i j :=
     exact ⟨carrier k b,⟨carrier_dec k b⟩,
       ⟨closed_block k b,⟨x,h,a⟩,(Real.free_iff _ _).mpr t,(Real.free_iff _ _).mpr t⟩,p,q⟩
 
-theorem rigidity (k : Nat) (f r : V (stage k) → V (stage k))
-    (lin : ∀ x y, f (x ⊹ y) = f x ⊹ f y)
-    (left : ∀ x, r (f x) = x) (right : ∀ x, f (r x) = x) :
-    (∀ x y, Joined k x y ↔ Joined k (f x) (f y)) ↔
-    ∃ a : Frame, (∀ x, f x = (matrix a).act k x) ∧
-      ∀ b : Frame, (∀ x, f x = (matrix b).act k x) → b = a := by
-  constructor
-  · intro h
-    let s : Symmetry k := ⟨f,r,lin,left,right,fun x y =>
-      (joined_iff k x y).symm.trans ((h x y).trans (joined_iff _ _ _))⟩
-    obtain ⟨a,e⟩ := (GL.order k).2.1 s
-    exact ⟨a,e,fun b p => (GL.order k).2.2 b a (fun x => (p x).symm.trans (e x))⟩
-  · rintro ⟨a,e,_⟩ x y
-    rw [e x,e y]
-    exact (joined_iff k x y).trans (((Symmetry.lift (matrix a) k).adj x y).trans
-       (joined_iff k _ _).symm)
-
 theorem realized (k : Nat) (u : Label k) :
     ∃ c : Cell k, FreeCell k (cell k c) ∧ Classifies k (cell k c) u := by
   obtain ⟨c,e⟩ := onto k u
   exact ⟨c,real_codes k c,c,fun _ => Iff.rfl,e⟩
-
-/-- Universal statement. All types being counted are explicit finite codes.
-    Theorems classify, orbit_iff, realized and cell_distinct identify their meaning. -/
-theorem universal (k : Nat) :
-    (∀ (S : Support k) [DecidablePred S], FreeCell k S ↔
-       ∃ t, Classifies k S t ∧ ∀ v, Classifies k S v → v = t) ∧
-    (∀ (S T : Support k) u v, Classifies k S u → Classifies k T v →
-       (Related k S T ↔ u = v)) ∧
-    (∀ t : Label k, ∃ c : Cell k, FreeCell k (cell k c) ∧ Classifies k (cell k c) t) ∧
-    (∀ t : Label k, Fiber (label k) t (mult k t) ∧ (mult k t = 1 ∨ mult k t = 7)) ∧
-    Size (Cell k) (2^(k+3+1) - (k+3) + 2) ∧
-    Size (Label k) (2^(k+2) - (k+3) + 2) ∧
-    Size (Slice (mult k) 1) (2^(k+1)-(k+1)) ∧
-    Size (Slice (mult k) 7) (2^(k+1)) ∧
-    Size Frame 168 :=
-  ⟨fun S _ => classify k S,fun _ _ _ _ => orbit_iff,realized k,
-   fun t => ⟨fibers k t,one_seven k t⟩,(census k).1,count k,fixed_count k,seven_count k,frame_count⟩
 
 theorem check_real (n m : Nat) : checkCell n m = true ↔
     proper n m ∧ Closed (supported n m) ∧ Real.Free false (supported n m) ∧
@@ -136,10 +102,10 @@ theorem real_orbits (k : Nat) (S : Support k) [DecidablePred S] :
   apply Iff.trans _ (classify k S)
   constructor
   · rintro ⟨cl,a,h⟩
-    have t := (Real.two_sided S).mp h
+    have t := Real.necessary S h
     exact ⟨cl,a,(Real.free_iff _ _).mpr t,(Real.free_iff _ _).mpr t⟩
   · rintro ⟨cl,a,h,_⟩
-    exact ⟨cl,a,(Real.two_sided S).mpr ((Real.free_iff _ _).mp h)⟩
+    exact ⟨cl,a,Real.sufficient S ((Real.free_iff _ _).mp h)⟩
 
 theorem real_orbit_iff (k : Nat) (S T : Support k) [DecidablePred S] [DecidablePred T]
     (a : Closed S ∧ Active S ∧ Real.TwoSided S) (b : Closed T ∧ Active T ∧ Real.TwoSided T) :

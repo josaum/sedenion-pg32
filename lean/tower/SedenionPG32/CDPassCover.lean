@@ -42,7 +42,7 @@ theorem band_compatible (k : Nat) (t : Tag k) : Compatible (band k t) := by
       · intro i j h; change lo (color k i) = hi t at h; cases h
 
 theorem band_free (k : Nat) (t : Tag k) : Real.TwoSided (band k t) :=
-  (Real.two_sided _).mpr (band_compatible _ _)
+  Real.sufficient _ (band_compatible _ _)
 
 /-- Alternating the low octonion direction at each high bit gives one
     member of a pairwise incompatible family in each band. -/

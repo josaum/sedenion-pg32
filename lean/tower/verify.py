@@ -42,10 +42,10 @@ def visit(name):
     visiting.remove(name)
     order.append(name)
 
-visit("CDIQGain")
+visit("Results")
 if set(order) != set(sources):
     raise RuntimeError(f"Unreachable modules {set(sources) - set(order)}")
-audit = "import SedenionPG32.CDIQGain\n\n" + "".join(f"#print axioms {n}\n" for n in checks)
+audit = "import SedenionPG32.Results\n\n" + "".join(f"#print axioms {n}\n" for n in checks)
 if (ROOT / "Audit.lean").read_text(encoding="utf-8") != audit:
     raise RuntimeError("Audit.lean does not list precisely the expected declarations")
 env = os.environ.copy()
@@ -64,7 +64,10 @@ with TemporaryDirectory(prefix="cd-lean-") as temp:
             print(result.stdout,flush=True)
             raise RuntimeError(f"Lean failed or emitted a warning for {args[-1]} ({result.returncode})")
         return result.stdout
-    print(run("--version").strip(),flush=True)
+    version=run("--version").strip()
+    if "version 4.34.1," not in version:
+        raise RuntimeError("Use Lean 4.34.1")
+    print(version,flush=True)
     for name in order:
         rel = f"{PKG}/{name}"
         run("-j1","-o",rel+".olean",rel+".lean")

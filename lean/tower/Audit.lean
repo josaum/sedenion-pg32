@@ -1,4 +1,4 @@
-import SedenionPG32.CDIQGain
+import SedenionPG32.Results
 
 #print axioms SedenionPG32.CD.star
 #print axioms SedenionPG32.CD.rightUnit
@@ -193,7 +193,8 @@ import SedenionPG32.CDIQGain
 #print axioms SedenionPG32.CD.Real.right_convolution
 #print axioms SedenionPG32.CD.Real.TwoSided
 #print axioms SedenionPG32.CD.Real.dense_both
-#print axioms SedenionPG32.CD.Real.two_sided
+#print axioms SedenionPG32.CD.Real.necessary
+#print axioms SedenionPG32.CD.Real.sufficient
 #print axioms SedenionPG32.CD.Real.echo_cd
 #print axioms SedenionPG32.CD.Active
 #print axioms SedenionPG32.CD.existsV
@@ -249,7 +250,6 @@ import SedenionPG32.CDIQGain
 #print axioms SedenionPG32.CD.IQ.merge
 #print axioms SedenionPG32.CD.IQ.recombine
 #print axioms SedenionPG32.CD.IQ.joint
-#print axioms SedenionPG32.CD.IQ.tower
 #print axioms SedenionPG32.CD.IQ.Plane
 #print axioms SedenionPG32.CD.IQ.pair
 #print axioms SedenionPG32.CD.IQ.atRow
@@ -261,7 +261,6 @@ import SedenionPG32.CDIQGain
 #print axioms SedenionPG32.CD.IQ.rows
 #print axioms SedenionPG32.CD.IQ.gain_scale
 #print axioms SedenionPG32.CD.IQ.calibrated
-#print axioms SedenionPG32.CD.IQ.unit_phase
 #print axioms SedenionPG32.CD.Incidence.Adj
 #print axioms SedenionPG32.CD.Incidence.Adj.symm
 #print axioms SedenionPG32.CD.Incidence.through
@@ -313,7 +312,6 @@ import SedenionPG32.CDIQGain
 #print axioms SedenionPG32.CD.Passes.recombine
 #print axioms SedenionPG32.CD.Passes.scale
 #print axioms SedenionPG32.CD.Passes.tower_scale
-#print axioms SedenionPG32.CD.Passes.joint_scale
 #print axioms SedenionPG32.CD.supported
 #print axioms SedenionPG32.CD.proper
 #print axioms SedenionPG32.CD.checkCell
@@ -369,7 +367,6 @@ import SedenionPG32.CDIQGain
 #print axioms SedenionPG32.CD.Passes.cube_bound
 #print axioms SedenionPG32.CD.Passes.Covers
 #print axioms SedenionPG32.CD.Passes.lower_bound
-#print axioms SedenionPG32.CD.Passes.optimal
 #print axioms SedenionPG32.CD.GL.short_nonzero
 #print axioms SedenionPG32.CD.GL.orbitCount
 #print axioms SedenionPG32.CD.GL.raw_count
@@ -675,9 +672,7 @@ import SedenionPG32.CDIQGain
 #print axioms SedenionPG32.CD.Universal.classify
 #print axioms SedenionPG32.CD.Universal.orbit_iff
 #print axioms SedenionPG32.CD.Universal.joined_iff
-#print axioms SedenionPG32.CD.Universal.rigidity
 #print axioms SedenionPG32.CD.Universal.realized
-#print axioms SedenionPG32.CD.Universal.universal
 #print axioms SedenionPG32.CD.Universal.check_real
 #print axioms SedenionPG32.CD.Universal.real_orbits
 #print axioms SedenionPG32.CD.Universal.real_orbit_iff
@@ -731,6 +726,14 @@ import SedenionPG32.CDIQGain
 #print axioms SedenionPG32.CD.Integer.zMul
 #print axioms SedenionPG32.CD.Integer.domain
 #print axioms SedenionPG32.CD.intScalar
+#print axioms SedenionPG32.CD.Real.two_sided
+#print axioms SedenionPG32.CD.Universal.rigidity
+#print axioms SedenionPG32.CD.Universal.universal
+#print axioms SedenionPG32.CD.Sparse.Action.universal
+#print axioms SedenionPG32.CD.Passes.optimal
+#print axioms SedenionPG32.CD.Passes.joint_scale
+#print axioms SedenionPG32.CD.IQ.tower
+#print axioms SedenionPG32.CD.IQ.unit_phase
 #print axioms SedenionPG32.CD.Sparse.Action.Pred
 #print axioms SedenionPG32.CD.Sparse.Action.Sends
 #print axioms SedenionPG32.CD.Sparse.Action.Orbit
@@ -913,7 +916,6 @@ import SedenionPG32.CDIQGain
 #print axioms SedenionPG32.CD.Sparse.Action.orbit_iff
 #print axioms SedenionPG32.CD.Sparse.Action.axesDec
 #print axioms SedenionPG32.CD.Sparse.Action.realized
-#print axioms SedenionPG32.CD.Sparse.Action.universal
 #print axioms SedenionPG32.CD.Sparse.back
 #print axioms SedenionPG32.CD.Sparse.noBlank
 #print axioms SedenionPG32.CD.Sparse.oneActive

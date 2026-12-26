@@ -99,11 +99,4 @@ theorem tower_scale (k : Nat) (h g : Vector m) (B : Bank (stage k) m) (q : Vecto
       (readout g B (piece (color k) q a))) ≈ᵣ energy q * distSq (feature h B) (feature g B) :=
   scale (f:=color k) (band_compatible k) h g B q
 
-theorem joint_scale (k : Nat) (h g : Vector m) (B : Bank (stage k) m)
-    (r : Real) (t : Coeffs (stage k)) {S : V (stage k) → Prop} (v : Shape S t) :
-    total (fun a => distSq (readout h B (piece (color k) (realize r t) a))
-      (readout g B (piece (color k) (realize r t) a))) ≈ᵣ
-      (r*r + Real.weight t) * distSq (feature h B) (feature g B) :=
-  (tower_scale k h g B (realize r t)).trans ((realize_energy r v).mul (reflexive _))
-
 end SedenionPG32.CD.Passes

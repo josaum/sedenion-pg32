@@ -85,14 +85,5 @@ theorem joint {f : V n → V l} (ok : Safe f) (h g : Signal m) (B : Carriers n m
       (joint_dense ok q (response h B).im (response g B).im)
   exact p.trans ((a.add b).trans (Real.dist _ _ _).symm)
 
-theorem tower (k : Nat) (h g : Signal m) (B : Carriers (stage k) m) (q : Vector (stage k)) :
-    Equal (merge (fun a => receive h B (piece (color k) q a))) (act (response h B) q) ∧
-    total (fun a => dist (receive h B (piece (color k) q a))
-      (receive g B (piece (color k) q a))) ≈ᵣ energy q * dist (response h B) (response g B) := by
-  have p := recombine (color k) h B q
-  have e := echo_cd h B q
-  exact ⟨⟨fun i => (p.1 i).trans (e.1 i),fun i => (p.2 i).trans (e.2 i)⟩,
-    joint (f:=color k) (band_compatible k) h g B q⟩
-
 end IQ
 end SedenionPG32.CD

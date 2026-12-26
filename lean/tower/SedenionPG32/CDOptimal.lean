@@ -86,22 +86,4 @@ theorem lower_bound (k : Nat) {X : Type} {m : Nat} (num : Size X m)
   have z0 := cube_bound (fun i => g (f i)) a m (fun i => p.lt _)
   rw [depth_level] at z0; exact z0
 
-theorem optimal (k : Nat) : Size (Tag k) (2^k) ∧ Covers k (band k) ∧
-    (∀ a, Real.TwoSided (band k a)) ∧
-    ∀ (X : Type) (m : Nat) (S : X → V (stage k) → Prop), Size X m →
-      (∀ x, Real.TwoSided (S x)) →
-      (∀ i, i ≠ z → ∃ x, S x i) → 2^k ≤ m := by
-  refine ⟨count k,⟨band_compatible k,fun i _ => ⟨color k i,rfl⟩⟩,band_free k,?_⟩
-  intro X m S p h u
-  refine lower_bound k p (S:=S) ⟨?_,u⟩
-  -- Necessity only uses finite lists already known to lie in the support.
-  -- No membership decision for an arbitrary competing cover is needed.
-  intro x
-  apply (Real.free_iff false (S x)).mp
-  intro r t v ne y e
-  have a := ((Real.dense_both (S x)).mp (h x)).1
-  exact a (Real.realize r t) (Real.realize_on r v)
-    (fun f => ne ((Real.null_iff r v).mp f)) y
-    (fun i => (Real.dense_product false r t y i).trans (e i))
-
 end SedenionPG32.CD.Passes
