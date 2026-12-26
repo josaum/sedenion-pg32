@@ -7,6 +7,7 @@ lean --version | grep -F 'version 4.34.1,'
 landrun --version
 # Challenge and solution are built in separate Lean environments.
 lake env comparator ComparatorChallenges/Tower.json
+lake env comparator ComparatorChallenges/Adaptive.json
 lake build SedenionPG32
 python3 verify.py
 python3 scripts/regression.py
