@@ -9,7 +9,8 @@
     "SedenionPG32.CD.Passes.optimal",
     "SedenionPG32.CD.Passes.joint_scale",
     "SedenionPG32.CD.IQ.tower",
-    "SedenionPG32.CD.IQ.unit_phase"
+    "SedenionPG32.CD.IQ.unit_phase",
+    "SedenionPG32.CD.RightGraph.ambient"
   ],
   "definition_names": [],
   "permitted_axioms": [],

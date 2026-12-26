@@ -614,6 +614,12 @@ import SedenionPG32.Results
 #print axioms SedenionPG32.CD.Real.mulN
 #print axioms SedenionPG32.CD.Real.dist
 #print axioms SedenionPG32.CD.Real.rat_faithful
+#print axioms SedenionPG32.CD.RightGraph.Edge
+#print axioms SedenionPG32.CD.RightGraph.Clique
+#print axioms SedenionPG32.CD.RightGraph.point
+#print axioms SedenionPG32.CD.RightGraph.pair
+#print axioms SedenionPG32.CD.RightGraph.scalar
+#print axioms SedenionPG32.CD.RightGraph.iff_compatible
 #print axioms SedenionPG32.CD.Symmetry
 #print axioms SedenionPG32.CD.Symmetry.lift
 #print axioms SedenionPG32.CD.Symmetry.inv
@@ -734,6 +740,7 @@ import SedenionPG32.Results
 #print axioms SedenionPG32.CD.Passes.joint_scale
 #print axioms SedenionPG32.CD.IQ.tower
 #print axioms SedenionPG32.CD.IQ.unit_phase
+#print axioms SedenionPG32.CD.RightGraph.ambient
 #print axioms SedenionPG32.CD.Sparse.Action.Pred
 #print axioms SedenionPG32.CD.Sparse.Action.Sends
 #print axioms SedenionPG32.CD.Sparse.Action.Orbit

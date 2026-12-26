@@ -1,4 +1,4 @@
-import SedenionPG32.CDIQGain
+import SedenionPG32.CDRightGraph
 
 set_option backward.isDefEq.respectTransparency false
 
@@ -142,3 +142,12 @@ theorem unit_phase (k : Nat) (h g : Signal m) (B : Carriers (stage k) m)
   (calibrated (f:=color k) (band_compatible k) h g B q c 1 w).trans (mulI _)
 
 end SedenionPG32.CD.IQ
+
+namespace SedenionPG32.CD.RightGraph
+variable {n : Level}
+
+/-- The scalar-extended right graph tests freedom against the entire algebra. -/
+theorem ambient (S : V n → Prop) [DecidablePred S] : Real.TwoSided S ↔ Clique S :=
+  (Real.two_sided S).trans (iff_compatible S).symm
+
+end SedenionPG32.CD.RightGraph

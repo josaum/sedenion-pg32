@@ -1,8 +1,8 @@
-import SedenionPG32.CDIQGain
+import SedenionPG32.CDRightGraph
 
 set_option backward.isDefEq.respectTransparency false
 
-/- Frozen statements for the eight public results. The reference module
+/- Frozen statements for the nine public results. The reference module
    shares definitions and lower lemmas, never imports Results, and supplies
    checked proofs of its own. Review changes to this file independently. -/
 
@@ -167,3 +167,15 @@ theorem unit_phase (k : Nat) (h g : Signal m) (B : Carriers (stage k) m)
   exact same.trans (mulI _)
 
 end SedenionPG32.CD.IQ
+
+namespace SedenionPG32.CD.RightGraph
+variable {n : Level}
+
+theorem ambient (S : V n → Prop) [DecidablePred S] : Real.TwoSided S ↔ Clique S := by
+  constructor
+  · intro h
+    exact (iff_compatible S).mpr (Real.necessary S h)
+  · intro h
+    exact Real.sufficient S ((iff_compatible S).mp h)
+
+end SedenionPG32.CD.RightGraph

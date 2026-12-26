@@ -14,6 +14,7 @@ EXPECTED = [
     "Real.two_sided", "Universal.rigidity", "Universal.universal",
     "Sparse.Action.universal", "Passes.optimal", "Passes.joint_scale",
     "IQ.tower", "IQ.unit_phase",
+    "RightGraph.ambient",
 ]
 
 def require(condition, msg):
@@ -32,7 +33,7 @@ def main():
                        definition_names=[], permitted_axioms=[], enable_nanoda=False),
             "Unreviewed change in the Comparator contract")
     ref = (C/"Tower.lean").read_text()
-    require(re.findall(r"^import (.+)$",ref,re.M) == ["SedenionPG32.CDIQGain"],
+    require(re.findall(r"^import (.+)$",ref,re.M) == ["SedenionPG32.CDRightGraph"],
             "Reference imports must stop before the solution")
     require(len(re.findall(r"^theorem ",ref,re.M))==len(names), "Unexpected reference declarations")
     for p in ROOT.rglob("*.lean"):
@@ -51,7 +52,7 @@ def main():
         for script, basename in [("crosscheck.py","crosscheck"),("check_iq.py","iq")]:
             actual = json.loads(run(sys.executable,script))
             require(actual==json.loads((ROOT/"evidence"/(basename+".json")).read_text()),script)
-        print("Reference imports, eight targets, masks, orbits, seeds and IQ controls OK", flush=True)
+        print("Reference imports, nine targets, masks, orbits, seeds and IQ controls OK", flush=True)
         for file in ["lakefile.toml","lake-manifest.json","lean-toolchain"]:
             shutil.copyfile(ROOT/file,d/file)
         for p in (ROOT/"SedenionPG32").glob("*.lean"):
