@@ -23,6 +23,8 @@ RATIO = ["bounds", "through_64", "violation", "intervals", "replication", "const
 
 SLIM = ["row_criterion", "row_density", "tailored_bound", "critical_shape", "row_ratio", "row_stability", "row_excess", "equality_iff", "attained", "spanning_iff"]
 
+WIRE = ["minimal_exception", "hereditary_test", "tensor_blocks", "sign_obstruction", "indistinguishable"]
+
 def require(condition, msg):
     if not condition:
         raise RuntimeError(msg)
@@ -75,6 +77,17 @@ def main():
             "Two-label reference must stop before SlimResults")
     require(re.findall(r"^theorem (\w+)", thin, re.M) == SLIM,
             "Unexpected two-label reference declarations")
+    wire = json.loads((C/"Wire.json").read_text())
+    wires = ["SedenionPG32.CD.Ratio." + key for key in WIRE]
+    require(wire == dict(challenge_module="ComparatorChallenges.Wire",
+                         solution_module="SedenionPG32.WireResults", theorem_names=wires,
+                         definition_names=[], permitted_axioms=[], enable_nanoda=False),
+            "Unreviewed change in the wire contract")
+    geometry = (C/"Wire.lean").read_text()
+    require(re.findall(r"^import (.+)$", geometry, re.M) == ["SedenionPG32.CDSameCuts"],
+            "Wire reference must stop before WireResults")
+    require(re.findall(r"^theorem (\w+)", geometry, re.M) == WIRE,
+            "Unexpected wire reference declarations")
     for p in ROOT.rglob("*.lean"):
         if ".lake" in p.parts:
             continue
@@ -89,10 +102,11 @@ def main():
         hint = Path("SedenionPG32/SparseHints.lean")
         require((d/hint).read_bytes()==(ROOT/hint).read_bytes(), "Seed table changed")
         for script, basename in [("crosscheck.py","crosscheck"),("check_iq.py","iq"),
-                                 ("check_adaptive.py","adaptive"),("check_slim.py","slim")]:
+                                 ("check_adaptive.py","adaptive"),("check_slim.py","slim"),
+                                 ("check_wire.py","wire")]:
             actual = json.loads(run(sys.executable,script))
             require(actual==json.loads((ROOT/"evidence"/(basename+".json")).read_text()),script)
-        print("Reference imports, 35 targets, masks, orbits, seeds, IQ and adaptive controls OK", flush=True)
+        print("Reference imports, 40 targets, masks, orbits, seeds, IQ and adaptive controls OK", flush=True)
         for file in ["lakefile.toml","lake-manifest.json","lean-toolchain"]:
             shutil.copyfile(ROOT/file,d/file)
         for p in (ROOT/"SedenionPG32").glob("*.lean"):
@@ -153,5 +167,20 @@ def main():
             print(test.stdout)
             raise RuntimeError("The reversed equality must fail on statement mismatch")
         print("Slim negative control OK. Comparator rejected the reversed equality criterion.")
+        reverse = geometry.replace("MinimalBad S ↔ Spanning S 1",
+                                   "Spanning S 1 ↔ MinimalBad S", 1)
+        reverse = reverse.replace("badIff h", "(badIff h).symm", 1)
+        require(reverse != geometry, "The exception mutation did not apply")
+        (d/"ComparatorChallenges"/"ReverseBad.lean").write_text(reverse)
+        target = wires[WIRE.index("minimal_exception")]
+        wire.update(challenge_module="ComparatorChallenges.ReverseBad", theorem_names=[target])
+        (d/"ReverseBad.json").write_text(json.dumps(wire))
+        test = subprocess.run(["lake", "env", "comparator", "ReverseBad.json"], cwd=d,
+                              stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+        expect = "Challenge and solution theorem statement do not match: '" + target + "'"
+        if test.returncode == 0 or expect not in test.stdout:
+            print(test.stdout)
+            raise RuntimeError("The reversed exception must fail on statement mismatch")
+        print("Wire negative control OK. Comparator rejected the reversed minimal exception.")
 if __name__=="__main__":
     main()

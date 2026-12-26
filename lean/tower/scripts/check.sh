@@ -10,6 +10,7 @@ lake env comparator ComparatorChallenges/Tower.json
 lake env comparator ComparatorChallenges/Adaptive.json
 lake env comparator ComparatorChallenges/Ratio.json
 lake env comparator ComparatorChallenges/Slim.json
+lake env comparator ComparatorChallenges/Wire.json
 lake build SedenionPG32
 python3 verify.py
 python3 scripts/regression.py

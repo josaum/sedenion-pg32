@@ -223,6 +223,31 @@ status:
     file: SedenionPG32/SlimResults.lean
     sorry_count: 0
     axioms: []
+  - comparator_config: ComparatorChallenges/Wire.json
+    declaration: SedenionPG32.CD.Ratio.minimal_exception
+    file: SedenionPG32/WireResults.lean
+    sorry_count: 0
+    axioms: []
+  - comparator_config: ComparatorChallenges/Wire.json
+    declaration: SedenionPG32.CD.Ratio.hereditary_test
+    file: SedenionPG32/WireResults.lean
+    sorry_count: 0
+    axioms: []
+  - comparator_config: ComparatorChallenges/Wire.json
+    declaration: SedenionPG32.CD.Ratio.tensor_blocks
+    file: SedenionPG32/WireResults.lean
+    sorry_count: 0
+    axioms: []
+  - comparator_config: ComparatorChallenges/Wire.json
+    declaration: SedenionPG32.CD.Ratio.sign_obstruction
+    file: SedenionPG32/WireResults.lean
+    sorry_count: 0
+    axioms: []
+  - comparator_config: ComparatorChallenges/Wire.json
+    declaration: SedenionPG32.CD.Ratio.indistinguishable
+    file: SedenionPG32/WireResults.lean
+    sorry_count: 0
+    axioms: []
 automation:
   methods:
   - method: agent

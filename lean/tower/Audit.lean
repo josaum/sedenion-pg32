@@ -1,4 +1,4 @@
-import SedenionPG32.SlimResults
+import SedenionPG32.WireResults
 
 #print axioms SedenionPG32.CD.Adaptive.cube_law
 #print axioms SedenionPG32.CD.Adaptive.cycle_gap
@@ -343,6 +343,17 @@ import SedenionPG32.SlimResults
 #print axioms SedenionPG32.CD.base_exhaustive
 #print axioms SedenionPG32.CD.include_zero
 #print axioms SedenionPG32.CD.encode_base
+#print axioms SedenionPG32.CD.Ratio.Exceptional
+#print axioms SedenionPG32.CD.Ratio.MinimalBad
+#print axioms SedenionPG32.CD.Ratio.Hereditary
+#print axioms SedenionPG32.CD.Ratio.safeTest
+#print axioms SedenionPG32.CD.Ratio.singleBad
+#print axioms SedenionPG32.CD.Ratio.oneImage
+#print axioms SedenionPG32.CD.Ratio.atLeastSeven
+#print axioms SedenionPG32.CD.Ratio.atMostSeven
+#print axioms SedenionPG32.CD.Ratio.badIff
+#print axioms SedenionPG32.CD.Ratio.hereditaryIff
+#print axioms SedenionPG32.CD.Ratio.safeSpec
 #print axioms SedenionPG32.CD.Ratio.Plain
 #print axioms SedenionPG32.CD.Ratio.TriangleFree
 #print axioms SedenionPG32.CD.Ratio.Plain.sub
@@ -957,6 +968,15 @@ import SedenionPG32.SlimResults
 #print axioms SedenionPG32.CD.Adaptive.uniform
 #print axioms SedenionPG32.CD.Adaptive.rowInj
 #print axioms SedenionPG32.CD.Adaptive.demandSize
+#print axioms SedenionPG32.CD.Ratio.easy
+#print axioms SedenionPG32.CD.Ratio.easyDec
+#print axioms SedenionPG32.CD.Ratio.easyOpt
+#print axioms SedenionPG32.CD.Ratio.sizes32
+#print axioms SedenionPG32.CD.Ratio.stackCount
+#print axioms SedenionPG32.CD.Ratio.stackPlain
+#print axioms SedenionPG32.CD.Ratio.repeatCount
+#print axioms SedenionPG32.CD.Ratio.repeatBlocks
+#print axioms SedenionPG32.CD.Ratio.sameCuts
 #print axioms SedenionPG32.CD.Ratio.Between
 #print axioms SedenionPG32.CD.Ratio.pullCover
 #print axioms SedenionPG32.CD.Ratio.safe
@@ -1153,6 +1173,17 @@ import SedenionPG32.SlimResults
 #print axioms SedenionPG32.CD.Ratio.locked
 #print axioms SedenionPG32.CD.Ratio.survives
 #print axioms SedenionPG32.CD.Ratio.wings
+#print axioms SedenionPG32.CD.Ratio.entry
+#print axioms SedenionPG32.CD.Ratio.entryValue
+#print axioms SedenionPG32.CD.Ratio.unsignedEntry
+#print axioms SedenionPG32.CD.Ratio.correctColumn
+#print axioms SedenionPG32.CD.Ratio.legA
+#print axioms SedenionPG32.CD.Ratio.legB
+#print axioms SedenionPG32.CD.Ratio.legC
+#print axioms SedenionPG32.CD.Ratio.Blocks
+#print axioms SedenionPG32.CD.Ratio.signedBlocks
+#print axioms SedenionPG32.CD.Ratio.gaugeBit
+#print axioms SedenionPG32.CD.Ratio.noSignGauge
 #print axioms SedenionPG32.CD.Z.S_succ
 #print axioms SedenionPG32.CD.Z.S_add
 #print axioms SedenionPG32.CD.Z.S_zero_right
@@ -1423,3 +1454,8 @@ import SedenionPG32.SlimResults
 #print axioms SedenionPG32.CD.Sparse.sameBody
 #print axioms SedenionPG32.CD.Sparse.layerInj
 #print axioms SedenionPG32.CD.Sparse.uniqueCode
+#print axioms SedenionPG32.CD.Ratio.minimal_exception
+#print axioms SedenionPG32.CD.Ratio.hereditary_test
+#print axioms SedenionPG32.CD.Ratio.tensor_blocks
+#print axioms SedenionPG32.CD.Ratio.sign_obstruction
+#print axioms SedenionPG32.CD.Ratio.indistinguishable

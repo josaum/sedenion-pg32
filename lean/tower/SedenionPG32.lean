@@ -1,1 +1,1 @@
-import SedenionPG32.SlimResults
+import SedenionPG32.WireResults
