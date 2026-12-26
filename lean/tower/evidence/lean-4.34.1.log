@@ -106,7 +106,15 @@ OK CDDetect
 OK CDCopies
 OK CDStability
 OK CDSharpRows
+OK CDOutside
+OK CDRigiditySeven
 OK SlimResults
+OK CDExceptions
+OK CDWire
+OK CDSameCuts
+OK WireResults
+OK CDSignProbe
+OK ProbeResults
 'SedenionPG32.CD.Adaptive.cube_law' does not depend on any axioms
 'SedenionPG32.CD.Adaptive.cycle_gap' does not depend on any axioms
 'SedenionPG32.CD.Adaptive.threshold' does not depend on any axioms
@@ -450,6 +458,17 @@ OK SlimResults
 'SedenionPG32.CD.base_exhaustive' does not depend on any axioms
 'SedenionPG32.CD.include_zero' does not depend on any axioms
 'SedenionPG32.CD.encode_base' does not depend on any axioms
+'SedenionPG32.CD.Ratio.Exceptional' does not depend on any axioms
+'SedenionPG32.CD.Ratio.MinimalBad' does not depend on any axioms
+'SedenionPG32.CD.Ratio.Hereditary' does not depend on any axioms
+'SedenionPG32.CD.Ratio.safeTest' does not depend on any axioms
+'SedenionPG32.CD.Ratio.singleBad' does not depend on any axioms
+'SedenionPG32.CD.Ratio.oneImage' does not depend on any axioms
+'SedenionPG32.CD.Ratio.atLeastSeven' does not depend on any axioms
+'SedenionPG32.CD.Ratio.atMostSeven' does not depend on any axioms
+'SedenionPG32.CD.Ratio.badIff' does not depend on any axioms
+'SedenionPG32.CD.Ratio.hereditaryIff' does not depend on any axioms
+'SedenionPG32.CD.Ratio.safeSpec' does not depend on any axioms
 'SedenionPG32.CD.Ratio.Plain' does not depend on any axioms
 'SedenionPG32.CD.Ratio.TriangleFree' does not depend on any axioms
 'SedenionPG32.CD.Ratio.Plain.sub' does not depend on any axioms
@@ -808,6 +827,11 @@ OK SlimResults
 'SedenionPG32.CD.vertical_base' does not depend on any axioms
 'SedenionPG32.CD.vertical_side' does not depend on any axioms
 'SedenionPG32.CD.vertical_top' does not depend on any axioms
+'SedenionPG32.CD.Ratio.bypass' does not depend on any axioms
+'SedenionPG32.CD.Ratio.bypassFacts' does not depend on any axioms
+'SedenionPG32.CD.Ratio.bypassAt' does not depend on any axioms
+'SedenionPG32.CD.Ratio.Spanning' does not depend on any axioms
+'SedenionPG32.CD.Ratio.fill' does not depend on any axioms
 'SedenionPG32.CD.Ratio.AtMost' does not depend on any axioms
 'SedenionPG32.CD.Ratio.Fits' does not depend on any axioms
 'SedenionPG32.CD.Ratio.Drop' does not depend on any axioms
@@ -1037,6 +1061,9 @@ OK SlimResults
 'SedenionPG32.CD.Symmetry.rigidity' does not depend on any axioms
 'SedenionPG32.CD.Symmetry.faithful' does not depend on any axioms
 'SedenionPG32.CD.Symmetry.orbit' does not depend on any axioms
+'SedenionPG32.CD.Ratio.tripleCode' does not depend on any axioms
+'SedenionPG32.CD.Ratio.spanningBound' does not depend on any axioms
+'SedenionPG32.CD.Ratio.spanningIff' does not depend on any axioms
 'SedenionPG32.CD.Ratio.star' does not depend on any axioms
 'SedenionPG32.CD.Ratio.twoLayers' does not depend on any axioms
 'SedenionPG32.CD.Ratio.robust32' does not depend on any axioms
@@ -1056,6 +1083,15 @@ OK SlimResults
 'SedenionPG32.CD.Adaptive.uniform' does not depend on any axioms
 'SedenionPG32.CD.Adaptive.rowInj' does not depend on any axioms
 'SedenionPG32.CD.Adaptive.demandSize' does not depend on any axioms
+'SedenionPG32.CD.Ratio.easy' does not depend on any axioms
+'SedenionPG32.CD.Ratio.easyDec' does not depend on any axioms
+'SedenionPG32.CD.Ratio.easyOpt' does not depend on any axioms
+'SedenionPG32.CD.Ratio.sizes32' does not depend on any axioms
+'SedenionPG32.CD.Ratio.stackCount' does not depend on any axioms
+'SedenionPG32.CD.Ratio.stackPlain' does not depend on any axioms
+'SedenionPG32.CD.Ratio.repeatCount' does not depend on any axioms
+'SedenionPG32.CD.Ratio.repeatBlocks' does not depend on any axioms
+'SedenionPG32.CD.Ratio.sameCuts' does not depend on any axioms
 'SedenionPG32.CD.Ratio.Between' does not depend on any axioms
 'SedenionPG32.CD.Ratio.pullCover' does not depend on any axioms
 'SedenionPG32.CD.Ratio.safe' does not depend on any axioms
@@ -1134,6 +1170,22 @@ OK SlimResults
 'SedenionPG32.CD.Ratio.Separated' does not depend on any axioms
 'SedenionPG32.CD.Ratio.Split' does not depend on any axioms
 'SedenionPG32.CD.Ratio.splitCritical' does not depend on any axioms
+'SedenionPG32.CD.Ratio.Trigger' does not depend on any axioms
+'SedenionPG32.CD.Ratio.triggerDec' does not depend on any axioms
+'SedenionPG32.CD.Ratio.toggle' does not depend on any axioms
+'SedenionPG32.CD.Ratio.polarity' does not depend on any axioms
+'SedenionPG32.CD.Ratio.BinAt' does not depend on any axioms
+'SedenionPG32.CD.Ratio.binAtDec' does not depend on any axioms
+'SedenionPG32.CD.Ratio.Balanced' does not depend on any axioms
+'SedenionPG32.CD.Ratio.locate' does not depend on any axioms
+'SedenionPG32.CD.Ratio.quiet' does not depend on any axioms
+'SedenionPG32.CD.Ratio.isolate' does not depend on any axioms
+'SedenionPG32.CD.Ratio.balancedSwap' does not depend on any axioms
+'SedenionPG32.CD.Ratio.paired' does not depend on any axioms
+'SedenionPG32.CD.Ratio.detectSign' does not depend on any axioms
+'SedenionPG32.CD.Ratio.starTest' does not depend on any axioms
+'SedenionPG32.CD.Ratio.Silent' does not depend on any axioms
+'SedenionPG32.CD.Ratio.silentIff' does not depend on any axioms
 'SedenionPG32.CD.Level' does not depend on any axioms
 'SedenionPG32.CD.level' does not depend on any axioms
 'SedenionPG32.CD.V' does not depend on any axioms
@@ -1252,6 +1304,17 @@ OK SlimResults
 'SedenionPG32.CD.Ratio.locked' does not depend on any axioms
 'SedenionPG32.CD.Ratio.survives' does not depend on any axioms
 'SedenionPG32.CD.Ratio.wings' does not depend on any axioms
+'SedenionPG32.CD.Ratio.entry' does not depend on any axioms
+'SedenionPG32.CD.Ratio.entryValue' does not depend on any axioms
+'SedenionPG32.CD.Ratio.unsignedEntry' does not depend on any axioms
+'SedenionPG32.CD.Ratio.correctColumn' does not depend on any axioms
+'SedenionPG32.CD.Ratio.legA' does not depend on any axioms
+'SedenionPG32.CD.Ratio.legB' does not depend on any axioms
+'SedenionPG32.CD.Ratio.legC' does not depend on any axioms
+'SedenionPG32.CD.Ratio.Blocks' does not depend on any axioms
+'SedenionPG32.CD.Ratio.signedBlocks' does not depend on any axioms
+'SedenionPG32.CD.Ratio.gaugeBit' does not depend on any axioms
+'SedenionPG32.CD.Ratio.noSignGauge' does not depend on any axioms
 'SedenionPG32.CD.Z.S_succ' does not depend on any axioms
 'SedenionPG32.CD.Z.S_add' does not depend on any axioms
 'SedenionPG32.CD.Z.S_zero_right' does not depend on any axioms
@@ -1302,6 +1365,8 @@ OK SlimResults
 'SedenionPG32.CD.Integer.zMul' does not depend on any axioms
 'SedenionPG32.CD.Integer.domain' does not depend on any axioms
 'SedenionPG32.CD.intScalar' does not depend on any axioms
+'SedenionPG32.CD.Ratio.local_test' does not depend on any axioms
+'SedenionPG32.CD.Ratio.sign_pair' does not depend on any axioms
 'SedenionPG32.CD.Ratio.bounds' does not depend on any axioms
 'SedenionPG32.CD.Ratio.through_64' does not depend on any axioms
 'SedenionPG32.CD.Ratio.violation' does not depend on any axioms
@@ -1331,6 +1396,7 @@ OK SlimResults
 'SedenionPG32.CD.Ratio.row_excess' does not depend on any axioms
 'SedenionPG32.CD.Ratio.equality_iff' does not depend on any axioms
 'SedenionPG32.CD.Ratio.attained' does not depend on any axioms
+'SedenionPG32.CD.Ratio.spanning_iff' does not depend on any axioms
 'SedenionPG32.CD.Sparse.Action.Pred' does not depend on any axioms
 'SedenionPG32.CD.Sparse.Action.Sends' does not depend on any axioms
 'SedenionPG32.CD.Sparse.Action.Orbit' does not depend on any axioms
@@ -1521,10 +1587,17 @@ OK SlimResults
 'SedenionPG32.CD.Sparse.sameBody' does not depend on any axioms
 'SedenionPG32.CD.Sparse.layerInj' does not depend on any axioms
 'SedenionPG32.CD.Sparse.uniqueCode' does not depend on any axioms
-Verified 108 modules, 1414 declarations, 970 theorems, 0 axiom dependencies.
-Inventory {'abbrev': 31, 'class': 1, 'def': 352, 'inductive': 3, 'instance': 51, 'structure': 6, 'theorem': 970}
-Reference imports, 34 targets, masks, orbits, seeds, IQ and adaptive controls OK
+'SedenionPG32.CD.Ratio.minimal_exception' does not depend on any axioms
+'SedenionPG32.CD.Ratio.hereditary_test' does not depend on any axioms
+'SedenionPG32.CD.Ratio.tensor_blocks' does not depend on any axioms
+'SedenionPG32.CD.Ratio.sign_obstruction' does not depend on any axioms
+'SedenionPG32.CD.Ratio.indistinguishable' does not depend on any axioms
+Verified 116 modules, 1477 declarations, 1015 theorems, 0 axiom dependencies.
+Inventory {'abbrev': 31, 'class': 1, 'def': 367, 'inductive': 3, 'instance': 54, 'structure': 6, 'theorem': 1015}
+Reference imports, 42 targets, masks, orbits, seeds, IQ and adaptive controls OK
 Negative control OK. Comparator rejected the proved converse on statement mismatch.
 Adaptive negative control OK. Comparator rejected the proved threshold converse.
 Ratio negative control OK. Comparator rejected the reversed sublinear criterion.
 Slim negative control OK. Comparator rejected the reversed equality criterion.
+Wire negative control OK. Comparator rejected the reversed minimal exception.
+Probe negative control OK. Comparator rejected the reversed sign test.

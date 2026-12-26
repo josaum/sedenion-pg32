@@ -6,7 +6,7 @@ project:
   - PG32 project contributors
   license: NOASSERTION
   description: Real ambient freedom, lifted GL(3,2) actions, sparse and closed orbits, optimal coordinate
-    covers, quantitative packing bounds, stability and equality for two labels per row, additive amplification, the strong square of a seven-cycle, exact adaptive plans and finite real and complex measurement laws.
+    covers, quantitative packing bounds, stability and equality for two labels per row, minimal exceptions, signed tensor blocks, sign tests, additive amplification, the strong square of a seven-cycle, exact adaptive plans and finite real and complex measurement laws.
 sources:
 - title: Free coordinate supports in the Cayley–Dickson tower
   id: ../../preprints/Free-Supports-Cayley-Dickson/FreeSupports.pdf
@@ -16,7 +16,7 @@ sources:
   id: ../../preprints/Heptagon-Stability/HeptagonStability.pdf
   type: article
   relationship: formalizes
-  note: Theorem 1 for the tower. The two generalizations on page 5 are paper arguments.
+  note: Theorem 1 for the tower and the finite certificates on pages 7–8. The generalizations on page 5, probability calculations and arithmetic interpretations on page 9 are paper arguments.
 - title: Zero-Divisor-Free Coordinate Cells in the Cayley-Dickson Tower
   authors:
   - Pedro Barone Agourakis

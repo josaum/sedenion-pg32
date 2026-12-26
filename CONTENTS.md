@@ -30,6 +30,14 @@ The sharp bound $3\theta\le4\alpha$ holds through 64D. The tower admits exact pa
 
 ### [Heptagon stability in the Cayley–Dickson tower](preprints/Heptagon-Stability/HeptagonStability.pdf)
 
-At every stage, when each row uses at most two labels from $1,\ldots,7$ and no zero label, there is an induced union of $r$ disjoint seven-cycles with $3r\le\alpha$ and $10\theta\le13\alpha+r$. Equality in $3\theta\le4\alpha$ is equivalent to the existence of such an induced union with $\alpha=3r$.
+At every stage, when each row uses at most two labels from $1,\ldots,7$ and no zero label, there is an induced union of $r$ disjoint seven-cycles with $3r\le\alpha$ and $10\theta\le13\alpha+r$. Equality in $3\theta\le4\alpha$ is equivalent to the existence of such an induced union with $\alpha=3r$. In fact the union must exhaust the graph.
 
-[Nine targets](lean/tower/SedenionPG32/SlimResults.lean) · [Reference](lean/tower/ComparatorChallenges/Slim.lean) · [Proof map](lean/tower/docs/003.md) · [Source and originality review](preprints/Heptagon-Stability/)
+[Ten targets](lean/tower/SedenionPG32/SlimResults.lean) · [Reference](lean/tower/ComparatorChallenges/Slim.lean) · [Proof map](lean/tower/docs/003.md) · [Source and originality review](preprints/Heptagon-Stability/)
+
+## 004 · Minimal exceptions and multiplication signs
+
+### [What the three cuts forget](lean/tower/docs/004.md)
+
+In the two-label class, the minimal induced violations of $10\theta\le13\alpha$ are exactly seven-cycles. Two equal-size demands can have identical spectra across all three flattenings of the multiplication tensor and differ fourfold in cover cost. For arbitrary supports, a sign test certifies compatibility at every stage.
+
+[Five targets on exceptions and cuts](lean/tower/SedenionPG32/WireResults.lean) · [Two targets on signs](lean/tower/SedenionPG32/ProbeResults.lean) · [Manuscript, pages 7–9](preprints/Heptagon-Stability/HeptagonStability.pdf)
