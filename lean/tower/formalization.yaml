@@ -6,7 +6,7 @@ project:
   - PG32 project contributors
   license: NOASSERTION
   description: Real ambient freedom, lifted GL(3,2) actions, sparse and closed orbits, optimal coordinate
-    covers, quantitative packing bounds, additive amplification, the strong square of a seven-cycle, exact adaptive plans and finite real and complex measurement laws.
+    covers, quantitative packing bounds, stability and equality for two labels per row, additive amplification, the strong square of a seven-cycle, exact adaptive plans and finite real and complex measurement laws.
 sources:
 - title: Free coordinate supports in the Cayley–Dickson tower
   id: ../../preprints/Free-Supports-Cayley-Dickson/FreeSupports.pdf
@@ -166,6 +166,51 @@ status:
   - comparator_config: ComparatorChallenges/Ratio.json
     declaration: SedenionPG32.CD.Ratio.violation_budget
     file: SedenionPG32/RatioResults.lean
+    sorry_count: 0
+    axioms: []
+  - comparator_config: ComparatorChallenges/Slim.json
+    declaration: SedenionPG32.CD.Ratio.row_criterion
+    file: SedenionPG32/SlimResults.lean
+    sorry_count: 0
+    axioms: []
+  - comparator_config: ComparatorChallenges/Slim.json
+    declaration: SedenionPG32.CD.Ratio.row_density
+    file: SedenionPG32/SlimResults.lean
+    sorry_count: 0
+    axioms: []
+  - comparator_config: ComparatorChallenges/Slim.json
+    declaration: SedenionPG32.CD.Ratio.tailored_bound
+    file: SedenionPG32/SlimResults.lean
+    sorry_count: 0
+    axioms: []
+  - comparator_config: ComparatorChallenges/Slim.json
+    declaration: SedenionPG32.CD.Ratio.critical_shape
+    file: SedenionPG32/SlimResults.lean
+    sorry_count: 0
+    axioms: []
+  - comparator_config: ComparatorChallenges/Slim.json
+    declaration: SedenionPG32.CD.Ratio.row_ratio
+    file: SedenionPG32/SlimResults.lean
+    sorry_count: 0
+    axioms: []
+  - comparator_config: ComparatorChallenges/Slim.json
+    declaration: SedenionPG32.CD.Ratio.row_stability
+    file: SedenionPG32/SlimResults.lean
+    sorry_count: 0
+    axioms: []
+  - comparator_config: ComparatorChallenges/Slim.json
+    declaration: SedenionPG32.CD.Ratio.row_excess
+    file: SedenionPG32/SlimResults.lean
+    sorry_count: 0
+    axioms: []
+  - comparator_config: ComparatorChallenges/Slim.json
+    declaration: SedenionPG32.CD.Ratio.equality_iff
+    file: SedenionPG32/SlimResults.lean
+    sorry_count: 0
+    axioms: []
+  - comparator_config: ComparatorChallenges/Slim.json
+    declaration: SedenionPG32.CD.Ratio.attained
+    file: SedenionPG32/SlimResults.lean
     sorry_count: 0
     axioms: []
 automation:

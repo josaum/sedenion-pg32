@@ -1,0 +1,18 @@
+{
+  "challenge_module": "ComparatorChallenges.Slim",
+  "solution_module": "SedenionPG32.SlimResults",
+  "theorem_names": [
+    "SedenionPG32.CD.Ratio.row_criterion",
+    "SedenionPG32.CD.Ratio.row_density",
+    "SedenionPG32.CD.Ratio.tailored_bound",
+    "SedenionPG32.CD.Ratio.critical_shape",
+    "SedenionPG32.CD.Ratio.row_ratio",
+    "SedenionPG32.CD.Ratio.row_stability",
+    "SedenionPG32.CD.Ratio.row_excess",
+    "SedenionPG32.CD.Ratio.equality_iff",
+    "SedenionPG32.CD.Ratio.attained"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [],
+  "enable_nanoda": false
+}

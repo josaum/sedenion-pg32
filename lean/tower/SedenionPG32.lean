@@ -1,1 +1,1 @@
-import SedenionPG32.RatioResults
+import SedenionPG32.SlimResults

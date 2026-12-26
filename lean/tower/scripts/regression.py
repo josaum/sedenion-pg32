@@ -21,6 +21,8 @@ ADAPTIVE = ["cube_law", "cycle_gap", "threshold", "exact_plan", "planned_iq"]
 
 RATIO = ["bounds", "through_64", "violation", "intervals", "replication", "constant_iff", "asymptotic_iff", "strong_square", "fractional", "fano_game", "violation_budget"]
 
+SLIM = ["row_criterion", "row_density", "tailored_bound", "critical_shape", "row_ratio", "row_stability", "row_excess", "equality_iff", "attained"]
+
 def require(condition, msg):
     if not condition:
         raise RuntimeError(msg)
@@ -62,6 +64,17 @@ def main():
             "Ratio reference must stop before RatioResults")
     require(re.findall(r"^theorem (\w+)", base, re.M) == RATIO,
             "Unexpected ratio reference declarations")
+    slim = json.loads((C/"Slim.json").read_text())
+    rows = ["SedenionPG32.CD.Ratio." + key for key in SLIM]
+    require(slim == dict(challenge_module="ComparatorChallenges.Slim",
+                         solution_module="SedenionPG32.SlimResults", theorem_names=rows,
+                         definition_names=[], permitted_axioms=[], enable_nanoda=False),
+            "Unreviewed change in the two-label contract")
+    thin = (C/"Slim.lean").read_text()
+    require(re.findall(r"^import (.+)$", thin, re.M) == ["SedenionPG32.CDSharpRows"],
+            "Two-label reference must stop before SlimResults")
+    require(re.findall(r"^theorem (\w+)", thin, re.M) == SLIM,
+            "Unexpected two-label reference declarations")
     for p in ROOT.rglob("*.lean"):
         if ".lake" in p.parts:
             continue
@@ -76,10 +89,10 @@ def main():
         hint = Path("SedenionPG32/SparseHints.lean")
         require((d/hint).read_bytes()==(ROOT/hint).read_bytes(), "Seed table changed")
         for script, basename in [("crosscheck.py","crosscheck"),("check_iq.py","iq"),
-                                 ("check_adaptive.py","adaptive")]:
+                                 ("check_adaptive.py","adaptive"),("check_slim.py","slim")]:
             actual = json.loads(run(sys.executable,script))
             require(actual==json.loads((ROOT/"evidence"/(basename+".json")).read_text()),script)
-        print("Reference imports, 25 targets, masks, orbits, seeds, IQ and adaptive controls OK", flush=True)
+        print("Reference imports, 34 targets, masks, orbits, seeds, IQ and adaptive controls OK", flush=True)
         for file in ["lakefile.toml","lake-manifest.json","lean-toolchain"]:
             shutil.copyfile(ROOT/file,d/file)
         for p in (ROOT/"SedenionPG32").glob("*.lean"):
@@ -125,5 +138,20 @@ def main():
             print(test.stdout)
             raise RuntimeError("The reversed sublinear criterion must fail on statement mismatch")
         print("Ratio negative control OK. Comparator rejected the reversed sublinear criterion.")
+        swapped = thin.replace("3*n = 4*m ↔ ∃ r, m = 3*r ∧ Copies S r",
+                               "(∃ r, m = 3*r ∧ Copies S r) ↔ 3*n = 4*m", 1)
+        swapped = swapped.replace("exactCases h t a", "(exactCases h t a).symm", 1)
+        require(swapped != thin, "The equality mutation did not apply")
+        (d/"ComparatorChallenges"/"Reverse.lean").write_text(swapped)
+        target = rows[SLIM.index("equality_iff")]
+        slim.update(challenge_module="ComparatorChallenges.Reverse", theorem_names=[target])
+        (d/"Reverse.json").write_text(json.dumps(slim))
+        test = subprocess.run(["lake", "env", "comparator", "Reverse.json"], cwd=d,
+                              stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+        expect = "Challenge and solution theorem statement do not match: '" + target + "'"
+        if test.returncode == 0 or expect not in test.stdout:
+            print(test.stdout)
+            raise RuntimeError("The reversed equality must fail on statement mismatch")
+        print("Slim negative control OK. Comparator rejected the reversed equality criterion.")
 if __name__=="__main__":
     main()
