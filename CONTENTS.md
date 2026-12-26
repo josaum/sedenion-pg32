@@ -14,6 +14,14 @@ At each dimension $D=8\cdot2^k$, classify all nonempty free imaginary supports u
 | [Originality audit](preprints/Free-Supports-Cayley-Dickson/Originality.md) | Earlier work and provisional claims separated |
 | [Lean project](lean/tower/README.md) · [Formalization catalogue](lean/tower/formalization.yaml) | Lean 4.34.1, no package dependencies |
 | [Statement map](lean/tower/docs/001.md) · [Comparator](lean/tower/ComparatorChallenges/README.md) | Fourteen reference statements with no placeholders or allowed axioms |
-| [Reproduction evidence](lean/tower/evidence/README.md) | Local clean rebuild, CI replay and two negative controls |
+| [Reproduction evidence](lean/tower/evidence/README.md) | Local clean rebuild, CI replay and three negative controls |
 
 The [earlier closed-cell preprint](https://doi.org/10.5281/zenodo.21665205) and [Donahue's right-compatibility graph](https://github.com/0thernes/cayley-dickson-terrace-frontier/blob/7e2a03df34c91e57e4466758fc255456bfbff4af/paper/main.tex) are the key starting points. Human review of the definitions, priority and authorship is pending.
+
+## 002 · Covering, packing and codes
+
+### [How large can the adaptive cover gap be?](lean/tower/docs/002.md)
+
+The sharp bound $3\theta\le4\alpha$ holds through 64D. The tower admits exact parity replication, so a uniform sublinear error would imply the exact inequality in every dimension. The note gives necessary conditions on violations, a finite minimax certificate for the Fano cuts and a separate calculation for the strong square of the seven-cycle.
+
+[Eleven additional statements](lean/tower/SedenionPG32/RatioResults.lean) · [Reference](lean/tower/ComparatorChallenges/Ratio.lean) · [Verification record](lean/tower/evidence/README.md)

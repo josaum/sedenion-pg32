@@ -1,10 +1,12 @@
 # Free coordinate supports in the Cayley–Dickson tower
 
-[Manuscript](../../preprints/Free-Supports-Cayley-Dickson/FreeSupports.pdf) · [Statement map](docs/001.md) · [Machine-readable catalogue](formalization.yaml) · [Replay evidence](evidence/README.md)
+[Manuscript](../../preprints/Free-Supports-Cayley-Dickson/FreeSupports.pdf) · [Statement map](docs/001.md) · [Ratio note](docs/002.md) · [Machine-readable catalogue](formalization.yaml) · [Replay evidence](evidence/README.md)
 
 This is a standalone Lean 4.34.1 project. Run Lake here. The two older Lean trees have their own toolchains and dependency policies.
 
 The main objects are the standard real Cayley–Dickson product, nonempty sets of permitted imaginary axes and the action on their indices. A free support must allow arbitrary real coefficients and trivial kernels against the entire ambient algebra. The scalar coefficient is unrestricted. At dimension $D=8\cdot2^k$, the minimum size of a family of free supports covering all imaginary axes is $2^k$. The family may overlap. The joint energy theorem uses a partition.
+
+The [quantitative extension](docs/002.md) proves $3\theta\le4\alpha$ for every demand through 64D. A uniform sublinear error in the same inequality would suffice to settle it at all stages. The unrestricted bound remains open from 128D.
 
 ## Reproduce the full check
 
@@ -25,15 +27,16 @@ With these tools on PATH, the individual checks run as follows.
 ```sh
 lake env comparator ComparatorChallenges/Tower.json
 lake env comparator ComparatorChallenges/Adaptive.json
+lake env comparator ComparatorChallenges/Ratio.json
 lake build SedenionPG32
 python3 verify.py
 python3 scripts/regression.py
 lake env lean Examples.lean
 ```
 
-- **Statement check.** Nine statements in [Tower.lean](ComparatorChallenges/Tower.lean) are checked against [Results.lean](SedenionPG32/Results.lean). Five more in [Adaptive.lean](ComparatorChallenges/Adaptive.lean) are checked against [AdaptiveResults.lean](SedenionPG32/AdaptiveResults.lean). Both allowlists are empty. The reference proofs also have no placeholders. The lower definitions and lemmas are shared. Read the [trust boundary](ComparatorChallenges/README.md) before changing them.
-- **Source audit.** [verify.py](verify.py) rebuilds 72 modules from source in a fresh temporary directory with a restricted import path. It matches [Audit.lean](Audit.lean) to the inventory and requires a clean `#print axioms` line for each of 1,056 named declarations, including 716 theorems. This count excludes generated auxiliaries, the import-only root and the separate reference copies. The inventory follows the project's top-level declaration style. It is a source scan, with transitive dependencies checked by Lean.
-- **Controls.** The regression script rejects forbidden source constructs, regenerates the finite Fano witness table, checks the fixed integer results and compares eight Lean plans with independent dynamic programming. Comparator must reject two valid proofs of reversed equivalences, one per challenge. Both diagnostics must match.
+- **Statement check.** Nine statements in [Tower.lean](ComparatorChallenges/Tower.lean) are checked against [Results.lean](SedenionPG32/Results.lean). Five more in [Adaptive.lean](ComparatorChallenges/Adaptive.lean) are checked against [AdaptiveResults.lean](SedenionPG32/AdaptiveResults.lean). Eleven additional statements in [Ratio.lean](ComparatorChallenges/Ratio.lean) are checked against [RatioResults.lean](SedenionPG32/RatioResults.lean). All three allowlists are empty. The reference proofs also have no placeholders. The lower definitions and lemmas are shared. Read the [trust boundary](ComparatorChallenges/README.md) before changing them.
+- **Source audit.** [verify.py](verify.py) rebuilds 91 modules from source in a fresh temporary directory with a restricted import path. It matches [Audit.lean](Audit.lean) to the inventory and requires a clean `#print axioms` line for each of 1,266 named declarations, including 860 theorems. This count excludes generated auxiliaries, the import-only root and the separate reference copies. The inventory follows the project's top-level declaration style. It is a source scan, with transitive dependencies checked by Lean.
+- **Controls.** The regression script rejects forbidden source constructs, regenerates the finite Fano witness table, checks the fixed integer results and compares eight Lean plans with independent dynamic programming. Comparator must reject three valid proofs of reversed equivalences, one per challenge. All three diagnostics must match.
 - **Scope.** No Mathlib, user axioms, `sorry`, `native_decide` or standard axiom dependencies appear in the audited library. The audit covers this project only. The core natural numbers and integers, Lean kernel, elaboration and build tools remain part of the computing environment.
 
 ## Run the exact planner
