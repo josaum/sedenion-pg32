@@ -6,12 +6,17 @@ project:
   - PG32 project contributors
   license: NOASSERTION
   description: Real ambient freedom, lifted GL(3,2) actions, sparse and closed orbits, optimal coordinate
-    covers, packing gaps, exact adaptive plans and finite real and complex measurement laws.
+    covers, quantitative packing bounds, stability and equality for two labels per row, minimal exceptions, signed tensor blocks, sign tests, additive amplification, the strong square of a seven-cycle, exact adaptive plans and finite real and complex measurement laws.
 sources:
 - title: Free coordinate supports in the Cayley–Dickson tower
   id: ../../preprints/Free-Supports-Cayley-Dickson/FreeSupports.pdf
   type: article
   relationship: formalizes
+- title: Heptagon stability in the Cayley–Dickson tower
+  id: ../../preprints/Heptagon-Stability/HeptagonStability.pdf
+  type: article
+  relationship: formalizes
+  note: Theorem 1 for the tower and the finite certificates on pages 7–8. The generalizations on page 5, probability calculations and arithmetic interpretations on page 9 are paper arguments.
 - title: Zero-Divisor-Free Coordinate Cells in the Cayley-Dickson Tower
   authors:
   - Pedro Barone Agourakis
@@ -111,6 +116,146 @@ status:
   - comparator_config: ComparatorChallenges/Adaptive.json
     declaration: SedenionPG32.CD.Adaptive.planned_iq
     file: SedenionPG32/AdaptiveResults.lean
+    sorry_count: 0
+    axioms: []
+  - comparator_config: ComparatorChallenges/Ratio.json
+    declaration: SedenionPG32.CD.Ratio.bounds
+    file: SedenionPG32/RatioResults.lean
+    sorry_count: 0
+    axioms: []
+  - comparator_config: ComparatorChallenges/Ratio.json
+    declaration: SedenionPG32.CD.Ratio.through_64
+    file: SedenionPG32/RatioResults.lean
+    sorry_count: 0
+    axioms: []
+  - comparator_config: ComparatorChallenges/Ratio.json
+    declaration: SedenionPG32.CD.Ratio.violation
+    file: SedenionPG32/RatioResults.lean
+    sorry_count: 0
+    axioms: []
+  - comparator_config: ComparatorChallenges/Ratio.json
+    declaration: SedenionPG32.CD.Ratio.intervals
+    file: SedenionPG32/RatioResults.lean
+    sorry_count: 0
+    axioms: []
+  - comparator_config: ComparatorChallenges/Ratio.json
+    declaration: SedenionPG32.CD.Ratio.replication
+    file: SedenionPG32/RatioResults.lean
+    sorry_count: 0
+    axioms: []
+  - comparator_config: ComparatorChallenges/Ratio.json
+    declaration: SedenionPG32.CD.Ratio.constant_iff
+    file: SedenionPG32/RatioResults.lean
+    sorry_count: 0
+    axioms: []
+  - comparator_config: ComparatorChallenges/Ratio.json
+    declaration: SedenionPG32.CD.Ratio.asymptotic_iff
+    file: SedenionPG32/RatioResults.lean
+    sorry_count: 0
+    axioms: []
+  - comparator_config: ComparatorChallenges/Ratio.json
+    declaration: SedenionPG32.CD.Ratio.strong_square
+    file: SedenionPG32/RatioResults.lean
+    sorry_count: 0
+    axioms: []
+  - comparator_config: ComparatorChallenges/Ratio.json
+    declaration: SedenionPG32.CD.Ratio.fractional
+    file: SedenionPG32/RatioResults.lean
+    sorry_count: 0
+    axioms: []
+  - comparator_config: ComparatorChallenges/Ratio.json
+    declaration: SedenionPG32.CD.Ratio.fano_game
+    file: SedenionPG32/RatioResults.lean
+    sorry_count: 0
+    axioms: []
+  - comparator_config: ComparatorChallenges/Ratio.json
+    declaration: SedenionPG32.CD.Ratio.violation_budget
+    file: SedenionPG32/RatioResults.lean
+    sorry_count: 0
+    axioms: []
+  - comparator_config: ComparatorChallenges/Slim.json
+    declaration: SedenionPG32.CD.Ratio.row_criterion
+    file: SedenionPG32/SlimResults.lean
+    sorry_count: 0
+    axioms: []
+  - comparator_config: ComparatorChallenges/Slim.json
+    declaration: SedenionPG32.CD.Ratio.row_density
+    file: SedenionPG32/SlimResults.lean
+    sorry_count: 0
+    axioms: []
+  - comparator_config: ComparatorChallenges/Slim.json
+    declaration: SedenionPG32.CD.Ratio.tailored_bound
+    file: SedenionPG32/SlimResults.lean
+    sorry_count: 0
+    axioms: []
+  - comparator_config: ComparatorChallenges/Slim.json
+    declaration: SedenionPG32.CD.Ratio.critical_shape
+    file: SedenionPG32/SlimResults.lean
+    sorry_count: 0
+    axioms: []
+  - comparator_config: ComparatorChallenges/Slim.json
+    declaration: SedenionPG32.CD.Ratio.row_ratio
+    file: SedenionPG32/SlimResults.lean
+    sorry_count: 0
+    axioms: []
+  - comparator_config: ComparatorChallenges/Slim.json
+    declaration: SedenionPG32.CD.Ratio.row_stability
+    file: SedenionPG32/SlimResults.lean
+    sorry_count: 0
+    axioms: []
+  - comparator_config: ComparatorChallenges/Slim.json
+    declaration: SedenionPG32.CD.Ratio.row_excess
+    file: SedenionPG32/SlimResults.lean
+    sorry_count: 0
+    axioms: []
+  - comparator_config: ComparatorChallenges/Slim.json
+    declaration: SedenionPG32.CD.Ratio.equality_iff
+    file: SedenionPG32/SlimResults.lean
+    sorry_count: 0
+    axioms: []
+  - comparator_config: ComparatorChallenges/Slim.json
+    declaration: SedenionPG32.CD.Ratio.attained
+    file: SedenionPG32/SlimResults.lean
+    sorry_count: 0
+    axioms: []
+  - comparator_config: ComparatorChallenges/Slim.json
+    declaration: SedenionPG32.CD.Ratio.spanning_iff
+    file: SedenionPG32/SlimResults.lean
+    sorry_count: 0
+    axioms: []
+  - comparator_config: ComparatorChallenges/Wire.json
+    declaration: SedenionPG32.CD.Ratio.minimal_exception
+    file: SedenionPG32/WireResults.lean
+    sorry_count: 0
+    axioms: []
+  - comparator_config: ComparatorChallenges/Wire.json
+    declaration: SedenionPG32.CD.Ratio.hereditary_test
+    file: SedenionPG32/WireResults.lean
+    sorry_count: 0
+    axioms: []
+  - comparator_config: ComparatorChallenges/Wire.json
+    declaration: SedenionPG32.CD.Ratio.tensor_blocks
+    file: SedenionPG32/WireResults.lean
+    sorry_count: 0
+    axioms: []
+  - comparator_config: ComparatorChallenges/Wire.json
+    declaration: SedenionPG32.CD.Ratio.sign_obstruction
+    file: SedenionPG32/WireResults.lean
+    sorry_count: 0
+    axioms: []
+  - comparator_config: ComparatorChallenges/Wire.json
+    declaration: SedenionPG32.CD.Ratio.indistinguishable
+    file: SedenionPG32/WireResults.lean
+    sorry_count: 0
+    axioms: []
+  - comparator_config: ComparatorChallenges/Probe.json
+    declaration: SedenionPG32.CD.Ratio.local_test
+    file: SedenionPG32/ProbeResults.lean
+    sorry_count: 0
+    axioms: []
+  - comparator_config: ComparatorChallenges/Probe.json
+    declaration: SedenionPG32.CD.Ratio.sign_pair
+    file: SedenionPG32/ProbeResults.lean
     sorry_count: 0
     axioms: []
 automation:

@@ -2,6 +2,8 @@
 
 **Assessment dated 25 December 2026.** Updated for the second PG32 draft. This is a mathematical priority screen and source comparison. It gives no assurance of worldwide priority, text uniqueness, patentability or publication readiness. It has not been independently peer reviewed.
 
+For the later two-label stability theorem and its separate priority screen, see [note 003](../Heptagon-Stability/Originality.md). This file concerns draft 2.
+
 ## Editorial decision
 
 Lead with the complete orbit invariant for arbitrary free supports, the optimal universal coordinate cover and the explicit demands with a strict gap between packing and covering. State the ordinary support count as a consequence of the graph recursion. Give explicit credit for the closed-cell classification and for the recursion. Treat the real and complex channel identities as applications with stated assumptions.

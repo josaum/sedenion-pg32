@@ -1,0 +1,14 @@
+{
+  "challenge_module": "ComparatorChallenges.Wire",
+  "solution_module": "SedenionPG32.WireResults",
+  "theorem_names": [
+    "SedenionPG32.CD.Ratio.minimal_exception",
+    "SedenionPG32.CD.Ratio.hereditary_test",
+    "SedenionPG32.CD.Ratio.tensor_blocks",
+    "SedenionPG32.CD.Ratio.sign_obstruction",
+    "SedenionPG32.CD.Ratio.indistinguishable"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [],
+  "enable_nanoda": false
+}

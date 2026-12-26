@@ -1,1 +1,1 @@
-import SedenionPG32.AdaptiveResults
+import SedenionPG32.ProbeResults

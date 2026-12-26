@@ -1,0 +1,287 @@
+% XeLaTeX twice. The document is self-contained.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=26mm,bottom=26mm,headheight=15pt,headsep=10mm,footskip=13mm]{geometry}
+\usepackage{amsmath,amsthm,fontspec,unicode-math,booktabs,array,xcolor,fancyhdr,titlesec}
+\usepackage{tikz}
+\usepackage{hyperref}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=.88]{Latin Modern Mono}
+\setmathfont{Latin Modern Math}
+\definecolor{deep}{HTML}{112B44}
+\definecolor{accent}{HTML}{006E6C}
+\definecolor{slate}{HTML}{4B6072}
+\hypersetup{colorlinks=true,urlcolor=accent,citecolor=accent,linkcolor=accent,
+pdftitle={Heptagon stability in the Cayley-Dickson tower},pdfauthor={PG32 project, working manuscript}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{deep}\textbf{PG32}\quad\color{slate}Combinatorics}
+\fancyhead[R]{\sffamily\small\color{slate}Research note 003\quad 26 December 2026}
+\fancyfoot[L]{\sffamily\small\color{slate}Heptagon stability\quad/\quad Lean 4.34.1}
+\fancyfoot[R]{\sffamily\small\color{deep}\thepage}
+\renewcommand\headrule{\color{accent}\hrule height .55pt}
+\titleformat{\section}{\sffamily\LARGE\bfseries\color{deep}}{\color{accent}\thesection}{.7em}{}
+\titleformat{\subsection}{\sffamily\large\bfseries\color{deep}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{0pt}{12pt}
+\titlespacing*{\subsection}{0pt}{9pt}{4pt}
+\newtheoremstyle{pg}{7pt}{5pt}{\normalfont}{}{\color{deep}\bfseries}{.}{.5em}{}
+\theoremstyle{pg}\newtheorem{thm}{Theorem}\newtheorem{lem}[thm]{Lemma}
+\newcommand{\A}{\mathbb A}\newcommand{\F}{\mathbb F}\newcommand{\R}{\mathbb R}
+\newcommand{\G}{\mathrm{GL}(3,2)}
+\newcommand{\lo}{\ell}\newcommand{\hi}{u}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\tagline}[1]{\par\smallskip{\small\color{accent}\sffamily\textbf{Lean}\quad\texttt{#1}}\par}
+\newcommand{\src}[2]{\href{#1}{#2}}
+\newcommand{\divline}{\par\medskip{\color{accent}\hrule height .5pt}\medskip}
+\renewcommand{\arraystretch}{1.13}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{1.4em}
+\linespread{1.105}
+\raggedbottom
+\begin{document}
+
+{\sffamily\small\bfseries\color{accent}CAYLEY--DICKSON TOWER \quad / \quad EXTREMAL GRAPH THEORY}\par
+\vspace{3mm}
+{\sffamily\fontsize{25}{29}\selectfont\color{deep}\bfseries
+Heptagon stability in the\\Cayley--Dickson tower}\par
+\vspace{1mm}
+{\sffamily\large\color{slate}A stability theorem for two labels per octonion row}\par
+{\sffamily\small PG32 project \quad\textbullet\quad Working draft for author review}\par
+\divline
+A seven-cycle requires four cliques to cover its vertices and admits an independent set of size three. We show that every instance attaining this ratio in a hereditary class of Cayley--Dickson demands is itself a disjoint union of seven-cycles. Even a smaller excess above $13/10$ forces a quantitative number of them.
+
+\subsection*{The graph and the scope}
+Write an axis index in dimension $8\cdot2^k$ as $8u+i$, with $u$ a binary word of length $k$ and $0\le i<8$. We take any set $S$ of axes with $i\ne0$ and at most two labels $i$ over each $u$. Empty rows are allowed. This gives $29^{2^k}$ masks including the empty mask. In particular, all indices divisible by eight are excluded, including the scalar.
+
+Join two distinct axes if their left multiplication operators anticommute. Let $\theta$ be the least number of vertex cliques covering $S$ and $\alpha$ the largest number of mutually nonadjacent vertices. The tower classification identifies these cliques with supports free against the entire algebra. Cover classes may overlap and may extend beyond $S$. Restriction gives the same optimum. Here $\theta$ is integral.
+
+\begin{thm}[Stability and equality]
+At every stage $k$, some $r\ge0$ satisfies
+\[
+ G[S]\ \text{contains an induced }rC_7,\qquad
+ 3r\le\alpha,\qquad 10\theta\le13\alpha+r.
+\]
+Here $rC_7$ means the disjoint union of $r$ cycles, with no edge between copies. Consequently
+\[
+ \boxed{\ 3\theta\le4\alpha\ }\qquad
+ 3\theta=4\alpha\ \Longleftrightarrow\
+ G[S]\cong rC_7\quad\text{for some } r\ge0.
+\]
+If there is no induced seven-cycle, then $10\theta\le13\alpha$.
+\end{thm}
+Substituting $r\le\alpha/3$ gives the bound. Equality forces $3r=\alpha$. The extension argument on page 3 shows that every vertex then belongs to the indicated union. Conversely, each component of $rC_7$ contributes exactly four classes and three independent points. The empty instance uses $r=0$. The $4/3$ bound is attained by a nonempty set at every stage $k\ge2$. We do not assert sharpness of $13/10$.
+
+\subsection*{Why count separated copies?}
+If $\theta/\alpha=4/3-\varepsilon$ with $\alpha>0$, the certificate gives $3r\ge(1-30\varepsilon)\alpha$. Near equality forces an induced subgraph accounting for almost the entire packing number. This is a statement about packing number. At exact equality, every vertex is accounted for.
+
+\tagline{SlimResults.lean \quad row\_excess \quad spanning\_iff \quad row\_stability \quad attained}
+\newpage
+\section{Why the obstruction has seven vertices}
+On the specified axes the graph is induced in $Q_k\mathbin{□} K_7$. In a row all labels are adjacent. Between rows only equal labels over a cube edge are adjacent. This follows by induction from mixed rigidity and the two same-half rules. A triangle would have to lie in one row or one bipartite column, both impossible. There is also no closed walk of length five. Indeed, the number of row changes is even. Exactly one label change cannot return to the initial label. Three or five label changes in five steps force consecutive changes in the same row, hence a backtrack. Removing it leaves a triangle, which is impossible.
+
+\subsection*{Reduce to critical pieces}
+Delete any vertex whose removal preserves $\theta$. Split a disconnected graph into its components. Both optima add across components, and deletion cannot increase $\alpha$. In any remaining nonempty connected piece every deletion lowers $\theta$. Gallai's theorem applied to the complement gives
+\[
+ 2c\le N+1,\qquad c=\theta,\quad N=|S|.
+\]
+The Lean proof gives the needed reduction directly. In a triangle-free graph an optimal partition consists of pairs and singletons. If $2c>N+1$, two singleton classes occur simultaneously. The transfer lemmas separate a vertex-critical demand admitting this configuration into two nonempty parts without cross edges. In the code a core has no simultaneously exposed pair and satisfies the displayed inequality.
+
+\subsection*{Two ways to cut the palette}
+Write $s$ for the number of single rows and $d$ for the number of double rows, so $N=2d+s$. For a binary cut of the seven labels, assign one side to the even rows and the other to the odd rows. Choose one eligible label in each possible row. This is an independent set. Reverse the assignment to obtain a second one. Their sizes sum to $s+d$ plus the number of double rows separated by the cut. In particular this sum is at most $2\alpha$ regardless of the choices within rows.
+
+The seven nonzero linear forms on $\mathbb F_2^3$ separate every pair four times. Summing the two assignments gives $7s+11d\le14\alpha$, or
+\[
+                 11N+3s\le28\alpha.                         \tag{1}
+\]
+For $d>0$ choose a double row and permute its labels to $1,2$. A permutation is only used to choose tests. It need not preserve the algebra. Read bit $i-1$ of each mask below as the side of label $i$.
+\[
+  \texttt{3,\ 14,\ 22,\ 25,\ 29,\ 37,\ 42,\ 45,\ 49,\ 54,\ 58}
+\]
+The pair $1,2$ is separated ten times, every other pair six. The eleven cuts yield $11s+17d+4\le22\alpha$, so
+\[
+                 17N+5s+8\le44\alpha.                      \tag{2}
+\]
+\tagline{CDCore \quad CDDensity \quad CDDeck \quad CDFocus \quad CDNarrow}
+\newpage
+
+\section{From the arithmetic to an induced cycle}
+\subsection*{Integer rounding}
+Put $a=\alpha$ on one critical piece. If $d=0$, the even and odd rows give $a\ge\lceil s/2\rceil\ge c$. If $s=0$, we have $c\le d$ and $11d\le14a$. In the remaining case, (2) and $2c\le N+1$ imply
+\[
+  34c\le 17N+17\le44a+9-5s\le44a+4.
+\]
+The last bound also holds in both boundary cases. If $10c>13a$, then
+\[
+              34(13a+1)\le 340c\le 440a+40,
+\]
+so $a\le3$. Checking $a=0,1,2,3$ leaves only $a=3$, $c=4$. Now $2c\le N+1$ and (1) force $7\le N\le84/11$, hence $N=7$.
+
+\subsection*{Why seven vertices force exactly the ring}
+A bipartite graph on seven vertices has an independent set of size at least four. This piece is therefore nonbipartite. Its shortest odd cycle has length at least seven by the row argument. It has exactly seven vertices and no chord, since a chord would produce a shorter odd cycle. Thus the critical piece is an induced $C_7$.
+
+The formal proof avoids importing a graph library. If no seven-step closed walk exists, the vertices reached in exactly two steps from $y$ form an independent set $E$, and those reached in three steps form an independent set $O$. An edge inside either set would close a walk of length five or seven. Each set has size at most three. A point outside $E\cup O$ can be added to $E$, since all neighbors of $E$ are in $O$. Thus $|E|\le2$.
+
+Criticality supplies two distinct neighbors $x,z$ of $y$. Otherwise deleting the unique neighbor, or any other vertex in the isolated case, leaves $y$ exposed as a singleton, contradicting the core condition. The pair $x,z$ is independent. All their neighbors belong to $E$. Outside $E\cup\{x,z\}$ at least three vertices remain. No triangle is possible, so two of them extend $x,z$ to an independent four-set. This contradiction supplies a seven-step walk. The absence of shorter odd walks makes its image induced.
+
+\subsection*{Reassemble the demand}
+In every exceptional piece retain the entire cycle. Each contributes exactly $10c-13a=1$, with $a=3$. Every other piece contributes at most zero. Add across the separated parts. Restoring a deleted vertex keeps the cost fixed, can only increase the packing number and cannot introduce edges between retained vertices. This proves the simultaneous certificate.
+
+\subsection*{Why no vertex is left at equality}
+Suppose $x$ lies outside the induced $rC_7$. On each cycle choose a neighbor of $x$ as position $0$ if possible, and any position otherwise. Positions $1,3,6$ are independent. None sees $x$. Indeed each can be reached from $0$ in exactly three steps, allowing backtracking. Adjacency to $x$ would close a five-step walk through $x$ and $0$. Thus all $3r$ chosen vertices together with $x$ are independent. This contradicts $\alpha=3r$ and proves Theorem 1. \hfill$\mathbin{□}$
+
+\tagline{CDLayers \quad CDDetect \quad CDStability \quad CDOutside \quad CDRigiditySeven}
+\newpage
+\section{Sharpness and a test that can fail}
+\subsection*{A four-row example}
+The ring below lies in dimension 32. Vertex labels are the original axis indices. A horizontal teal edge changes the low label in one row. A blue edge changes one high bit while preserving the low label. Dashed boxes enclose rows.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,pt/.style={circle,draw=deep,fill=white,minimum size=7.8mm,inner sep=0pt,font=\sffamily\bfseries\small,text=deep},line width=1.05pt]
+\foreach \x/\y/\b in {0/2.05/00,4.5/2.05/01,0/0/10,4.5/0/11}{
+  \draw[rounded corners=5pt,dashed,slate!60,line width=.6pt] (\x-.63,\y-.61) rectangle (\x+2.33,\y+.61);
+  \node[font=\ttfamily\small,text=slate] at (\x-.99,\y) {\b};
+}
+\draw[deep] (1.7,2.05) -- (4.5,2.05) -- (4.5,0);
+\draw[deep] (0,2.05) -- (0,0);
+\draw[deep] (1.7,0) -- (4.5,-1.13) -- (6.2,0);
+\draw[accent,line width=1.7pt] (0,2.05) -- (1.7,2.05) (0,0) -- (1.7,0) (4.5,0) -- (6.2,0);
+\foreach \x/\y/\a in {0/2.05/1,1.7/2.05/2,4.5/2.05/10,4.5/0/26,6.2/0/27,1.7/0/19,0/0/17}
+   \node[pt] at (\x,\y) {\a};
+\node[anchor=west,align=left,text=deep,font=\sffamily\small] at (7.5,1.78) {Packing of three\\$\{1,10,27\}$};
+\node[anchor=west,align=left,text=deep,font=\sffamily\small] at (7.5,.15) {Cover of four\\$\{1,17\},\ \{2\},$\\$\{10,26\},\ \{19,27\}$};
+\end{tikzpicture}
+\end{center}
+For $k=2+b$ use one copy per extra $b$-bit word. Even words keep labels $1,2,3$ and odd words use $4,5,6$ in the same order. Adjacent words have disjoint label sets. No edge joins distinct copies. This gives $(\theta,\alpha)=(4\cdot 2^b,3\cdot 2^b)$ at every such stage.
+
+\subsection*{Checking the converse carefully}
+A single cycle alone cannot certify equality for a larger graph. Add axis $12$ to the example. Its row $01$ previously contained only $10$. The new vertex is adjacent only to $10$. The packing $\{1,12,19,26\}$ has size four, and the four rows cover everything. The old induced cycle persists but the ratio is now one.
+\begin{center}\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Test in dimension 32 & Number of masks\\ \midrule
+Two labels at most in each row, including the empty mask & 707,281\\
+Containing at least one induced seven-cycle & 5,040\\
+Nonempty with $3\theta=4\alpha$ & 840\\
+Containing a seven-cycle with $\theta=\alpha$ & 4,200\\
+\bottomrule
+\end{tabular}
+\end{center}
+The separate Python check builds the product graph directly. For a chosen vertex it compares covering it singly with pairing it to each available neighbor. It computes independence by inclusion and exclusion, then tests seven-vertex subsets by degree and connectivity. This check is exhaustive only within the stated class in 32D.
+
+\textbf{Recognition.} Check degree two and component size seven everywhere. Given a row dictionary and a set of axes, test the row mate and $k$ possible bit flips per vertex. This takes $O((k+1)|S|)$ expected hash lookups. The independent implementation also checks examples through dimension 8,192.
+
+\tagline{CDSharpRows \quad Adaptive.gap \qquad Python\quad check\_slim.py}
+\newpage
+
+\section{What the proof uses}
+\subsection*{A transfer to partial list coloring}
+Consider a finite simple bipartite graph $B$. At each vertex give a list of zero, one or two distinct colors from a common seven-color palette. A partial list coloring chooses a color on some vertices and respects every edge with both ends colored. Form a graph $H$ on the available vertex--color pairs. Join choices at the same vertex and equal colors at adjacent vertices. Then $\alpha(H)$ is exactly the largest number of vertices that can be colored. Triangles are absent, so $\theta(H)=|V(H)|-\nu(H)$, where $\nu$ is the maximum matching size. Indeed the two-vertex classes in a minimum partition form a matching and any matching yields such a partition.
+
+The proof on pages 2--3 works with $B$ in place of the cube. It only needs a bipartition, the clique structure of each list, and the equality test across base edges. Hence Theorem 1 gives a stability inequality between a matching in the choice graph and a partial coloring of the base. The formalized base here is the binary cube.
+
+\subsection*{A palette-independent argument for equality}
+Here is a separate paper argument for an arbitrary finite palette. It keeps the $4/3$ bound and the equality criterion. The quantitative $13/10$ estimate above uses the seven-color hypothesis.
+
+On a critical piece make a multigraph on colors, with one edge per double row. Let $M$ be its maximum cut size. As before, $2a\ge d+s+M$. If $d=0$, bipartiteness gives $a\ge\lceil s/2\rceil\ge c$, with strict $3c<4a$ on nonempty pieces. Otherwise, random independent sides give mean cut size $d/2$, and a constant assignment cuts nothing. Hence $2M\ge d+1$. We have
+\[
+      4a\ge3d+2s+1,\qquad 3c\le 3d+3\lceil s/2\rceil .
+\]
+These imply $3c\le4a$ for all $s$ and equality requires both $s=1$ and $2M=d+1$.
+
+If there are parallel edges, conditioning their ends to be opposite gains at least one above $d/2$ in expectation. The same gain follows from two disjoint edges by orienting each independently across the cut. Either gain precludes equality. A simple graph whose edges pairwise intersect is a star or a triangle, up to isolated vertices. Indeed, given edges $ab,ac$, any edge missing $a$ must be $bc$ and then no further edge is possible. A star cuts all $d$ edges, forcing $d=1$. That case has only three vertices and is bipartite. A triangle gives $d=3$ and $N=7$, hence exactly the seven-cycle in the equality case. Sum over critical pieces. The extension argument on page 3 applies unchanged to the resulting induced union and forces it to span.
+
+\divline
+{\small\color{slate}The two extensions on this page are mathematical deductions for review. The Lean claims and the Comparator contract concern the stated Cayley--Dickson tower family.}
+\newpage
+\section{Scope, precedence and replay}
+\subsection*{Where to look for novelty}
+The relevant classical objects are critical graphs, partial list colorings and maximum cuts. Gallai's critical-graph inequality and its refinements supply the numerical reduction [1,2]. The earliest related coloring work we used studies how many vertices can be colored from short lists [3,4]. Voigt's result in particular supplies a three-quarters guarantee for uniform two-element lists on bipartite graphs. The general issue of odd holes in Cartesian products has a long history [5].
+
+The contributions proposed for independent review are the excess certificate in terms of an \emph{induced disjoint union}, the spanning rigidity at equality, and the adaptive cut argument in this tower. The restriction on interactions between cycles is essential to the proof. The reduction to critical pieces, the graph of a list assignment, the seven-cycle itself and the elementary random-cut bound all have existing precedents. This is a preliminary comparison. It does not establish priority.
+
+\subsection*{Machine verification}
+The separate \texttt{lean/tower} project uses Lean 4.34.1 without Mathlib. Six Comparator configurations compare 42 public statements against references with empty axiom allowlists. Ten stability targets are in \texttt{SlimResults.lean}. Seven more in \texttt{WireResults.lean} and \texttt{ProbeResults.lean} concern the addendum. The files share definitions and preliminary results. Comparator replays the Lean kernel and checks statement agreement. It does not validate the mathematical interpretation independently.
+
+A fresh compilation checks the dependencies of 1,477 named declarations including 1,015 theorems. Six negative controls reverse proved equivalences and require a statement mismatch. Run \texttt{bash lean/tower/scripts/check.sh} with the pinned tools described in the project README. The proof of Theorem 1 is independent of the numerical mask checks.
+
+The unrestricted tower problem remains open here from dimension 128. A row with three labels already induces a triangle. An internal generator with zero low label requires a separate adjacency rule. The arguments on pages 2--3 use the exclusions on page 1 throughout.
+\subsection*{Selected references}
+{\small
+[1] M. Stehlík. \href{https://doi.org/10.1016/S0095-8956(03)00069-8}{Critical graphs with connected complements}. JCT B 89 (2003), 189--194.\par
+[2] A. Gyárfás, A. Sebő and N. Trotignon. \href{https://doi.org/10.1016/j.jctb.2012.06.001}{The chromatic gap and its extremes}. JCT B 102 (2012), 1155--1178. See Propositions 3.11 and 3.13.\par
+[3] M. O. Albertson, S. Grossman and R. Haas. \href{https://doi.org/10.1016/S0012-365X(99)00315-5}{Partial list colorings}. Discrete Math. (2000).\par
+[4] M. Voigt. \href{https://doi.org/10.1017/S0963548300004259}{Algorithmic aspects of partial list colourings}. CPC 9 (2000), 375--380.\par
+[5] G. Ravindra and K. R. Parthasarathy. \href{https://doi.org/10.1016/0012-365X(77)90056-5}{Perfect product graphs}. Discrete Math. 20 (1977), 177--186.\par
+[6] PG32 project. \href{https://github.com/josaum/sedenion-pg32/tree/a19df440066c52c28a375d6b41257d3c1797a247/lean/tower}{Tower formalization} and \emph{Free coordinate supports in the Cayley--Dickson tower}, working draft 2. The graph reduction and replicated examples come from this project.\par}
+
+
+\newpage
+{\sffamily\small\bfseries\color{accent}ADDENDUM \quad / \quad EXCEPTIONAL SETS AND TENSORS}\par
+\smallskip
+\section{What the three cuts forget}
+\subsection*{A minimal obstruction theorem}
+The question of computing exceptional loci in OpenAI Math family 383 suggests replacing a worst-case search by a recognition problem. Say a demand is bad if $10\theta>13\alpha$. For the two-label class,
+\[
+ \boxed{\text{minimal bad demand under inclusion}\iff G[S]\cong C_7.}
+\]
+Indeed, Theorem 1 extracts an induced $C_7$ in every bad demand. Its own optima $4,3$ make it bad. No proper subdemand has seven vertices. Thus $10\theta\le13\alpha$ on \emph{all} subdemands exactly when the original graph has no induced heptagon. The Boolean test searches for a closed walk of length seven. Without shorter odd walks this is equivalent. Testing the full demand alone fails on the example on page 4.
+\tagline{CDExceptions \quad minimal\_exception \quad hereditary\_test}
+
+\subsection*{A different invariant of the same coordinates}
+Let $D$ be the ambient dimension, $S$ any nonempty set of $p$ imaginary axes and $\sigma(i,j)\in\{\pm1\}$ the signed basis multiplication rule. Use $i\in S$ for the first leg and full indices $j,k$ for the others. Its structure tensor is
+\[
+                T_{ijk}=\sigma(i,j)\,[k=i\oplus j].
+\]
+Each flattening has disjoint row supports. For the first cut fix $j$ and select columns $(j,y\oplus j)$ for $y\in S$. Multiplying each by its sign gives $I_p$. For the second cut fix $i$ and take $(i,i\oplus y)$ over all $y$, giving $I_D$ after correction. The third cut has the same construction. Thus the ranks and the unnormalized row Gram diagonals are
+\[
+                 (p,D,D),\qquad (D,p,p),
+\]
+where the second triple lists the common entry in each diagonal. The same conclusions follow for tensor powers by multiplying the entries of each triple.
+
+In 32D, compare the seven labels in the first row with the heptagon on page 4. Both have ranks $(7,32,32)$ and identical singular values on every cut. Their $(\theta,\alpha)$ are $(1,1)$ and $(4,3)$. Parity replication in dimension $64\cdot2^b$ gives $7\cdot2^b$ axes on each side. Both optima scale by $2^b$, retaining a factor of four in cover costs. Therefore even all three cut spectra together cannot determine the pass count.
+
+\tagline{CDWire \quad CDSameCuts \quad tensor\_blocks \quad sign\_obstruction \quad indistinguishable}
+\newpage
+\section{Recovering the lost sign information}
+Let $L_i$ denote left multiplication by axis $i$. We now allow \emph{every} imaginary support in the tower. For real variables $x_i$ put
+\[
+ A(x)=\sum_{i\in S}x_i L_i,\qquad R(x)=A(x)^2+\Big(\sum_{i\in S}x_i^2\Big)I .
+\]
+Since $L_i^2=-I$, the diagonal terms cancel. Each remaining pair contributes $x_ix_j(L_iL_j+L_jL_i)$. On input column $t$ both orders land at $t\oplus i\oplus j$. They cancel or contribute twice a common sign.
+
+\subsection*{A deterministic test and a sharp random bound}
+Take any sign vector $x$. In cell $(t\oplus d,t)$, count the positive and negative surviving pair terms, once each with $i<j$. Their difference is $R(x)_{t\oplus d,t}/2$. This equality follows by expanding the square as above. The formal predicate \texttt{Balanced} equates the two counts.
+
+If the support is incompatible, choose a bad pair $i,j$ and a column $t$ where its two orders agree. Keep $d=i\oplus j$ fixed. Every other contributing pair is disjoint from $\{i,j\}$ because a vertex has just one partner at displacement $d$. Flip $x_i$. This reverses exactly one vote, so the cell cannot vanish on both assignments.
+
+\begin{itemize}\setlength\itemsep{2pt}
+\item For any starting signs, testing all cells on the starting assignment and each single flip is equivalent to ambient freedom. This needs at most $p+1$ assignments.
+\item Pairing the sign cube by the fixed flip shows that at most half the sign vectors can have $R(x)=0$ on an incompatible support. Independent uniform repetitions give false acceptance at most $2^{-m}$ after $m$ trials. Compatible supports always give zero.
+\item In 32D, $S=\{1,2,9,10\}$ has two incompatible pairs. Exact enumeration finds $R(x)=0$ on eight of the sixteen assignments. The one-half guarantee is sharp for this full-matrix test.
+\end{itemize}
+
+\subsection*{What is measured}
+A trial above checks the entire operator. For a single random input vector $y$ of independent uniform signs, a nonzero $R(x)$ has some nonzero row. Conditional on all but one active sign of $y$, at most one value of the remaining sign can annihilate that row. Hence $\Pr[R(x)y\ne0]\ge1/4$ for incompatible $S$. This costs two successive applications of $A(x)$ and one scalar correction in the ideal linear model. Finite precision, noise and hardware calibration are separate questions.
+\tagline{CDSignProbe \quad local\_test \quad sign\_pair \qquad Python\quad check\_probe.py}
+\newpage
+\section{Two arithmetic connections}
+\subsection*{A two-error rank bound for the signed tensor}
+Theorem 2.1 of OpenAI's \href{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{\emph{Arithmetic tensor geometry}} gives a bound for a shared index, hence for an identity matrix. We can transfer that result one cut at a time. Let $Y=T^{\otimes n}$ from page 7 and write
+\[
+ Y=Z+G+E,\quad Z\in 2^{-b}\mathbb Z,\quad G\in 2^q\mathbb Z\ \text{entrywise},
+ \qquad \|E\|_F\le\varepsilon\|Y\|_F,
+\]
+where $b\ge0$, $q\ge1$ are integers and $0\le\varepsilon<1$. For any cut let $r$ be the corresponding entry of $(p^n,D^n,D^n)$. The signed permutation blocks partition all the nonzero entries. By averaging squared errors over those blocks, one has squared error at most $\varepsilon^2 r$. Permuting and negating columns sends this block to $I_r$, preserving both arithmetic conditions and the norm. Apply Theorem 2.1 to this identity and use monotonicity of rank under taking a submatrix. The corresponding cut of $Z$ has rank at least
+\[
+ (1-\varepsilon^2)r\,
+ \frac{q-\log_2(1+\varepsilon/\sqrt{1-\varepsilon^2})}{q+b}.
+\]
+This argument does not identify a single summand optimal across cuts. Nor is the signed tensor generally a product of shared indices. The entrywise square removes signs, and for a full or affine first index set the resulting support is an affine binary code as in Appendix A. Correcting a block can depend on the fixed index. A global factorization $\sigma(i,j)=a_i b_j c_{i\oplus j}$ by signs on the full algebra would force symmetry by the unit identities, contrary to anticommutation of distinct imaginary axes.
+
+\subsection*{A conditional encoding with prime logarithms}
+The polynomial $F(x)=\|R(x)\|_F^2/4$ has integer coefficients. The coefficient of $x_i^2x_j^2$ counts exactly the columns where $L_iL_j$ and $L_jL_i$ agree. No product of two distinct unordered pairs gives that monomial. It vanishes precisely on compatible pairs.
+
+Fix the support and assign distinct primes $p_i$ to its labels. Under the algebraic independence of their real logarithms, evaluation at $x_i=\log p_i$ is injective on these rational polynomials. Thus the exact value determines the incompatibility graph in principle. This gives no numerical decoding guarantee. The sign test on page 8 needs no transcendence assumption.
+
+\divline
+{\small\color{slate}The transfer and prime-log interpretation are paper arguments. The external statement is in \href{https://github.com/openai/math/blob/main/lean/docs/382.md}{family 382}. The general tensor bounds are outside that family's listed Comparator scope. The analogy to \href{https://github.com/openai/math/blob/main/lean/docs/383.md}{family 383} uses its formulation of effective exceptions. No external Lean library or theorem is imported.}
+\end{document}

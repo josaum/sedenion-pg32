@@ -1,0 +1,91 @@
+{
+  "comparison": {
+    "128": {
+      "cycle_theta_alpha": [
+        8,
+        6
+      ],
+      "easy_theta_alpha": [
+        2,
+        2
+      ],
+      "gram_diagonal": [
+        128,
+        14,
+        14
+      ],
+      "ranks": [
+        14,
+        128,
+        128
+      ]
+    },
+    "256": {
+      "gram_diagonal": [
+        256,
+        28,
+        28
+      ],
+      "ranks": [
+        28,
+        256,
+        256
+      ]
+    },
+    "32": {
+      "cycle_theta_alpha": [
+        4,
+        3
+      ],
+      "easy_theta_alpha": [
+        1,
+        1
+      ],
+      "gram_diagonal": [
+        32,
+        7,
+        7
+      ],
+      "ranks": [
+        7,
+        32,
+        32
+      ]
+    },
+    "512": {
+      "gram_diagonal": [
+        512,
+        56,
+        56
+      ],
+      "ranks": [
+        56,
+        512,
+        512
+      ]
+    },
+    "64": {
+      "cycle_theta_alpha": [
+        4,
+        3
+      ],
+      "easy_theta_alpha": [
+        1,
+        1
+      ],
+      "gram_diagonal": [
+        64,
+        7,
+        7
+      ],
+      "ranks": [
+        7,
+        64,
+        64
+      ]
+    }
+  },
+  "exceptional_submasks_in_8_point_example": [
+    127
+  ]
+}
