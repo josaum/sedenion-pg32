@@ -1,4 +1,4 @@
-import SedenionPG32.CDShannon
+import SedenionPG32.CDCutGame
 
 set_option backward.isDefEq.respectTransparency false
 namespace SedenionPG32.CD.Ratio
@@ -55,5 +55,11 @@ theorem fractional :
     (∀ (w : Slot → Nat) (d : Nat), (∀ i, w i + w (nextSlot i) ≤ d) → 2*sum7 w ≤ 7*d) ∧
     (∃ (w : Slot → Nat), (∀ i, w i + w (nextSlot i) = 2) ∧ sum7 w = 7) :=
   ⟨fun w d h => coverLP w d h,fun w d h => packLP w d h,fun _ => 1,fun _ => rfl,rfl⟩
+
+theorem fano_game :
+    (∀ (fs : List (Slot → Bool)) (d : Nat),
+      (∀ i j, i ≠ j → d ≤ earnings fs i j) → 7*d ≤ 11*fs.length) ∧
+    (fanoDeck.length = 7 ∧ ∀ i j, i ≠ j → earnings fanoDeck i j = 11) :=
+  ⟨fun fs d h => maximin fs d h,minimaxHit.1,minimaxHit.2⟩
 
 end SedenionPG32.CD.Ratio

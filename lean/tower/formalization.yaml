@@ -158,6 +158,11 @@ status:
     file: SedenionPG32/RatioResults.lean
     sorry_count: 0
     axioms: []
+  - comparator_config: ComparatorChallenges/Ratio.json
+    declaration: SedenionPG32.CD.Ratio.fano_game
+    file: SedenionPG32/RatioResults.lean
+    sorry_count: 0
+    axioms: []
 automation:
   methods:
   - method: agent
