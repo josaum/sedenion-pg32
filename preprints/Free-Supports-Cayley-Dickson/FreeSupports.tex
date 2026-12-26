@@ -2,6 +2,7 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[margin=26mm,top=26mm,bottom=26mm,headheight=15pt,headsep=10mm,footskip=13mm]{geometry}
 \usepackage{amsmath,amsthm,fontspec,unicode-math,booktabs,array,xcolor,fancyhdr,titlesec}
+\usepackage{tikz}
 \usepackage{hyperref}
 \setmainfont{Latin Modern Roman}
 \setsansfont{Latin Modern Sans}
@@ -14,7 +15,7 @@
 pdftitle={Free coordinate supports in the Cayley-Dickson tower},pdfauthor={PG32 project, working manuscript}}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\sffamily\small\color{deep}\textbf{PG32}\quad\color{slate}Cayley--Dickson algebras}
-\fancyhead[R]{\sffamily\small\color{slate}Working manuscript\quad 25 December 2026}
+\fancyhead[R]{\sffamily\small\color{slate}Draft 2\quad 25 December 2026}
 \fancyfoot[L]{\sffamily\small\color{slate}Free coordinate supports\quad/\quad Lean 4.34.1}
 \fancyfoot[R]{\sffamily\small\color{deep}\thepage}
 \renewcommand\headrule{\color{accent}\hrule height .55pt}
@@ -47,7 +48,7 @@ Free coordinate supports in the\\Cayley--Dickson tower\par}
 {\sffamily PG32 project \quad\textcolor{slate}{Research draft for author review}}\par
 \divline
 \textbf{Abstract.}
-A coordinate support is free if each nonzero vector it allows has trivial left and right kernels in the entire ambient algebra. We classify nonempty imaginary supports in the standard real Cayley--Dickson tower, allowing the scalar coordinate independently and imposing no closure under binary addition. The test is pairwise anticommutation of basis multiplication operators. A binary recursion gives a complete invariant under the diagonal action of \(\G\). Every orbit has size \(1,7,21\) or \(28\). In dimension \(D=8\cdot 2^k\) a cover of all imaginary axes by free supports needs exactly \(D/8\) members, even if they overlap. A partition attaining this bound splits right multiplication into a family with an exact joint Gram identity. We derive consequences for finite linear measurements and complex baseband samples and formalize the results in Lean.
+A coordinate support is free if each nonzero vector it allows has trivial left and right kernels in the entire ambient algebra. We classify nonempty imaginary supports in the standard real Cayley--Dickson tower, allowing the scalar coordinate independently and imposing no closure under binary addition. The test is pairwise anticommutation of basis multiplication operators. A binary recursion gives a complete invariant under the diagonal action of \(\G\). Every orbit has size \(1,7,21\) or \(28\). In dimension \(D=8\cdot 2^k\) a cover of all imaginary axes by free supports needs exactly \(D/8\) members, even if they overlap. For a prescribed demand, the largest pairwise incompatible subset certifies the minimum cover for every demand exactly in dimensions 8 and 16. Beyond this threshold, disjoint seven-cycles give an unbounded additive gap. We construct a verified exact planner and prove a joint Gram identity with coherent recombination for finite real and complex measurements.
 \subsection*{The change of question}
 Agourakis and Agourakis \cite{AA} count free coordinate cells closed under XOR. Consider instead the set of axes on which a multiplier is permitted to have arbitrary coefficients. For instance, in dimension 16 the seven upper axes \(9,\ldots,15\) form a free support, even though \(9\mathbin{\oplus}10=3\) lies outside it. Requiring closure obscures this distinction.
 \begin{center}
@@ -66,7 +67,7 @@ Agourakis and Agourakis \cite{AA} count free coordinate cells closed under XOR. 
 \end{center}
 \textbf{Scope.} The group acts on indices. The cover cost counts members of a family of supports. The measurement theorem compares responses to a fixed bank, with no assumption that the bank identifies the full channel. The bounds make no assertion about the number of physical transmissions or the error of a device.
 \par\smallskip
-{\small\color{slate}The accompanying source includes a separate statement module, an empty axiom allowlist, and scripts for exact finite checks. See Section~\ref{sec:verification} for the trust boundary.}
+{\small\color{slate}The accompanying source includes separate statement modules, an empty axiom allowlist, and scripts for exact finite checks. See Section~\ref{sec:verification} for the trust boundary.}
 \newpage
 \section{A pair test for ambient freedom}
 Write \(\A_0=\R\), \(\A_{n+1}=\A_n\oplus\A_n\), with
@@ -247,6 +248,70 @@ For any partition into free classes, place the scalar in one class, and write \(
 Thus \(x\mapsto(xq_a)_a\) is a scaled isometry for \(q\ne 0\), even when the sum map \(x\mapsto xq\) has a kernel. Only the cover bound allows arbitrary overlaps. The displayed energy formula uses a partition, so it never counts a coefficient twice. A particular sparse \(q\) may require fewer classes.
 \tagline{Passes.optimal \quad Passes.sum\_cd \quad Passes.joint\_gram}
 \newpage
+\section{When pairwise lower bounds fail}
+For a demand \(S\) of imaginary axes let \(\theta(S)\) be the least number of free supports covering \(S\). Write \(\alpha(S)\) for the largest number of pairwise incompatible axes in \(S\). A free support contains at most one member of such a packing, so \(\alpha(S)\le\theta(S)\). By restriction to \(S\), the cover problem is exactly the vertex clique cover problem on the induced compatibility graph. Edges mean that two axes \emph{can} share a class.
+
+\subsection*{The graph on nonzero low coordinates}
+Write an axis as \(8a+i\), where \(0\le a<2^k\) and \(1\le i\le7\). These axes induce the Cartesian product \(Q_k\mathbin{□} K_7\) of the binary cube and the seven-vertex complete graph. In fact the adjacency rule is
+\[
+ (a,i)\sim(b,j)\iff
+ (a=b\ \text{and}\ i\ne j)\quad\text{or}\quad
+ (\operatorname{dist}_{H}(a,b)=1\ \text{and}\ i=j).
+\]
+Here \(\operatorname{dist}_{H}\) counts differing high bits. Equal leading bits can be removed by Lemma~\ref{l:split}. At the first difference, both projections remain nonzero. Hence exactly equal remaining coordinates are required. If there is no difference, the octonion base applies. The same argument works with any lower stage in place of the octonions, with its own induced graph on nonzero indices.
+\tagline{Adaptive.cube\_law}
+
+\begin{thm}[Threshold and unbounded additive gap]\label{t:gap}
+For \(D=8\cdot2^k\), equality \(\theta(S)=\alpha(S)\) holds for every demand exactly when \(k\le1\). For \(D=32\cdot2^r\) there is an explicit demand with
+\[
+ |S_r|=7\cdot 2^r,\qquad \alpha(S_r)=3\cdot 2^r,\qquad \theta(S_r)=4\cdot 2^r .
+\]
+\end{thm}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,axis/.style={circle,inner sep=0pt,minimum size=7mm,font=\sffamily\small\bfseries,draw=deep,fill=white,text=deep,line width=.7pt}]
+\foreach \j/\numbertext in {0/1,1/2,2/10,3/26,4/27,5/19,6/17}{
+ \node[axis] (p\j) at ({90-\j*360/7}:1.64) {\numbertext};
+ \node[axis] (q\j) at ([xshift=7.3cm]{90-\j*360/7}:1.64) {\numbertext};
+}
+\foreach \j/\nextj in {0/1,1/2,2/3,3/4,4/5,5/6,6/0}{
+ \draw[slate!70,line width=.7pt] (p\j)--(p\nextj);
+ \draw[slate!70,line width=.7pt] (q\j)--(q\nextj);
+}
+\foreach \j/\nextj in {0/6,2/3,4/5}{\draw[accent,line width=2.8pt] (p\j)--(p\nextj);}
+\node[axis,draw=accent,line width=1.6pt] at (p1) {2};
+\foreach \j/\numbertext in {0/1,2/10,4/27}{\node[axis,fill=deep,text=white] at (q\j) {\numbertext};}
+\node[text=accent,font=\sffamily\small\bfseries] at (0,-2.36) {Cover of size four};
+\node[text=deep,font=\sffamily\small\bfseries] at (7.3,-2.36) {Packing of size three};
+\end{tikzpicture}
+\end{center}
+{\small\color{slate}The two views show the same induced cycle in dimension \(32\). The cover consists of the three highlighted edges and the singleton \(2\). The filled vertices on the right form a maximum independent set. All seven vertices are imaginary coordinate indices.}
+\newpage
+\section{An exact planner for a prescribed demand}
+\begin{proof}[Proof of Theorem~\ref{t:gap}]
+The empty demand has both numbers zero. A nonempty clique has both numbers one. In dimension 8 these cases exhaust all demands. In dimension 16 any other demand contains an incompatible pair and the two-band cover suffices.
+
+For \(r\ge0\) and \(0\le t<2^r\) let \(b_t=32t+3\pi(t)\), using the parity from Section~5. In block \(t\) take the seven indices
+\[
+ b_t+(1,2,10,26,27,19,17)
+\]
+in the indicated cyclic order. Within a block the two local high bits are \(00,00,01,11,11,10,10\). The low coordinates are \(1,2,2,2,3,3,1\), shifted together by \(3\pi(t)\). The product rule gives exactly the consecutive edges, including the closing edge. Two blocks differing in a single bit use disjoint low coordinates by parity. Blocks differing in more bits have no cross edges either. The demand therefore induces \(2^r\) disjoint seven-cycles.
+
+Each clique in a cycle contains at most two vertices. Three edges and one singleton cover the cycle. An independent set has at most three vertices, since each chosen vertex must be followed by an unchosen vertex. Positions \(0,2,4\) attain the bound. Both quantities add across components. This proves the formulas, even for overlapping covers.
+\end{proof}
+\tagline{Adaptive.cycle\_gap \quad Adaptive.threshold}
+The ratio of these two counts is specific to this family. An upper bound for all induced subgraphs would require a separate argument. Work on perfect Cartesian products \cite{RP} provides the graph-theoretic context.
+\subsection*{Searching without redundant color names}
+\begin{thm}[Exact adaptive plan]\label{t:plan}
+For every decidable demand \(S\), the executable procedure \texttt{plan} returns the minimum \(\theta(S)\) and a labeling of \(S\) by that many free classes.
+\end{thm}
+\begin{proof}
+Any finite cover gives a labeling by choosing one containing class for each required axis. Conversely a labeling whose equal-label pairs are compatible gives a free cover by Theorem~\ref{t:pair}. For each budget \(m=0,\ldots,2^k\), process the requested axes in order. Try each used label and, if available, one fresh label. Reject an extension exactly when a previous axis of its label is incompatible.
+
+Every accepted prefix remains legal. For completeness, let a full solution agree with the prefix. If its next label exceeds the first unused label, interchange the two labels throughout the solution. This permutation fixes the prefix and preserves legality. Induction on the remaining list now shows that a feasible budget succeeds. Theorem~\ref{t:cover} ensures success by \(2^k\). Returning the first success proves minimality.
+\end{proof}
+\tagline{Adaptive.exact\_plan \quad Adaptive.normalize \quad Adaptive.planSpec}
+\newpage
+
 \section{Finite measurements and complex baseband}
 Let \(B\) be a real \(D\times M\) matrix, with \(M=2^m\), and let \(h\) be a finite impulse response. Each row of \(B\) is a sample history in lag order. Set \(F_B(h)=Bh\). For each slice \(q_a\) form the \(D\) histories
 \[
@@ -274,6 +339,42 @@ For \(q\ne0\), equality of all separated outputs is therefore equivalent to equa
 In dimension 16 take \(x=e_3+e_{10}\), \(q=e_6-e_{15}\). Direct multiplication gives \(xq_0=v=e_5+e_{12}\) and \(xq_1=-v\). Their sum vanishes. Rotating the second output by \(90^\circ\) gives a sum \((1-\mathrm i)v\) of squared norm four, while joint energy stays four. A drift \emph{between} acquisitions can even turn distance zero into squared distance two for a single unit vector observed at phases \(0\) and \(\pi/2\).
 \tagline{Passes.joint\_scale \quad IQ.tower \quad IQ.separates \quad IQ.unit\_phase}
 \newpage
+\section{Using the optimized partition}
+Fix a decidable demand \(S\), and let the multiplier \(q\) vanish on all imaginary coordinates outside it. A requested coordinate may also vanish. Let \(m=\theta(S)\) and let \(f\) denote the labeling returned by Theorem~\ref{t:plan}. The algorithm never needs to test a Cauchy real for equality to zero.
+
+\begin{thm}[Adaptive measurement law]\label{t:adaptive}
+Route each demanded coordinate to the binary label of its class. Route the scalar to label zero. The recombination and distance formulas of Theorem~\ref{t:measure} hold for this routing. If \(S\) is nonempty, every label of index at least \(m\) has zero multiplier. If \(S\) is empty, the only possibly nonzero multiplier is the scalar in label zero.
+\end{thm}
+\begin{proof}
+The computed labels fit in the \(2^k\) available slots by the band bound. A routed slice is supported on its class together with the scalar, regardless of where the remaining zero coordinates are assigned. Hence each slice is free by the pair criterion. Each coefficient occurs in exactly one slice, so the sum of the squared slice norms is \(\norm{q}^2\). Apply the Gram identity to both components and add. Linearity gives recombination. For a nonempty demand, \(m>0\) and every demanded label is smaller than \(m\). All remaining slots contain only zero coefficients. For an empty demand the combinatorial cost is zero, while a nonzero scalar still needs the scalar slot.
+\end{proof}
+\tagline{Adaptive.planned\_iq \quad Adaptive.idle \quad Adaptive.localScale}
+
+\subsection*{An independent finite test}
+An integer implementation forms the graph directly from the right sign rule. For a vertex \(v\in U\) with closed neighborhood \(N[v]\), subset recursion gives
+\[
+\begin{aligned}
+ \alpha(U)&=\max\big\{\alpha(U\setminus\{v\}),1+\alpha(U\setminus N[v])\big\},\\
+ \theta(U)&=1+\min_{v\in C\subseteq U,\ C\ {\rm clique}}\theta(U\setminus C).
+\end{aligned}
+\]
+Both functions vanish on the empty set. The table counts all subsets of the specified domains. In the last two rows the domain is just the displayed family of cycles.
+\begin{center}\small
+\begin{tabular}{@{}rlrrcc@{}}
+\toprule
+\(D\)&Domain&Subsets&Strict gaps&Full \(\alpha\)&Full \(\theta\)\\
+\midrule
+8&All imaginary axes&128&0&1&1\\
+16&All imaginary axes&32,768&0&2&2\\
+32&One cycle&128&1&3&4\\
+64&Two cycles&16,384&255&6&8\\
+\bottomrule
+\end{tabular}
+\end{center}
+Deleting axis \(27\) in dimension 32 leaves the three compatible pairs
+\(\{1,2\},\{10,26\},\{17,19\}\). This plan is optimal by the packing \(\{1,10,19\}\). A proper induced subgraph of a cycle is a union of paths. A gap in the last row occurs exactly when at least one whole cycle remains, giving \(128+128-1=255\) subsets. The general search can take exponential time. The examples are finite regression tests.
+\newpage
+
 \section{Verification and scope}\label{sec:verification}
 \subsection*{Scalars and finite cardinalities}
 The proofs start with the natural numbers and integers of Lean core. We prove the integer identities needed for the construction. A rational is represented by an integer numerator and a positive denominator. A real name is a rational sequence \(r\) equipped with a modulus \(\mu\) such that
@@ -284,7 +385,7 @@ Equality is a relation on names given by eventual closeness at every precision. 
 
 Theorems on arbitrary supports use decidable membership when enumerating indices. The lower bound in Theorem~\ref{t:cover} only tests finite combinations of axes already known to be present. No membership test on competing covers is needed. A cardinality is witnessed by a bounded injective numbering that hits every number below the stated size.
 \subsection*{What was checked}
-The proof library has 63 modules, 931 audited source declarations and 640 theorems. The nine principal statements are written in separate reference and solution modules. Both use checked lower lemmas. Comparator compares the statement types and relevant definitions, rejects unpermitted axioms and replays the exported solution in the Lean kernel. The permitted list is empty. In a negative control, a proved reverse equivalence is rejected because its statement differs.
+The proof library has 72 modules, 1,056 audited source declarations and 716 theorems. The fourteen principal statements are written in separate reference and solution modules. Both use checked lower lemmas. Comparator compares the statement types and relevant definitions, rejects unpermitted axioms and replays the exported solution in the Lean kernel. The permitted list is empty. Both negative controls reject a proved reverse equivalence because the statement differs.
 
 \begin{center}\small
 \begin{tabular}{@{}ll@{}}
@@ -299,17 +400,20 @@ Sparse classification & \texttt{Sparse.Action.universal}\\
 Minimum cover & \texttt{Passes.optimal}\\
 Real measurement scale & \texttt{Passes.joint\_scale}\\
 I/Q law and gain-one rotations & \texttt{IQ.tower}, \texttt{IQ.unit\_phase}\\
+Cartesian graph & \texttt{Adaptive.cube\_law}\\
+Induced cycles and threshold & \texttt{Adaptive.cycle\_gap}, \texttt{Adaptive.threshold}\\
+Optimal plan and I/Q routing & \texttt{Adaptive.exact\_plan}, \texttt{Adaptive.planned\_iq}\\
 \bottomrule
 \end{tabular}
 \end{center}
-The reference and solution share definitions. Comparator does not certify their interpretation, establish originality, or replace review. No additional kernel is used. The independent integer code enumerates all \(2^7\) and \(2^{15}\) imaginary masks in dimensions 8 and 16. At dimensions 32 to 128 it enumerates recursively generated supports and acts by all 168 matrices. The 4,096-tap test uses generated data. No physical error rate follows from these calculations.
+The two checks share definitions and use the Lean kernel. Interpretation and originality require separate review. Independent integer code enumerates all \(2^7\) and \(2^{15}\) imaginary masks in dimensions 8 and 16. At dimensions 32 to 128 it enumerates recursively generated supports and acts by all 168 matrices. Eight computed plans are checked against the subset recursion. The 4,096-tap test uses synthetic data. No physical error rate follows.
 \newpage
 \section{Relation to earlier work}
 The closed census and the lifted symmetry group were stated for the tower in the July 2026 work of P.~B.~Agourakis and D.~C.~Agourakis \cite{AA}. The contribution here for closed cells is a constructive formalization and an incidence characterization with an explicit linearity hypothesis. We make no claim about the full permutation group of the incidence graph or the full algebra automorphism group.
 
 The mixed-pair criterion \cite{Zhilina} and alternative elements \cite{Moreno,BCDI} supply algebraic precedents. Orbits of signed zero-divisor configurations \cite{Levratti} answer a different counting question.
 
-Donahue \cite[T3a--T3b]{Donahue} gives the same graph recursion and the maximum clique size \(n+5\), including the scalar. The unrefined support count is a short corollary of this recursion. A minimum cover asks how many cliques together contain every vertex. We propose the complete sparse orbit invariant with its multiplicities and the sharp universal cover bound as contributions subject to further priority review.
+Donahue \cite[T3a--T3b]{Donahue} gives the same graph recursion and the maximum clique size \(n+5\), including the scalar. The unrefined support count is a short corollary of this recursion. A minimum cover asks how many cliques together contain every vertex. The sparse orbit invariant, sharp cover bound and explicit family attaining the full cover cost with a smaller packing remain subject to priority review.
 
 The Gram identity belongs to the general tradition of orthogonal designs \cite{TJC}. Here the matrices are constrained to be multiplication maps coming from one fixed nonassociative product, and their sum is prescribed. The cover optimum counts these coordinate classes. Allowing unrelated encoders or parallel acquisition changes the optimization problem.
 \subsection*{Provenance and reproducibility}
@@ -339,6 +443,9 @@ Preprint, 2026. \src{https://doi.org/10.5281/zenodo.20397587}{doi:10.5281/zenodo
 \bibitem{Donahue} A. S. Donahue.
 \emph{Cayley--Dickson Terrace Frontier}. Version 3.0.0, 28 November 2026.
 \src{https://github.com/0thernes/cayley-dickson-terrace-frontier/blob/7e2a03df34c91e57e4466758fc255456bfbff4af/paper/main.tex}{Manuscript and Lean development, T3a--T3d}.
+\bibitem{RP} G. Ravindra and K. R. Parthasarathy.
+\emph{Perfect product graphs}. Discrete Mathematics 20 (1977), 177--186.
+\src{https://doi.org/10.1016/0012-365X(77)90056-5}{doi:10.1016/0012-365X(77)90056-5}.
 \bibitem{TJC} V. Tarokh, H. Jafarkhani and A. R. Calderbank.
 \emph{Space-time block codes from orthogonal designs}.
 IEEE Trans. Inf. Theory 45 (1999), 1456--1467.
