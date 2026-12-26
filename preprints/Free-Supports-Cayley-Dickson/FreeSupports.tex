@@ -1,0 +1,347 @@
+% XeLaTeX twice. The document is self-contained.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=26mm,bottom=26mm,headheight=15pt,headsep=10mm,footskip=13mm]{geometry}
+\usepackage{amsmath,amsthm,fontspec,unicode-math,booktabs,array,xcolor,fancyhdr,titlesec}
+\usepackage{hyperref}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=.88]{Latin Modern Mono}
+\setmathfont{Latin Modern Math}
+\definecolor{deep}{HTML}{112B44}
+\definecolor{accent}{HTML}{006E6C}
+\definecolor{slate}{HTML}{4B6072}
+\hypersetup{colorlinks=true,urlcolor=accent,citecolor=accent,linkcolor=accent,
+pdftitle={Free coordinate supports in the Cayley-Dickson tower},pdfauthor={PG32 project, working manuscript}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{deep}\textbf{PG32}\quad\color{slate}Cayley--Dickson algebras}
+\fancyhead[R]{\sffamily\small\color{slate}Working manuscript\quad 25 December 2026}
+\fancyfoot[L]{\sffamily\small\color{slate}Free coordinate supports\quad/\quad Lean 4.34.1}
+\fancyfoot[R]{\sffamily\small\color{deep}\thepage}
+\renewcommand\headrule{\color{accent}\hrule height .55pt}
+\titleformat{\section}{\sffamily\LARGE\bfseries\color{deep}}{\color{accent}\thesection}{.7em}{}
+\titleformat{\subsection}{\sffamily\large\bfseries\color{deep}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{0pt}{12pt}
+\titlespacing*{\subsection}{0pt}{9pt}{4pt}
+\newtheoremstyle{pg}{7pt}{5pt}{\normalfont}{}{\color{deep}\bfseries}{.}{.5em}{}
+\theoremstyle{pg}\newtheorem{thm}{Theorem}\newtheorem{lem}[thm]{Lemma}
+\newcommand{\A}{\mathbb A}\newcommand{\F}{\mathbb F}\newcommand{\R}{\mathbb R}
+\newcommand{\G}{\mathrm{GL}(3,2)}
+\newcommand{\lo}{\ell}\newcommand{\hi}{u}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\tagline}[1]{\par\smallskip{\small\color{accent}\sffamily\textbf{Lean}\quad\texttt{#1}}\par}
+\newcommand{\src}[2]{\href{#1}{#2}}
+\newcommand{\divline}{\par\medskip{\color{accent}\hrule height .5pt}\medskip}
+\renewcommand{\arraystretch}{1.13}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{1.4em}
+\linespread{1.055}
+\raggedbottom
+\begin{document}
+{\sffamily\small\bfseries\color{accent}NONASSOCIATIVE ALGEBRA \quad / \quad FINITE GEOMETRY}\par
+\vspace{2mm}
+{\sffamily\bfseries\fontsize{25}{28}\selectfont\color{deep}
+Free coordinate supports in the\\Cayley--Dickson tower\par}
+{\sffamily\Large\color{slate}Orbit classification and optimal covers by free supports\par}
+\medskip
+{\sffamily PG32 project \quad\textcolor{slate}{Research draft for author review}}\par
+\divline
+\textbf{Abstract.}
+A coordinate support is free if each nonzero vector it allows has trivial left and right kernels in the entire ambient algebra. We classify nonempty imaginary supports in the standard real Cayley--Dickson tower, allowing the scalar coordinate independently and imposing no closure under binary addition. The test is pairwise anticommutation of basis multiplication operators. A binary recursion gives a complete invariant under the diagonal action of \(\G\). Every orbit has size \(1,7,21\) or \(28\). In dimension \(D=8\cdot 2^k\) a cover of all imaginary axes by free supports needs exactly \(D/8\) members, even if they overlap. A partition attaining this bound splits right multiplication into a family with an exact joint Gram identity. We derive consequences for finite linear measurements and complex baseband samples and formalize the results in Lean.
+\subsection*{The change of question}
+Agourakis and Agourakis \cite{AA} count free coordinate cells closed under XOR. Consider instead the set of axes on which a multiplier is permitted to have arbitrary coefficients. For instance, in dimension 16 the seven upper axes \(9,\ldots,15\) form a free support, even though \(9\mathbin{\oplus}10=3\) lies outside it. Requiring closure obscures this distinction.
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+\(D\)&Free cells& Cell orbits& Free supports& Support orbits& Minimum cover\\
+\midrule
+8&15&3&127&9&1\\
+16&30&6&523&39&2\\
+32&61&13&2,123&163&4\\
+64&124&28&8,555&667&8\\
+128&251&59&34,347&2,699&16\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Scope.} The group acts on indices. The cover cost counts members of a family of supports. The measurement theorem compares responses to a fixed bank, with no assumption that the bank identifies the full channel. The bounds make no assertion about the number of physical transmissions or the error of a device.
+\par\smallskip
+{\small\color{slate}The accompanying source includes a separate statement module, an empty axiom allowlist, and scripts for exact finite checks. See Section~\ref{sec:verification} for the trust boundary.}
+\newpage
+\section{A pair test for ambient freedom}
+Write \(\A_0=\R\), \(\A_{n+1}=\A_n\oplus\A_n\), with
+\[
+ (a,b)(c,d)=(ac-d^*b,\; da+bc^*),\qquad (a,b)^*=(a^*,-b).
+\]
+Identify the standard basis with \(V_n=\F_2^n\), using the new high bit for the second summand. The neutral index is \(0\), with \(e_0=1\). We use \(+\) on indices for XOR. The bases multiply by
+\(e_i e_j=\sigma(i,j)e_{i+j}\), where \(\sigma(i,j)\in\{1,-1\}\).
+For \(S\subset V_n\setminus\{0\}\) let \(E(S)=\R e_0+\sum_{i\in S}\R e_i\).
+Membership permits a zero coefficient. Call \(S\) \emph{free} if for all \(0\ne x\in E(S)\) and \(y\in\A_n\), either \(xy=0\) or \(yx=0\) implies \(y=0\). We count only nonempty \(S\).
+
+Put \(L_i y=e_i y\), and write \(i\sim j\) for \(L_iL_j+L_jL_i=0\) on distinct imaginary indices. These are identities of operators with fixed parentheses.
+\begin{thm}[Ambient pair criterion]\label{t:pair}
+For a decidable support \(S\), freedom is equivalent to \(i\sim j\) for every pair in \(S\). In that case, for every \(x\in E(S)\),
+\[
+ L_x^{\mathsf T}L_x=R_x^{\mathsf T}R_x=\norm{x}^{2}I,\qquad R_xy=yx.
+\]
+If a pair fails the test, a multiplier on just those two axes has a nonzero two-axis annihilator.
+\end{thm}
+\begin{proof}
+The \(L_i\) are signed permutations. For \(i\ne0\), doubling gives
+\(\sigma(i,j)\sigma(i,i+j)=-1\), hence \(L_i^2=-I\) and \(L_i^{\mathsf T}=-L_i\).
+This also follows from alternativity of basis units \cite[Lemma 2.13]{BCDI}.
+Let \(x=r+\sum t_i e_i\) and \(T=\sum t_i L_i\).
+Under the pair condition, \(T^2=-\sum_i t_i^2I\). Thus
+\((rI-T)(rI+T)=(r^2+\sum_i t_i^2)I\).
+Conjugation is orthogonal and interchanges \(R_x\) with \(L_{x^*}\). The kernel assertion follows by positivity of a sum of real squares.
+
+Conversely, \(L_i L_j e_c\) and \(L_j L_i e_c\) occupy the same coordinate for each \(c\). Failure of the pair test supplies \(c\) for which their signs agree. Set \(y=(L_i-L_j)e_c\). Its terms occupy distinct axes, and
+\[
+ (e_i+e_j)y=(L_i^2-L_i L_j+L_j L_i-L_j^2)e_c=0 .
+\]
+The test concerns the entire ambient space, so \(y\) need not lie in \(E(S)\).
+\end{proof}
+\tagline{Real.two\_sided \quad Real.necessary \quad explicit\_obstruction}
+\subsection*{The right-compatibility graph}
+For distinct \(i,j\), Donahue's edge test \cite[T3a]{Donahue} requires, for every \(c\) and \(b=c+i+j\),
+\[
+ \sigma(c,i)\sigma(b,j)+\sigma(c,j)\sigma(b,i)=0 .
+\]
+These are the only potentially nonzero entries of \(R_i^{\mathsf T}R_j+R_j^{\mathsf T}R_i\). For imaginary units, skew symmetry and conjugation give exactly \(i\sim j\). The scalar is adjacent to every other vertex. Thus \(S\) is free exactly when \(S\cup\{0\}\) is a clique.
+\tagline{RightGraph.ambient}
+\newpage
+\section{Splitting a support at its high bit}
+Let \(n=k+3\), \(D=2^n\), and write \(\lo i=i\), \(\hi i=D+i\) in \(V_{n+1}\). Set \(p=\hi 0\). The projections of a support \(S\) are
+\[
+ A=\{i\ne0:\lo i\in S\},\qquad B=\{i\ne0:\hi i\in S\}.
+\]
+The bit recording \(p\in S\) is separate.
+\begin{lem}[Doubling rule]\label{l:split}
+The support \(S\) is free exactly when \(A\) and \(B\) are free (allowing either to be empty) and every \(i\in A,j\in B\) satisfies \(i=j\). The choice of \(p\) is unrestricted.
+\end{lem}
+\begin{proof}
+For two old imaginary basis units \(a,b\), multiplication by \((a,0)\) on \((x,y)\) gives \((ax,ya)\). Thus the lower pair test is inherited, using conjugation to pass from left to right. For the upper pair use \(L_{(0,a)}(x,y)=(-y^*a,ax^*)\). Composing twice and adding in the two orders gives
+\[
+ \big((xb)a+(xa)b,\;a(by)+b(ay)\big).
+\]
+Both components vanish for all inputs precisely under the old pair test. Setting one upper unit to \((0,1)\) in the original composition shows it anticommutes with every other imaginary basis operator.
+
+For a mixed pair \((a,0),(0,b)\), adding the two compositions gives
+\[
+ \big((ay^*)b-a(y^*b),\;(bx^*)a-b(x^*a)\big).
+\]
+Conjugation relates the two conditions. Equality \(a=b\) suffices by flexibility on the repeated basis unit. For distinct units the middle associator is nonzero for some basis argument. This is the basis case of the dependence criterion in \cite[Theorems 2.3 and 3.3]{Moreno}, with the octonion base handled directly. Equivalently, the mixed sum is a zero divisor by \cite[Theorem 6.16]{Zhilina}.
+
+For completeness, the formal proof constructs the argument one level lower. Write each index as a bit and a tail. For distinct nonzero tails choose the preceding doubling unit. Otherwise the two indices are distinct members of the triple \(\{\lo v,\hi 0,\hi v\}\) in that preceding split. Choose \(\lo w\) with \(w\ne0,v\). Substitution in the product rule gives opposite signs for the two bracketings in the four first cases and six ordered second cases. Such \(w\) exists because the tail space has dimension at least two.
+\end{proof}
+\tagline{independent \quad dependent \quad mixed\_rigidity \quad Sparse.split}
+\subsection*{The support count}
+Let \(F_k\) be the number of nonempty supports at stage \(k\). The octonions give \(F_0=127\). Besides \(\{p\}\), there are \(2F_k\) one-sided bodies and \(D-1\) matched pairs. Each body has two choices for \(p\). Therefore
+\[
+ F_{k+1}=4F_k+2D-1,\qquad 3(F_k+D)=404\cdot4^k+1 .
+\]
+\newpage
+\section{Closed cells determine the linear group}
+We recall the closed classification of \cite{AA} to specify the acting group precisely. A cell is a nonzero binary subspace \(W\le V_n\), called free when \(W\setminus\{0\}\) is free. Write \(x\,J_n\,y\) if \(x,y\) lie together in some free cell, including zero among its indices.
+\begin{thm}[Closed geometry and linear rigidity]\label{t:rigid}
+For \(n\ge3\), the maximal free cells are the original octonion block and the vertical planes introduced at each doubling, retained in all higher levels. The number of free cells, maximal cells and cell orbits, respectively, is
+\[
+ 2^{n+1}-n+2,\qquad 2^n-n-4,\qquad 2^{n-1}-n+2 .
+\]
+An invertible binary linear map preserves \(J_n\) in both directions exactly when it acts by a single \(g\in\G\) on the three low bits and fixes every higher bit. This \(g\) is unique.
+\end{thm}
+\begin{proof}
+At the octonion base all seven points, seven projective lines and the whole plane are free. On doubling, the new free cells are the \(D\) points outside the low copy and the \(D-1\) vertical planes
+\[
+ W_a=\{0,\lo a,p,\hi a\},\qquad a\ne0 .
+\]
+Indeed two distinct high indices add to a nonzero low index. If there is a high index and a nonzero low index, closure gives a second high index. Lemma~\ref{l:split} forces the two high indices to be \(p,\hi a\), with \(\lo a\) the sole nonzero low index. All these planes are maximal. Each old maximal cell has at least three nonzero low indices and so remains maximal. The counts follow by summation from \(15\) and \(1\).
+
+For the group, \(p\) is the unique nonzero index joined to every index. Indeed \(\hi a\) for \(a\ne0\) is confined to \(W_a\), while \(\lo a\) misses \(\hi b\) for \(b\ne0,a\). Recover the entire low copy by the predicate
+\[
+ v\ne p\quad\text{and}\quad
+ \exists w,\quad v\,J_{n+1}\,w,\quad w\notin\{0,v,p,v+p\}.
+\]
+Every low \(v\) has a suitable low neighbor in an old maximal cell. No other high point qualifies. An incidence-preserving linear bijection thus fixes \(p\) and restricts to a symmetry of \(J_n\). Its values on the high copy follow by addition of \(p\). Conversely a lifted symmetry permutes the listed planes. At the base every invertible linear map is allowed, giving \(7\cdot6\cdot4=168\) choices.
+
+On \(V_n\) the action has \(2^{k+1}\) orbits, one for each high label and each of the two low-bit types, zero or nonzero. New high points and new planes therefore contribute \(2^{k+1}+(2^{k+1}-1)\) new cell orbits. Summing from three proves the last count.
+\end{proof}
+\tagline{Universal.rigidity \quad Universal.universal \quad Incidence.Low}
+\newpage
+\section{Sparse orbits and their multiplicities}
+For classification of arbitrary free supports we use the same group. It preserves compatibility by induction in Lemma~\ref{l:split}. This action is on unsigned indices. No claim that the unsigned permutation preserves all multiplication signs is required.
+\begin{thm}[Complete sparse invariant]\label{t:orbit}
+A nonempty free support has a recursive label, equal for two supports if and only if they are related by the lifted action of \(\G\). If \(O_k\) denotes the number of labels at dimension \(8\cdot 2^k\), then
+\[
+ O_0=9,\qquad O_{k+1}=4O_k+2^{k+2}-1,\qquad
+ 3(O_k+2^{k+1})=32\cdot4^k+1 .
+\]
+The possible orbit sizes are precisely \(1,7,21,28\).
+\end{thm}
+\begin{proof}
+In \(V_3\) all nonempty subsets of the seven points occur. All unordered pairs are equivalent since distinct points are independent. Triples are either the nonzero elements of a plane or an unordered basis. Their counts are seven and \(\binom73-7=28\). Complementation gives the remaining classes.
+\begin{center}\small
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Cardinality&1&2&3&4&5&6&7\\
+\midrule
+Orbit sizes&7&21&7,\ 28&7,\ 28&21&7&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+In a higher level record the presence of \(p\). Give \(\{p\}\) its own label. For each remaining support record which of three disjoint cases holds. If only \(A\) or only \(B\) is active, retain its previous label together with the side. If both are active, they equal \(\{a\}\). Record the \(k\) high bits of \(a\) and whether its three low bits vanish. The impossible all-zero case is omitted.
+
+The action fixes every case tag. In the one-sided cases a witnessing old group element lifts. In the matched case two nonzero low tails are related by transitivity on the seven points, and zero tails require the same full index. Each witness acts on both halves at once. This proves completeness and realizability. Hence
+\(O_{k+1}=1+2(2O_k+2^{k+1}-1)\).
+One-sided orbits retain their size. Matched bodies give singleton or seven-element orbits, and \(\{p\}\) is fixed.
+\end{proof}
+Let \(c_s(k)\) count orbits of size \(s\). The same disjoint cases give
+\[
+\begin{aligned}
+ c_1(k+1)&=4c_1(k)+2^{k+1}-1,& c_7(k+1)&=4c_7(k)+2^{k+1},\\
+ c_{21}(k+1)&=4c_{21}(k),& c_{28}(k+1)&=4c_{28}(k).
+\end{aligned}
+\]
+With initial tuple \((1,4,2,2)\), induction gives
+\[
+ c_1(k)=\frac{5\cdot4^k+1}{3}-2^k,\qquad c_7(k)=5\cdot4^k-2^k,\qquad
+ c_{21}(k)=c_{28}(k)=2\cdot4^k .
+\]
+For \(D=16\) the tuple is \((5,18,8,8)\), yielding \(39\) orbits and \(5+18\cdot7+8\cdot21+8\cdot28=523\) supports.
+\tagline{Sparse.Action.universal \quad Sparse.Action.distribution}
+\newpage
+\section{A sharp bound for covers}
+A universal coordinate cover is a finite family of free supports whose union contains every imaginary axis. A single support must work for all real coefficients allowed on it. It may overlap other members of the family.
+\begin{thm}[Optimal coordinate cover]\label{t:cover}
+The smallest size of a universal coordinate cover in \(\A_{k+3}\) is \(2^k\).
+\end{thm}
+\begin{proof}
+Color an axis by its \(k\) high bits \(a\). A color class is a block of eight consecutive indices, omitting index zero when counting imaginary axes. At each split the class occupies only one side, apart from the unrestricted new generator. Induction from the octonions proves freedom.
+
+For a lower bound let \(\pi(a)\) be the parity of the number of one bits. Pick one index per class,
+\[
+ w(a)=8a+1+\pi(a),\qquad 0\le a<2^k .
+\]
+Take different labels. Remove their common leading bits. Each removal preserves the pair test by the low and high cases of the doubling rule, since the low three bits remain nonzero. At the first differing bit the indices are on opposite sides. Their projections are distinct if the remaining label bits differ. If the remaining bits agree, the two parities are opposite and the low indices \(1,2\) distinguish the projections. The mixed test therefore fails in both cases. A free support contains at most one chosen index. Selecting a covering member for each of the finitely many witnesses gives an injection into the cover.
+\end{proof}
+\begin{center}
+\small
+\begin{tabular}{@{}ccrrrrrrrr@{}}
+\toprule
+High label&Parity&\multicolumn{8}{c}{Indices in dimension 32, with witnesses in bold}\\
+\midrule
+\(00\)&0&0&\textbf{1}&2&3&4&5&6&7\\
+\(01\)&1&8&9&\textbf{10}&11&12&13&14&15\\
+\(10\)&1&16&17&\textbf{18}&19&20&21&22&23\\
+\(11\)&0&24&\textbf{25}&26&27&28&29&30&31\\
+\bottomrule
+\end{tabular}
+\end{center}
+The witnesses form an independent set attaining the clique cover bound. This improves on counting by maximum clique size alone. In dimension \(64\), each clique has at most \(11\) vertices including the scalar \cite[T3b]{Donahue}. Covering \(63\) imaginary axes by this estimate yields only \(\lceil 63/10\rceil=7\). The incompatible witnesses require eight.
+\subsection*{The operator carried by a partition}
+For any partition into free classes, place the scalar in one class, and write \(q=\sum_a q_a\) by coordinate restriction. Bilinearity and Theorem~\ref{t:pair} yield
+\[
+ \sum_a xq_a=xq,\qquad
+ \sum_a\ip{xq_a}{yq_a}=\sum_a\norm{q_a}^2\ip{x}{y}=\norm q^2\ip{x}{y}.
+\]
+Thus \(x\mapsto(xq_a)_a\) is a scaled isometry for \(q\ne 0\), even when the sum map \(x\mapsto xq\) has a kernel. Only the cover bound allows arbitrary overlaps. The displayed energy formula uses a partition, so it never counts a coefficient twice. A particular sparse \(q\) may require fewer classes.
+\tagline{Passes.optimal \quad Passes.sum\_cd \quad Passes.joint\_gram}
+\newpage
+\section{Finite measurements and complex baseband}
+Let \(B\) be a real \(D\times M\) matrix, with \(M=2^m\), and let \(h\) be a finite impulse response. Each row of \(B\) is a sample history in lag order. Set \(F_B(h)=Bh\). For each slice \(q_a\) form the \(D\) histories
+\[
+ U_{a,pj}=(B_{:,j}q_a)_p,\qquad
+ P_a(h)_p=\sum_{j=0}^{M-1} h_j U_{a,pj}.
+\]
+Here a column is interpreted in the standard basis of \(\A_n\). The histories depend only on \(B\) and the chosen multiplier. Right multiplication is real-linear, hence \(P_a(h)=F_B(h)q_a\).
+\begin{thm}[Measurement law]\label{t:measure}
+For the partition in Theorem~\ref{t:cover}, let \(q\) be any real Cayley--Dickson multiplier. For two responses \(h,g\) and the same bank,
+\[
+ \sum_a P_a(h)=F_B(h)q,\qquad
+ \sum_a\norm{P_a(h)-P_a(g)}^2=\norm q^2\norm{F_B(h)-F_B(g)}^2 .
+\]
+Both statements extend to complex \(B,h,g\) if the same real multiplier acts separately on the two output components and squared norm means total I/Q energy.
+\end{thm}
+\begin{proof}
+In the real case use the preceding Gram identity on \(F_B(h)-F_B(g)\). For a complex history \(u\) the measured sample has components
+\[
+ p_I=h_I\cdot u_I-h_Q\cdot u_Q,\qquad p_Q=h_I\cdot u_Q+h_Q\cdot u_I .
+\]
+This is a convolution sample without conjugation. Expanding both cross terms shows that multiplication by \(q_a\) commutes with forming each real component of \(Bh\). Apply the real identities twice and add the energies.
+\end{proof}
+For \(q\ne0\), equality of all separated outputs is therefore equivalent to equality of bank responses. Distinct channels in one fibre of \(B\) remain indistinguishable. A unit complex gain \(c_a\) may vary from pass to pass while preserving the distance, provided the same \(c_a\) multiplies both measurements within each comparison. To recover the original product one must align the phases before summation.
+\subsection*{A control at a zero divisor}
+In dimension 16 take \(x=e_3+e_{10}\), \(q=e_6-e_{15}\). Direct multiplication gives \(xq_0=v=e_5+e_{12}\) and \(xq_1=-v\). Their sum vanishes. Rotating the second output by \(90^\circ\) gives a sum \((1-\mathrm i)v\) of squared norm four, while joint energy stays four. A drift \emph{between} acquisitions can even turn distance zero into squared distance two for a single unit vector observed at phases \(0\) and \(\pi/2\).
+\tagline{Passes.joint\_scale \quad IQ.tower \quad IQ.separates \quad IQ.unit\_phase}
+\newpage
+\section{Verification and scope}\label{sec:verification}
+\subsection*{Scalars and finite cardinalities}
+The proofs start with the natural numbers and integers of Lean core. We prove the integer identities needed for the construction. A rational is represented by an integer numerator and a positive denominator. A real name is a rational sequence \(r\) equipped with a modulus \(\mu\) such that
+\[
+ i,j\ge\mu(t)\quad\Longrightarrow\quad t\,|r_i-r_j|\le1 .
+\]
+Equality is a relation on names given by eventual closeness at every precision. All equalities of real vectors are coordinatewise in this relation. The construction gives a limit for a sequence with a supplied Cauchy modulus. Inversion requires explicit separation from zero. The kernel and distance arguments use cancellation and positivity instead of deciding whether a real coefficient is zero.
+
+Theorems on arbitrary supports use decidable membership when enumerating indices. The lower bound in Theorem~\ref{t:cover} only tests finite combinations of axes already known to be present. No membership test on competing covers is needed. A cardinality is witnessed by a bounded injective numbering that hits every number below the stated size.
+\subsection*{What was checked}
+The proof library has 63 modules, 931 audited source declarations and 640 theorems. The nine principal statements are written in separate reference and solution modules. Both use checked lower lemmas. Comparator compares the statement types and relevant definitions, rejects unpermitted axioms and replays the exported solution in the Lean kernel. The permitted list is empty. In a negative control, a proved reverse equivalence is rejected because its statement differs.
+
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Claim & Declaration in \texttt{SedenionPG32.CD}\\
+\midrule
+Ambient criterion & \texttt{Real.two\_sided}\\
+Right-compatibility graph & \texttt{RightGraph.ambient}\\
+Linear incidence group & \texttt{Universal.rigidity}\\
+Closed classification & \texttt{Universal.universal}\\
+Sparse classification & \texttt{Sparse.Action.universal}\\
+Minimum cover & \texttt{Passes.optimal}\\
+Real measurement scale & \texttt{Passes.joint\_scale}\\
+I/Q law and gain-one rotations & \texttt{IQ.tower}, \texttt{IQ.unit\_phase}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The reference and solution share definitions. Comparator does not certify their interpretation, establish originality, or replace review. No additional kernel is used. The independent integer code enumerates all \(2^7\) and \(2^{15}\) imaginary masks in dimensions 8 and 16. At dimensions 32 to 128 it enumerates recursively generated supports and acts by all 168 matrices. The 4,096-tap test uses generated data. No physical error rate follows from these calculations.
+\newpage
+\section{Relation to earlier work}
+The closed census and the lifted symmetry group were stated for the tower in the July 2026 work of P.~B.~Agourakis and D.~C.~Agourakis \cite{AA}. The contribution here for closed cells is a constructive formalization and an incidence characterization with an explicit linearity hypothesis. We make no claim about the full permutation group of the incidence graph or the full algebra automorphism group.
+
+The mixed-pair criterion \cite{Zhilina} and alternative elements \cite{Moreno,BCDI} supply algebraic precedents. Orbits of signed zero-divisor configurations \cite{Levratti} answer a different counting question.
+
+Donahue \cite[T3a--T3b]{Donahue} gives the same graph recursion and the maximum clique size \(n+5\), including the scalar. The unrefined support count is a short corollary of this recursion. A minimum cover asks how many cliques together contain every vertex. We propose the complete sparse orbit invariant with its multiplicities and the sharp universal cover bound as contributions subject to further priority review.
+
+The Gram identity belongs to the general tradition of orthogonal designs \cite{TJC}. Here the matrices are constrained to be multiplication maps coming from one fixed nonassociative product, and their sum is prescribed. The cover optimum counts these coordinate classes. Allowing unrelated encoders or parallel acquisition changes the optimization problem.
+\subsection*{Provenance and reproducibility}
+This working manuscript accompanies the PG32 repository. The authors of the earlier cell paper are credited below. Authorship of the extension remains for confirmation before submission. An AI assistant helped develop the Lean sources, tests, literature comparison and text. The companion audit distinguishes prior results, new proof artifacts and provisional mathematical contributions. The draft has not undergone independent peer review.
+
+{\small
+\renewcommand{\refname}{References}
+\begin{thebibliography}{9}\raggedright
+\setlength{\itemsep}{4pt}
+\bibitem{AA} P. B. Agourakis and D. C. Agourakis.
+\emph{Zero-Divisor-Free Coordinate Cells in the Cayley--Dickson Tower}.
+Zenodo, 29 July 2026. \src{https://doi.org/10.5281/zenodo.21665205}{doi:10.5281/zenodo.21665205}.
+\bibitem{Moreno} G. Moreno.
+\emph{Alternative elements in the Cayley--Dickson algebras}.
+World Scientific, 2006, pp.~333--346.
+\src{https://arxiv.org/abs/math/0404395}{arXiv:math/0404395}.
+\bibitem{BCDI} D. K. Biss, J. D. Christensen, D. Dugger and D. C. Isaksen.
+\emph{Eigentheory of Cayley--Dickson algebras}.
+Forum Mathematicum, 2009. \src{https://arxiv.org/abs/0905.2987}{arXiv:0905.2987}.
+\bibitem{Zhilina} S. Zhilina.
+\emph{Orthogonality graphs of real Cayley--Dickson algebras. Part I. Doubly alternative zero divisors and their hexagons}.
+Int. J. Algebra Comput. 31 (2021), 663--689.
+\src{https://doi.org/10.1142/S0218196721500326}{doi:10.1142/S0218196721500326}.
+\bibitem{Levratti} G. Levratti.
+\emph{Sign Structure, Automorphism Groups, and the ZD Zeta Function of Cayley--Dickson Algebras}.
+Preprint, 2026. \src{https://doi.org/10.5281/zenodo.20397587}{doi:10.5281/zenodo.20397587}.
+\bibitem{Donahue} A. S. Donahue.
+\emph{Cayley--Dickson Terrace Frontier}. Version 3.0.0, 28 November 2026.
+\src{https://github.com/0thernes/cayley-dickson-terrace-frontier/blob/7e2a03df34c91e57e4466758fc255456bfbff4af/paper/main.tex}{Manuscript and Lean development, T3a--T3d}.
+\bibitem{TJC} V. Tarokh, H. Jafarkhani and A. R. Calderbank.
+\emph{Space-time block codes from orthogonal designs}.
+IEEE Trans. Inf. Theory 45 (1999), 1456--1467.
+\src{https://doi.org/10.1109/18.771146}{doi:10.1109/18.771146}.
+\end{thebibliography}}
+\end{document}
