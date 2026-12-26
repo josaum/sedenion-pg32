@@ -6,7 +6,15 @@
 [![DOI: Free Cells](https://zenodo.org/badge/DOI/10.5281/zenodo.21665205.svg)](https://doi.org/10.5281/zenodo.21665205)
 [![DOI: Sedenion Triangular Root](https://zenodo.org/badge/DOI/10.5281/zenodo.21246673.svg)](https://doi.org/10.5281/zenodo.21246673)
 
-Reference implementation, Lean 4 formalisations (312 machine-checked theorems in `lean/` — 172 zero-axiom theorems in `lean/pg32/` and 140 real-analytic theorems in `lean/real/` — plus 204 zero-axiom companion hardware/RF/optimal-control theorems in `v3sp3r/proofs/MaxwellExterior.lean`, **516 total**, **376 with zero axioms**, zero `sorry`), and benchmark suite for:
+## Free coordinate supports in the Cayley–Dickson tower
+
+[Manuscript map](CONTENTS.md) · [Working paper](preprints/Free-Supports-Cayley-Dickson/FreeSupports.pdf) · [Originality audit](preprints/Free-Supports-Cayley-Dickson/Originality.md) · [Proofs and reproduction](lean/tower/README.md)
+
+The new [standalone Lean 4.34.1 project](lean/tower/) treats Cauchy reals, linear incidence rigidity, sparse orbits, optimal coordinate covers and finite real and complex measurements throughout the tower. Its [nine Comparator statements](lean/tower/docs/001.md) have an empty axiom allowlist. The [source audit](lean/tower/evidence/README.md) checks 931 declarations including 640 theorems. These results apply only to this package. It has no Mathlib dependency.
+
+## Earlier work
+
+The repository also contains the reference implementation, separate [Lean developments](lean/README.md) and benchmarks accompanying the following papers.
 
 1. **Pedro Barone Agourakis & Dionisio Chiuratto Agourakis** (July 7, 2026). *The Sedenion Triangular Root: A Child-Originated Partial Desimplicialization Operator on Cayley–Dickson Bitmasks*. Zenodo. [`10.5281/zenodo.21246673`](https://doi.org/10.5281/zenodo.21246673)
 2. **Pedro Barone Agourakis & Dionisio Chiuratto Agourakis** (July 29, 2026). *Zero-Divisor-Free Coordinate Cells in the Cayley–Dickson Tower*. Zenodo. [`10.5281/zenodo.21665205`](https://doi.org/10.5281/zenodo.21665205)
@@ -17,6 +25,8 @@ Reference implementation, Lean 4 formalisations (312 machine-checked theorems in
 ## Layout
 
 ```
+preprints/         tower manuscript, sources, author review notes and originality audit
+lean/tower/        Lean 4.34.1 core, Comparator and reproduction evidence
 papers/            manuscripts and proposals (LaTeX + PDF)
 sedenion_pg32/     Python package: Cayley–Dickson tables, adjoint autograd, PG(3,2) router,
                    Moreno projection, constructive nullspace partner, Triton kernel + PyTorch mirror
@@ -24,8 +34,7 @@ tests/             pytest suite for the package
 benchmarks/        algebraic_baselines.py (Table 2), track_a/ (Yang–Mills BCJ), track_b/ (deontic
                    multi-hop pruning, No-FFN ablation), ext/ (ProofWriter, ListOps), gps_jamming/
                    (CRPA null steering, phase-2 defences, dual-pol excision, Q1.14 RTL)
-lean/pg32/         finite development: Lean 4.15 core only (172 theorems across Core, Geometry, Census,
-                   TriangularRootFreeCells; 172/172 exhaustive #print axioms checks), 172/172 theorems with zero axioms ("does not depend on any axioms"; 0 propext, 0 Classical.choice, 0 Quot.sound)
+lean/pg32/         earlier finite development on Lean 4.15 core, with its own Axioms.lean
 lean/real/         real-analytic development: Lean 4.15 + Mathlib v4.15.0 (140 theorems; 60 top-level #print axioms checks)
                    SedenionReal.lean   — Theorem 5.1 nullspace, Hurwitz composition, vertical quaternion blocks Q_{u,3}, SO(2) bivector invariance, CRPA theorems
                    SedenionAlt/Rank/Dim — alternativity, kernel characterisation, rank L(u) = 12 (rank–nullity)
@@ -68,12 +77,17 @@ Benchmark scripts write their `results_*.json` next to themselves; the committed
 
 ## Lean 4 verification
 
-```bash
-# finite PG(3,2) development: 8+7 Fano bifurcation, 672/2520 associator census, BCJ stratum theorems
-cd lean/pg32 && lake build SedenionPG32 && LEAN_PATH=.lake/build/lib lean Axioms.lean     # 172/172 theorems "does not depend on any axioms" (zero axioms)
+For the new tower project follow the [pinned installation and test instructions](lean/tower/README.md). With the tools on PATH, run the following from the repository root.
 
-# real-analytic development (Mathlib): nullspace, CRPA gains, leakage bounds, dual-pol excision
-cd lean/real && lake exe cache get && lake build && lake env lean Axioms.lean            # propext, Classical.choice, Quot.sound only
+```bash
+bash lean/tower/scripts/check.sh
+```
+
+For the earlier developments, run each command separately from the repository root.
+
+```bash
+(cd lean/pg32 && lake build SedenionPG32 && LEAN_PATH=.lake/build/lib lean Axioms.lean)
+(cd lean/real && lake exe cache get && lake build && lake env lean Axioms.lean)
 ```
 
 `lean/real/Axioms.lean` audits every theorem the papers cite from the real development, including the

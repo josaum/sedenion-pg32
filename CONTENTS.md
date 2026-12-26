@@ -1,0 +1,19 @@
+# PG32 manuscript map
+
+This catalogue covers the tower formalization. The [repository overview](README.md) also lists the older papers and engineering artifacts. The organization follows the public [openai/math](https://github.com/openai/math) convention of grouping a manuscript, sources, a formalization catalogue and Comparator challenges. Family numbers are local to PG32. There is no claim of affiliation or endorsement.
+
+## 001 · Nonassociative algebra and finite geometry
+
+### [Free coordinate supports in the Cayley–Dickson tower](preprints/Free-Supports-Cayley-Dickson/FreeSupports.pdf)
+
+At each dimension $D=8\cdot2^k$, classify all nonempty free imaginary supports under the diagonal $\mathrm{GL}(3,2)$ action. The possible orbit sizes are 1, 7, 21 and 28. A parity construction proves that exactly $D/8$ free supports are necessary and sufficient to cover all imaginary axes. A partition yields a joint Gram identity with exact recombination. The real and I/Q applications concern finite linear measurements.
+
+| Item | Status |
+|---|---|
+| [Manuscript source and citation](preprints/Free-Supports-Cayley-Dickson/README.md) | Working draft for author review |
+| [Originality audit](preprints/Free-Supports-Cayley-Dickson/Originality.md) | Earlier work and provisional claims separated |
+| [Lean project](lean/tower/README.md) · [Formalization catalogue](lean/tower/formalization.yaml) | Lean 4.34.1, no package dependencies |
+| [Statement map](lean/tower/docs/001.md) · [Comparator](lean/tower/ComparatorChallenges/README.md) | Nine reference statements with no placeholders or allowed axioms |
+| [Reproduction evidence](lean/tower/evidence/README.md) | Local clean rebuild, CI replay and negative control |
+
+The [earlier closed-cell preprint](https://doi.org/10.5281/zenodo.21665205) and [Donahue's right-compatibility graph](https://github.com/0thernes/cayley-dickson-terrace-frontier/blob/7e2a03df34c91e57e4466758fc255456bfbff4af/paper/main.tex) are the key starting points. Human review of the definitions, priority and authorship is pending.

@@ -1,0 +1,9 @@
+name = "pg32-tower"
+version = "1.0.0"
+defaultTargets = ["SedenionPG32"]
+
+[[lean_lib]]
+name = "SedenionPG32"
+
+[[lean_lib]]
+name = "ComparatorChallenges"

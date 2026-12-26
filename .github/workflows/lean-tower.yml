@@ -1,0 +1,29 @@
+name: Constructive Cayley-Dickson tower
+on:
+  pull_request:
+    paths:
+      - 'lean/tower/**'
+      - '.github/workflows/lean-tower.yml'
+  push:
+    branches: [master, feat/tower-comparator-434]
+    paths:
+      - 'lean/tower/**'
+      - '.github/workflows/lean-tower.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Install verified Lean, Comparator, lean4export and landrun
+        run: |
+          bash lean/tower/scripts/install-linux.sh "$RUNNER_TEMP/pg32"
+          echo "$RUNNER_TEMP/pg32/lean/bin" >> "$GITHUB_PATH"
+          echo "$RUNNER_TEMP/pg32/bin" >> "$GITHUB_PATH"
+      - name: Replay the kernel, audit the library and test the negative control
+        run: bash lean/tower/scripts/check.sh

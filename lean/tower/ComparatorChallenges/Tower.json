@@ -1,0 +1,18 @@
+{
+  "challenge_module": "ComparatorChallenges.Tower",
+  "solution_module": "SedenionPG32.Results",
+  "theorem_names": [
+    "SedenionPG32.CD.Real.two_sided",
+    "SedenionPG32.CD.Universal.rigidity",
+    "SedenionPG32.CD.Universal.universal",
+    "SedenionPG32.CD.Sparse.Action.universal",
+    "SedenionPG32.CD.Passes.optimal",
+    "SedenionPG32.CD.Passes.joint_scale",
+    "SedenionPG32.CD.IQ.tower",
+    "SedenionPG32.CD.IQ.unit_phase",
+    "SedenionPG32.CD.RightGraph.ambient"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [],
+  "enable_nanoda": false
+}

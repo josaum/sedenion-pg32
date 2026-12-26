@@ -1,0 +1,120 @@
+{
+  "algorithm": "exact signed integers",
+  "hardware": false,
+  "witnesses": {
+    "8": [
+      1
+    ],
+    "16": [
+      1,
+      10
+    ],
+    "32": [
+      1,
+      10,
+      18,
+      25
+    ],
+    "64": [
+      1,
+      10,
+      18,
+      25,
+      34,
+      41,
+      49,
+      58
+    ],
+    "128": [
+      1,
+      10,
+      18,
+      25,
+      34,
+      41,
+      49,
+      58,
+      66,
+      73,
+      81,
+      90,
+      97,
+      106,
+      114,
+      121
+    ]
+  },
+  "tests": [
+    {
+      "dimension": 8,
+      "taps": 8,
+      "passes": 1,
+      "joint": 1532349,
+      "expected": 1532349,
+      "unit_phase": 1532349,
+      "gain_3_4": 38308725,
+      "combined_matches": true
+    },
+    {
+      "dimension": 16,
+      "taps": 8,
+      "passes": 2,
+      "joint": 6402970,
+      "expected": 6402970,
+      "unit_phase": 6402970,
+      "gain_3_4": 160074250,
+      "combined_matches": true
+    },
+    {
+      "dimension": 32,
+      "taps": 8,
+      "passes": 4,
+      "joint": 62808148,
+      "expected": 62808148,
+      "unit_phase": 62808148,
+      "gain_3_4": 1570203700,
+      "combined_matches": true
+    },
+    {
+      "dimension": 64,
+      "taps": 8,
+      "passes": 8,
+      "joint": 224936460,
+      "expected": 224936460,
+      "unit_phase": 224936460,
+      "gain_3_4": 5623411500,
+      "combined_matches": true
+    },
+    {
+      "dimension": 128,
+      "taps": 8,
+      "passes": 16,
+      "joint": 422502696,
+      "expected": 422502696,
+      "unit_phase": 422502696,
+      "gain_3_4": 10562567400,
+      "combined_matches": true
+    },
+    {
+      "dimension": 16,
+      "taps": 4096,
+      "passes": 2,
+      "joint": 8303965230,
+      "expected": 8303965230,
+      "unit_phase": 8303965230,
+      "gain_3_4": 207599130750,
+      "combined_matches": true
+    }
+  ],
+  "controls": {
+    "i_times_i": [
+      -1,
+      0
+    ],
+    "matched_input_distance": 0,
+    "untracked_phase_distance": 2,
+    "zero_divisor_sum_energy": 0,
+    "zero_divisor_joint_energy": 4,
+    "uncorrected_relative_phase_sum_energy": 4
+  }
+}
