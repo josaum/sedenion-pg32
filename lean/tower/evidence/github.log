@@ -1,21 +1,31 @@
-a73f7f7c7ff7dce6ec17f766b9e6991f68976150
-https://github.com/josaum/sedenion-pg32/actions/runs/51880955819/job/160399932918
-2026-12-26T02:00:24.4493360Z lean.tar.zst: OK
-2026-12-26T02:00:30.2428432Z bin/landrun: OK
-2026-12-26T02:00:30.2800725Z Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
-2026-12-26T02:00:39.8618202Z Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
-2026-12-26T02:00:39.8638900Z landrun version 0.2.0
-2026-12-26T02:00:40.0725482Z [landrun:warn] 2026/12/26 02:00:40 kernel supports Landlock ABI v8, so these default restrictions are not enforced: pathname UNIX socket connections (ABI v9), UDP bind/connect/send (ABI v10)
-2026-12-26T02:01:08.2116219Z [landrun:warn] 2026/12/26 02:01:07 kernel supports Landlock ABI v8, so these default restrictions are not enforced: pathname UNIX socket connections (ABI v9), UDP bind/connect/send (ABI v10)
-2026-12-26T02:01:08.2120876Z Exporting #[SedenionPG32.CD.Real.two_sided, SedenionPG32.CD.Universal.rigidity, SedenionPG32.CD.Universal.universal, SedenionPG32.CD.Sparse.Action.universal, SedenionPG32.CD.Passes.optimal, SedenionPG32.CD.Passes.joint_scale, SedenionPG32.CD.IQ.tower, SedenionPG32.CD.IQ.unit_phase, SedenionPG32.CD.RightGraph.ambient, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from ComparatorChallenges.Tower
-2026-12-26T02:01:08.2872139Z [landrun:warn] 2026/12/26 02:01:08 kernel supports Landlock ABI v8, so these default restrictions are not enforced: pathname UNIX socket connections (ABI v9), UDP bind/connect/send (ABI v10)
-2026-12-26T02:01:09.7644312Z [landrun:warn] 2026/12/26 02:01:08 kernel supports Landlock ABI v8, so these default restrictions are not enforced: pathname UNIX socket connections (ABI v9), UDP bind/connect/send (ABI v10)
-2026-12-26T02:01:19.8231059Z Exporting #[SedenionPG32.CD.Real.two_sided, SedenionPG32.CD.Universal.rigidity, SedenionPG32.CD.Universal.universal, SedenionPG32.CD.Sparse.Action.universal, SedenionPG32.CD.Passes.optimal, SedenionPG32.CD.Passes.joint_scale, SedenionPG32.CD.IQ.tower, SedenionPG32.CD.IQ.unit_phase, SedenionPG32.CD.RightGraph.ambient, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from SedenionPG32.Results
-2026-12-26T02:01:19.8236252Z Running Lean default kernel on solution.
-2026-12-26T02:01:19.8236762Z Lean default kernel accepts the solution
-2026-12-26T02:01:19.8237226Z Your solution is okay!
-2026-12-26T02:01:20.2707874Z Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
-2026-12-26T02:02:09.8506204Z Verified 63 modules, 931 declarations, 640 theorems, 0 axiom dependencies.
-2026-12-26T02:02:09.8506792Z Inventory {'abbrev': 29, 'class': 1, 'def': 230, 'inductive': 3, 'instance': 22, 'structure': 6, 'theorem': 640}
-2026-12-26T02:02:11.7504388Z Reference imports, nine targets, masks, orbits, seeds and IQ controls OK
-2026-12-26T02:02:41.3608349Z Negative control OK. Comparator rejected the proved converse on statement mismatch.
+c70a176c2bb1693df5c00e3448ad7b4dc3767e9b
+https://github.com/josaum/sedenion-pg32/actions/runs/51885593888/job/160414910370
+2026-12-26T02:43:05.3452931Z lean.tar.zst: OK
+2026-12-26T02:43:11.1371980Z bin/landrun: OK
+2026-12-26T02:43:11.1669956Z Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+2026-12-26T02:43:17.3668181Z Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+2026-12-26T02:43:17.3681381Z landrun version 0.2.0
+2026-12-26T02:43:17.5222455Z [landrun:warn] 2026/12/26 02:43:17 kernel supports Landlock ABI v8, so these default restrictions are not enforced: pathname UNIX socket connections (ABI v9), UDP bind/connect/send (ABI v10)
+2026-12-26T02:43:38.8684999Z [landrun:warn] 2026/12/26 02:43:38 kernel supports Landlock ABI v8, so these default restrictions are not enforced: pathname UNIX socket connections (ABI v9), UDP bind/connect/send (ABI v10)
+2026-12-26T02:43:38.8687017Z Exporting #[SedenionPG32.CD.Real.two_sided, SedenionPG32.CD.Universal.rigidity, SedenionPG32.CD.Universal.universal, SedenionPG32.CD.Sparse.Action.universal, SedenionPG32.CD.Passes.optimal, SedenionPG32.CD.Passes.joint_scale, SedenionPG32.CD.IQ.tower, SedenionPG32.CD.IQ.unit_phase, SedenionPG32.CD.RightGraph.ambient, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from ComparatorChallenges.Tower
+2026-12-26T02:43:38.9302647Z [landrun:warn] 2026/12/26 02:43:38 kernel supports Landlock ABI v8, so these default restrictions are not enforced: pathname UNIX socket connections (ABI v9), UDP bind/connect/send (ABI v10)
+2026-12-26T02:43:40.0358070Z [landrun:warn] 2026/12/26 02:43:39 kernel supports Landlock ABI v8, so these default restrictions are not enforced: pathname UNIX socket connections (ABI v9), UDP bind/connect/send (ABI v10)
+2026-12-26T02:43:48.0768382Z Exporting #[SedenionPG32.CD.Real.two_sided, SedenionPG32.CD.Universal.rigidity, SedenionPG32.CD.Universal.universal, SedenionPG32.CD.Sparse.Action.universal, SedenionPG32.CD.Passes.optimal, SedenionPG32.CD.Passes.joint_scale, SedenionPG32.CD.IQ.tower, SedenionPG32.CD.IQ.unit_phase, SedenionPG32.CD.RightGraph.ambient, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from SedenionPG32.Results
+2026-12-26T02:43:48.0770202Z Running Lean default kernel on solution.
+2026-12-26T02:43:48.0770623Z Lean default kernel accepts the solution
+2026-12-26T02:43:48.0770924Z Your solution is okay!
+2026-12-26T02:43:48.2329917Z [landrun:warn] 2026/12/26 02:43:48 kernel supports Landlock ABI v8, so these default restrictions are not enforced: pathname UNIX socket connections (ABI v9), UDP bind/connect/send (ABI v10)
+2026-12-26T02:43:53.7258028Z [landrun:warn] 2026/12/26 02:43:53 kernel supports Landlock ABI v8, so these default restrictions are not enforced: pathname UNIX socket connections (ABI v9), UDP bind/connect/send (ABI v10)
+2026-12-26T02:43:53.7259727Z Exporting #[SedenionPG32.CD.Adaptive.cube_law, SedenionPG32.CD.Adaptive.cycle_gap, SedenionPG32.CD.Adaptive.threshold, SedenionPG32.CD.Adaptive.exact_plan, SedenionPG32.CD.Adaptive.planned_iq, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from ComparatorChallenges.Adaptive
+2026-12-26T02:43:53.7888003Z [landrun:warn] 2026/12/26 02:43:53 kernel supports Landlock ABI v8, so these default restrictions are not enforced: pathname UNIX socket connections (ABI v9), UDP bind/connect/send (ABI v10)
+2026-12-26T02:43:54.7699782Z [landrun:warn] 2026/12/26 02:43:54 kernel supports Landlock ABI v8, so these default restrictions are not enforced: pathname UNIX socket connections (ABI v9), UDP bind/connect/send (ABI v10)
+2026-12-26T02:43:57.0161003Z Exporting #[SedenionPG32.CD.Adaptive.cube_law, SedenionPG32.CD.Adaptive.cycle_gap, SedenionPG32.CD.Adaptive.threshold, SedenionPG32.CD.Adaptive.exact_plan, SedenionPG32.CD.Adaptive.planned_iq, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from SedenionPG32.AdaptiveResults
+2026-12-26T02:43:57.0162816Z Running Lean default kernel on solution.
+2026-12-26T02:43:57.0163280Z Lean default kernel accepts the solution
+2026-12-26T02:43:57.0163563Z Your solution is okay!
+2026-12-26T02:43:57.3297255Z Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+2026-12-26T02:44:40.3696602Z Verified 72 modules, 1056 declarations, 716 theorems, 0 axiom dependencies.
+2026-12-26T02:44:40.3696919Z Inventory {'abbrev': 31, 'class': 1, 'def': 272, 'inductive': 3, 'instance': 27, 'structure': 6, 'theorem': 716}
+2026-12-26T02:44:42.9582407Z Reference imports, fourteen targets, masks, orbits, seeds, IQ and adaptive controls OK
+2026-12-26T02:45:12.0070125Z Negative control OK. Comparator rejected the proved converse on statement mismatch.
+2026-12-26T02:45:12.0070802Z Adaptive negative control OK. Comparator rejected the proved threshold converse.

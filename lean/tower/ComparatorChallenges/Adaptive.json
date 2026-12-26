@@ -1,0 +1,14 @@
+{
+  "challenge_module": "ComparatorChallenges.Adaptive",
+  "solution_module": "SedenionPG32.AdaptiveResults",
+  "theorem_names": [
+    "SedenionPG32.CD.Adaptive.cube_law",
+    "SedenionPG32.CD.Adaptive.cycle_gap",
+    "SedenionPG32.CD.Adaptive.threshold",
+    "SedenionPG32.CD.Adaptive.exact_plan",
+    "SedenionPG32.CD.Adaptive.planned_iq"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [],
+  "enable_nanoda": false
+}

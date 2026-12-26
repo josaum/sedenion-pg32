@@ -6,7 +6,7 @@ project:
   - PG32 project contributors
   license: NOASSERTION
   description: Real ambient freedom, lifted GL(3,2) actions, sparse and closed orbits, optimal coordinate
-    covers and finite real and complex measurement laws.
+    covers, packing gaps, exact adaptive plans and finite real and complex measurement laws.
 sources:
 - title: Free coordinate supports in the Cayley–Dickson tower
   id: ../../preprints/Free-Supports-Cayley-Dickson/FreeSupports.pdf
@@ -86,6 +86,31 @@ status:
   - comparator_config: ComparatorChallenges/Tower.json
     declaration: SedenionPG32.CD.RightGraph.ambient
     file: SedenionPG32/Results.lean
+    sorry_count: 0
+    axioms: []
+  - comparator_config: ComparatorChallenges/Adaptive.json
+    declaration: SedenionPG32.CD.Adaptive.cube_law
+    file: SedenionPG32/AdaptiveResults.lean
+    sorry_count: 0
+    axioms: []
+  - comparator_config: ComparatorChallenges/Adaptive.json
+    declaration: SedenionPG32.CD.Adaptive.cycle_gap
+    file: SedenionPG32/AdaptiveResults.lean
+    sorry_count: 0
+    axioms: []
+  - comparator_config: ComparatorChallenges/Adaptive.json
+    declaration: SedenionPG32.CD.Adaptive.threshold
+    file: SedenionPG32/AdaptiveResults.lean
+    sorry_count: 0
+    axioms: []
+  - comparator_config: ComparatorChallenges/Adaptive.json
+    declaration: SedenionPG32.CD.Adaptive.exact_plan
+    file: SedenionPG32/AdaptiveResults.lean
+    sorry_count: 0
+    axioms: []
+  - comparator_config: ComparatorChallenges/Adaptive.json
+    declaration: SedenionPG32.CD.Adaptive.planned_iq
+    file: SedenionPG32/AdaptiveResults.lean
     sorry_count: 0
     axioms: []
 automation:

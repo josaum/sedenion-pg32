@@ -24,15 +24,33 @@ With these tools on PATH, the individual checks run as follows.
 
 ```sh
 lake env comparator ComparatorChallenges/Tower.json
+lake env comparator ComparatorChallenges/Adaptive.json
 lake build SedenionPG32
 python3 verify.py
 python3 scripts/regression.py
+lake env lean Examples.lean
 ```
 
-- **Statement check.** Nine statements in [Tower.lean](ComparatorChallenges/Tower.lean) are checked against [Results.lean](SedenionPG32/Results.lean). The allowlist is empty. The reference proofs also have no placeholders. The lower definitions and lemmas are shared. Read the [trust boundary](ComparatorChallenges/README.md) before changing them.
-- **Source audit.** [verify.py](verify.py) rebuilds 63 modules from source in a fresh temporary directory with a restricted import path. It matches [Audit.lean](Audit.lean) to the inventory and requires a clean `#print axioms` line for each of 931 named declarations, including 640 theorems. This count excludes generated auxiliaries, the import-only root and the separate reference copies. The inventory follows the project's top-level declaration style. It is a source scan, with transitive dependencies checked by Lean.
-- **Controls.** The regression script rejects forbidden source constructs, regenerates the finite Fano witness table, checks the fixed integer results, then asks Comparator to reject a correctly proved but reversed equivalence. The expected diagnostic must match.
+- **Statement check.** Nine statements in [Tower.lean](ComparatorChallenges/Tower.lean) are checked against [Results.lean](SedenionPG32/Results.lean). Five more in [Adaptive.lean](ComparatorChallenges/Adaptive.lean) are checked against [AdaptiveResults.lean](SedenionPG32/AdaptiveResults.lean). Both allowlists are empty. The reference proofs also have no placeholders. The lower definitions and lemmas are shared. Read the [trust boundary](ComparatorChallenges/README.md) before changing them.
+- **Source audit.** [verify.py](verify.py) rebuilds 72 modules from source in a fresh temporary directory with a restricted import path. It matches [Audit.lean](Audit.lean) to the inventory and requires a clean `#print axioms` line for each of 1,056 named declarations, including 716 theorems. This count excludes generated auxiliaries, the import-only root and the separate reference copies. The inventory follows the project's top-level declaration style. It is a source scan, with transitive dependencies checked by Lean.
+- **Controls.** The regression script rejects forbidden source constructs, regenerates the finite Fano witness table, checks the fixed integer results and compares eight Lean plans with independent dynamic programming. Comparator must reject two valid proofs of reversed equivalences, one per challenge. Both diagnostics must match.
 - **Scope.** No Mathlib, user axioms, `sorry`, `native_decide` or standard axiom dependencies appear in the audited library. The audit covers this project only. The core natural numbers and integers, Lean kernel, elaboration and build tools remain part of the computing environment.
+
+## Run the exact planner
+
+[Examples.lean](Examples.lean) prints the minimum class count followed by pairs of coordinate indices and labels. To inspect the first demand with a strict gap, use this snippet after building the library.
+
+```lean
+import SedenionPG32.AdaptiveResults
+open SedenionPG32.CD SedenionPG32.CD.Adaptive
+
+#eval
+  let s := demand 0
+  let p := plan 2 s
+  (p.1, (tasks s).map (fun i => (index i, p.2 i)))
+```
+
+In dimension 32 the four classes are $\{1,17\}$, $\{2\}$, $\{10,26\}$ and $\{19,27\}$. Only three of these seven axes can be pairwise incompatible. Dropping 27 reduces the optimum to three. [AdaptiveResults.lean](SedenionPG32/AdaptiveResults.lean) proves that the planner is optimal even compared with overlapping covers and verifies the I/Q law for multipliers supported on the prescribed axes, with an unrestricted scalar. The search tries a single fresh label at each step and can still take exponential time. Its cost counts imaginary classes. A scalar-only input has cost zero and can use a scalar slot.
 
 ## Read the proofs
 

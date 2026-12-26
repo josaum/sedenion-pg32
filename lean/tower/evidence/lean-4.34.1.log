@@ -62,6 +62,44 @@ OK CDObserve
 OK CDIQGain
 OK CDRightGraph
 OK Results
+OK CDAdaptive
+OK CDCartesian
+OK CDOddCycle
+OK CDRowCount
+OK CDGap
+OK CDSearch
+OK CDPlanner
+OK CDAdaptiveIQ
+OK AdaptiveResults
+'SedenionPG32.CD.Adaptive.cube_law' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.cycle_gap' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.threshold' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.exact_plan' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.planned_iq' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.Covered' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.Packed' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.Minimum' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.Maximum' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.Tight' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.finSize' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.fz' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.selectFin' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.pigeon' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.enumerate' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.compare' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.weak' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.bands' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.small' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.hasIndex' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.encode' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.encoded' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.route' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.label' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.idle' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.localScale' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.denseScale' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.recover' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.measure' does not depend on any axioms
 'SedenionPG32.CD.star' does not depend on any axioms
 'SedenionPG32.CD.rightUnit' does not depend on any axioms
 'SedenionPG32.CD.rightMix' does not depend on any axioms
@@ -73,6 +111,17 @@ OK Results
 'SedenionPG32.CD.star_right' does not depend on any axioms
 'SedenionPG32.CD.both_sides' does not depend on any axioms
 'SedenionPG32.CD.two_sided_classification' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.Flip' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.parity' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.flips' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.attach' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.attachNZ' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.attachEq' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.attachOnto' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.antiDiag' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.edgeAnti' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.cartesian' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.octProduct' does not depend on any axioms
 'SedenionPG32.CD.Real' does not depend on any axioms
 'SedenionPG32.CD.Real.acc' does not depend on any axioms
 'SedenionPG32.CD.Real.dominates' does not depend on any axioms
@@ -294,6 +343,18 @@ OK Results
 'SedenionPG32.CD.GL.tag_zero' does not depend on any axioms
 'SedenionPG32.CD.GL.tags' does not depend on any axioms
 'SedenionPG32.CD.GL.tag_complete' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.alternating' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.alternate' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.realized' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.ceiling' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.skip' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.suppress' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.four' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.distinct' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.lower' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.gap' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.fails' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.cutoff' does not depend on any axioms
 'SedenionPG32.CD.IQ' does not depend on any axioms
 'SedenionPG32.CD.IQ.Signal' does not depend on any axioms
 'SedenionPG32.CD.IQ.Carriers' does not depend on any axioms
@@ -421,6 +482,20 @@ OK Results
 'SedenionPG32.CD.second_direction' does not depend on any axioms
 'SedenionPG32.CD.obstruction' does not depend on any axioms
 'SedenionPG32.CD.mixed_rigidity' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.Slot' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.nextSlot' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.Near' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.nearDec' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.seed' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.seedFacts' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.node' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.demand' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.member' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.nz' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.unique' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.induced' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.graph' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.demandDec' does not depend on any axioms
 'SedenionPG32.CD.Passes.select_finite' does not depend on any axioms
 'SedenionPG32.CD.Passes.ones' does not depend on any axioms
 'SedenionPG32.CD.Passes.below' does not depend on any axioms
@@ -519,6 +594,20 @@ OK Results
 'SedenionPG32.CD.Passes.separated' does not depend on any axioms
 'SedenionPG32.CD.Passes.incompatible' does not depend on any axioms
 'SedenionPG32.CD.Passes.at_most_one' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.required' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.pieceSet' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.pieceFree' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.legalCover' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.labelCover' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.trial' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.feasible' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.exhaustive' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.test' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.first' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.miss' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.selected' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.plan' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.planSpec' does not depend on any axioms
 'SedenionPG32.CD.Scalar' does not depend on any axioms
 'SedenionPG32.CD.zeroA' does not depend on any axioms
 'SedenionPG32.CD.zeroN' does not depend on any axioms
@@ -697,6 +786,51 @@ OK Results
 'SedenionPG32.CD.Symmetry.rigidity' does not depend on any axioms
 'SedenionPG32.CD.Symmetry.faithful' does not depend on any axioms
 'SedenionPG32.CD.Symmetry.orbit' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.slot' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.weight' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.fit' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.rowSize' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.flags' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.Apart' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.opposite' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.masks' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.weightEq' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.seven' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.Rows' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.rows' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.sumLe' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.uniform' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.rowInj' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.demandSize' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.Legal' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.restrict' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.inside' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.insideDec' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.scope' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.scopeDec' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.collect' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.collected' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.tasks' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.requested' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.attempt' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.source' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.found' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.paint' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.exchange' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.twice' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.limit' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.grow' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.growth' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.limited' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.normalize' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.Can' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.canDec' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.extend' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.search' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.both' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.moved' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.sound' does not depend on any axioms
+'SedenionPG32.CD.Adaptive.complete' does not depend on any axioms
 'SedenionPG32.CD.Shape' does not depend on any axioms
 'SedenionPG32.CD.Slots.mix_anti' does not depend on any axioms
 'SedenionPG32.CD.Slots.mix_square' does not depend on any axioms
@@ -993,7 +1127,8 @@ OK Results
 'SedenionPG32.CD.Sparse.sameBody' does not depend on any axioms
 'SedenionPG32.CD.Sparse.layerInj' does not depend on any axioms
 'SedenionPG32.CD.Sparse.uniqueCode' does not depend on any axioms
-Verified 63 modules, 931 declarations, 640 theorems, 0 axiom dependencies.
-Inventory {'abbrev': 29, 'class': 1, 'def': 230, 'inductive': 3, 'instance': 22, 'structure': 6, 'theorem': 640}
-Reference imports, nine targets, masks, orbits, seeds and IQ controls OK
+Verified 72 modules, 1056 declarations, 716 theorems, 0 axiom dependencies.
+Inventory {'abbrev': 31, 'class': 1, 'def': 272, 'inductive': 3, 'instance': 27, 'structure': 6, 'theorem': 716}
+Reference imports, fourteen targets, masks, orbits, seeds, IQ and adaptive controls OK
 Negative control OK. Comparator rejected the proved converse on statement mismatch.
+Adaptive negative control OK. Comparator rejected the proved threshold converse.

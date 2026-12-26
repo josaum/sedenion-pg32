@@ -10,7 +10,7 @@
 
 [Manuscript map](CONTENTS.md) · [Working paper](preprints/Free-Supports-Cayley-Dickson/FreeSupports.pdf) · [Originality audit](preprints/Free-Supports-Cayley-Dickson/Originality.md) · [Proofs and reproduction](lean/tower/README.md)
 
-The new [standalone Lean 4.34.1 project](lean/tower/) treats Cauchy reals, linear incidence rigidity, sparse orbits, optimal coordinate covers and finite real and complex measurements throughout the tower. Its [nine Comparator statements](lean/tower/docs/001.md) have an empty axiom allowlist. The [source audit](lean/tower/evidence/README.md) checks 931 declarations including 640 theorems. These results apply only to this package. It has no Mathlib dependency.
+The [standalone Lean 4.34.1 project](lean/tower/) treats Cauchy reals, linear incidence rigidity, sparse orbits, optimal coordinate covers, exact planning for prescribed supports and finite real and complex measurements throughout the tower. Its [fourteen Comparator statements](lean/tower/docs/001.md) have an empty axiom allowlist. The [source audit](lean/tower/evidence/README.md) checks 1,056 declarations including 716 theorems. These results apply only to this package. It has no Mathlib dependency.
 
 ## Earlier work
 

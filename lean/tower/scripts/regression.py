@@ -17,6 +17,8 @@ EXPECTED = [
     "RightGraph.ambient",
 ]
 
+ADAPTIVE = ["cube_law", "cycle_gap", "threshold", "exact_plan", "planned_iq"]
+
 def require(condition, msg):
     if not condition:
         raise RuntimeError(msg)
@@ -36,6 +38,17 @@ def main():
     require(re.findall(r"^import (.+)$",ref,re.M) == ["SedenionPG32.CDRightGraph"],
             "Reference imports must stop before the solution")
     require(len(re.findall(r"^theorem ",ref,re.M))==len(names), "Unexpected reference declarations")
+    extra = json.loads((C/"Adaptive.json").read_text())
+    adapt = ["SedenionPG32.CD.Adaptive." + key for key in ADAPTIVE]
+    require(extra == dict(challenge_module="ComparatorChallenges.Adaptive",
+                          solution_module="SedenionPG32.AdaptiveResults", theorem_names=adapt,
+                          definition_names=[], permitted_axioms=[], enable_nanoda=False),
+            "Unreviewed change in the adaptive contract")
+    frozen = (C/"Adaptive.lean").read_text()
+    require(re.findall(r"^import (.+)$", frozen, re.M) == ["SedenionPG32.CDAdaptiveIQ"],
+            "Adaptive reference must stop before AdaptiveResults")
+    require(re.findall(r"^theorem (\w+)", frozen, re.M) == ADAPTIVE,
+            "Unexpected adaptive reference declarations")
     for p in ROOT.rglob("*.lean"):
         if ".lake" in p.parts:
             continue
@@ -49,10 +62,11 @@ def main():
         run(sys.executable,"generate_seeds.py",cwd=d)
         hint = Path("SedenionPG32/SparseHints.lean")
         require((d/hint).read_bytes()==(ROOT/hint).read_bytes(), "Seed table changed")
-        for script, basename in [("crosscheck.py","crosscheck"),("check_iq.py","iq")]:
+        for script, basename in [("crosscheck.py","crosscheck"),("check_iq.py","iq"),
+                                 ("check_adaptive.py","adaptive")]:
             actual = json.loads(run(sys.executable,script))
             require(actual==json.loads((ROOT/"evidence"/(basename+".json")).read_text()),script)
-        print("Reference imports, nine targets, masks, orbits, seeds and IQ controls OK", flush=True)
+        print("Reference imports, fourteen targets, masks, orbits, seeds, IQ and adaptive controls OK", flush=True)
         for file in ["lakefile.toml","lake-manifest.json","lean-toolchain"]:
             shutil.copyfile(ROOT/file,d/file)
         for p in (ROOT/"SedenionPG32").glob("*.lean"):
@@ -71,5 +85,18 @@ def main():
             print(test.stdout)
             raise RuntimeError("The negative control must fail specifically on the reversed equivalence")
         print("Negative control OK. Comparator rejected the proved converse on statement mismatch.")
+        reversed_threshold = frozen.replace("Tight k ↔ k ≤ 1 := cutoff k",
+                                            "k ≤ 1 ↔ Tight k := (cutoff k).symm", 1)
+        require(reversed_threshold != frozen, "The threshold mutation did not apply")
+        (d/"ComparatorChallenges"/"Swapped.lean").write_text(reversed_threshold)
+        extra.update(challenge_module="ComparatorChallenges.Swapped", theorem_names=[adapt[2]])
+        (d/"Swapped.json").write_text(json.dumps(extra))
+        test = subprocess.run(["lake", "env", "comparator", "Swapped.json"], cwd=d,
+                              stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+        expect = "Challenge and solution theorem statement do not match: '" + adapt[2] + "'"
+        if test.returncode == 0 or expect not in test.stdout:
+            print(test.stdout)
+            raise RuntimeError("The negative control must fail specifically on the swapped threshold")
+        print("Adaptive negative control OK. Comparator rejected the proved threshold converse.")
 if __name__=="__main__":
     main()

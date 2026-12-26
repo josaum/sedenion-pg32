@@ -1,0 +1,243 @@
+{
+  "graph": {
+    "8": {
+      "vertices": 7,
+      "edges": 21
+    },
+    "16": {
+      "vertices": 14,
+      "edges": 49
+    },
+    "32": {
+      "vertices": 28,
+      "edges": 112
+    },
+    "64": {
+      "vertices": 56,
+      "edges": 252
+    },
+    "128": {
+      "vertices": 112,
+      "edges": 560
+    },
+    "256": {
+      "vertices": 224,
+      "edges": 1232
+    }
+  },
+  "induced_cycles": {
+    "32": {
+      "axes": 7,
+      "components": 1
+    },
+    "64": {
+      "axes": 14,
+      "components": 2
+    },
+    "128": {
+      "axes": 28,
+      "components": 4
+    },
+    "256": {
+      "axes": 56,
+      "components": 8
+    },
+    "512": {
+      "axes": 112,
+      "components": 16
+    }
+  },
+  "dynamic_program": [
+    {
+      "dimension": 8,
+      "domain": 7,
+      "subsets": 128,
+      "strict_gaps": 0,
+      "full": [
+        1,
+        1
+      ]
+    },
+    {
+      "dimension": 16,
+      "domain": 15,
+      "subsets": 32768,
+      "strict_gaps": 0,
+      "full": [
+        2,
+        2
+      ]
+    },
+    {
+      "dimension": 32,
+      "domain": 7,
+      "subsets": 128,
+      "strict_gaps": 1,
+      "full": [
+        4,
+        3
+      ]
+    },
+    {
+      "dimension": 64,
+      "domain": 14,
+      "subsets": 16384,
+      "strict_gaps": 255,
+      "full": [
+        8,
+        6
+      ]
+    }
+  ],
+  "lean_plans": [
+    {
+      "dimension": 8,
+      "groups": [],
+      "minimum": 0,
+      "packing": 0,
+      "iq_distance": 20124
+    },
+    {
+      "dimension": 16,
+      "groups": [],
+      "minimum": 0,
+      "packing": 0,
+      "iq_distance": 37683
+    },
+    {
+      "dimension": 16,
+      "groups": [
+        [
+          1,
+          9
+        ]
+      ],
+      "minimum": 1,
+      "packing": 1,
+      "iq_distance": 30198
+    },
+    {
+      "dimension": 16,
+      "groups": [
+        [
+          1
+        ],
+        [
+          10
+        ]
+      ],
+      "minimum": 2,
+      "packing": 2,
+      "iq_distance": 144478
+    },
+    {
+      "dimension": 16,
+      "groups": [
+        [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      ],
+      "minimum": 2,
+      "packing": 2,
+      "iq_distance": 923979
+    },
+    {
+      "dimension": 32,
+      "groups": [
+        [
+          1,
+          2
+        ],
+        [
+          10,
+          26
+        ],
+        [
+          19,
+          17
+        ]
+      ],
+      "minimum": 3,
+      "packing": 3,
+      "iq_distance": 267687
+    },
+    {
+      "dimension": 32,
+      "groups": [
+        [
+          1,
+          17
+        ],
+        [
+          2
+        ],
+        [
+          10,
+          26
+        ],
+        [
+          27,
+          19
+        ]
+      ],
+      "minimum": 4,
+      "packing": 3,
+      "iq_distance": 576825
+    },
+    {
+      "dimension": 64,
+      "groups": [
+        [
+          1,
+          17
+        ],
+        [
+          2
+        ],
+        [
+          10,
+          26
+        ],
+        [
+          27,
+          19
+        ],
+        [
+          36,
+          52
+        ],
+        [
+          37
+        ],
+        [
+          45,
+          61
+        ],
+        [
+          62,
+          54
+        ]
+      ],
+      "minimum": 8,
+      "packing": 6,
+      "iq_distance": 1644426
+    }
+  ],
+  "hardware": false
+}
