@@ -1,4 +1,4 @@
-import SedenionPG32.WireResults
+import SedenionPG32.ProbeResults
 
 #print axioms SedenionPG32.CD.Adaptive.cube_law
 #print axioms SedenionPG32.CD.Adaptive.cycle_gap
@@ -1055,6 +1055,22 @@ import SedenionPG32.WireResults
 #print axioms SedenionPG32.CD.Ratio.Separated
 #print axioms SedenionPG32.CD.Ratio.Split
 #print axioms SedenionPG32.CD.Ratio.splitCritical
+#print axioms SedenionPG32.CD.Ratio.Trigger
+#print axioms SedenionPG32.CD.Ratio.triggerDec
+#print axioms SedenionPG32.CD.Ratio.toggle
+#print axioms SedenionPG32.CD.Ratio.polarity
+#print axioms SedenionPG32.CD.Ratio.BinAt
+#print axioms SedenionPG32.CD.Ratio.binAtDec
+#print axioms SedenionPG32.CD.Ratio.Balanced
+#print axioms SedenionPG32.CD.Ratio.locate
+#print axioms SedenionPG32.CD.Ratio.quiet
+#print axioms SedenionPG32.CD.Ratio.isolate
+#print axioms SedenionPG32.CD.Ratio.balancedSwap
+#print axioms SedenionPG32.CD.Ratio.paired
+#print axioms SedenionPG32.CD.Ratio.detectSign
+#print axioms SedenionPG32.CD.Ratio.starTest
+#print axioms SedenionPG32.CD.Ratio.Silent
+#print axioms SedenionPG32.CD.Ratio.silentIff
 #print axioms SedenionPG32.CD.Level
 #print axioms SedenionPG32.CD.level
 #print axioms SedenionPG32.CD.V
@@ -1234,6 +1250,8 @@ import SedenionPG32.WireResults
 #print axioms SedenionPG32.CD.Integer.zMul
 #print axioms SedenionPG32.CD.Integer.domain
 #print axioms SedenionPG32.CD.intScalar
+#print axioms SedenionPG32.CD.Ratio.local_test
+#print axioms SedenionPG32.CD.Ratio.sign_pair
 #print axioms SedenionPG32.CD.Ratio.bounds
 #print axioms SedenionPG32.CD.Ratio.through_64
 #print axioms SedenionPG32.CD.Ratio.violation

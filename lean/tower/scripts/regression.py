@@ -25,6 +25,8 @@ SLIM = ["row_criterion", "row_density", "tailored_bound", "critical_shape", "row
 
 WIRE = ["minimal_exception", "hereditary_test", "tensor_blocks", "sign_obstruction", "indistinguishable"]
 
+PROBE = ["local_test", "sign_pair"]
+
 def require(condition, msg):
     if not condition:
         raise RuntimeError(msg)
@@ -88,6 +90,17 @@ def main():
             "Wire reference must stop before WireResults")
     require(re.findall(r"^theorem (\w+)", geometry, re.M) == WIRE,
             "Unexpected wire reference declarations")
+    probe = json.loads((C/"Probe.json").read_text())
+    probes = ["SedenionPG32.CD.Ratio." + key for key in PROBE]
+    require(probe == dict(challenge_module="ComparatorChallenges.Probe",
+                          solution_module="SedenionPG32.ProbeResults", theorem_names=probes,
+                          definition_names=[], permitted_axioms=[], enable_nanoda=False),
+            "Unreviewed change in the sign probe contract")
+    test_ref = (C/"Probe.lean").read_text()
+    require(re.findall(r"^import (.+)$", test_ref, re.M) == ["SedenionPG32.CDSignProbe"],
+            "Probe reference must stop before ProbeResults")
+    require(re.findall(r"^theorem (\w+)", test_ref, re.M) == PROBE,
+            "Unexpected probe reference declarations")
     for p in ROOT.rglob("*.lean"):
         if ".lake" in p.parts:
             continue
@@ -103,10 +116,10 @@ def main():
         require((d/hint).read_bytes()==(ROOT/hint).read_bytes(), "Seed table changed")
         for script, basename in [("crosscheck.py","crosscheck"),("check_iq.py","iq"),
                                  ("check_adaptive.py","adaptive"),("check_slim.py","slim"),
-                                 ("check_wire.py","wire")]:
+                                 ("check_wire.py","wire"),("check_probe.py","probe")]:
             actual = json.loads(run(sys.executable,script))
             require(actual==json.loads((ROOT/"evidence"/(basename+".json")).read_text()),script)
-        print("Reference imports, 40 targets, masks, orbits, seeds, IQ and adaptive controls OK", flush=True)
+        print("Reference imports, 42 targets, masks, orbits, seeds, IQ and adaptive controls OK", flush=True)
         for file in ["lakefile.toml","lake-manifest.json","lean-toolchain"]:
             shutil.copyfile(ROOT/file,d/file)
         for p in (ROOT/"SedenionPG32").glob("*.lean"):
@@ -182,5 +195,19 @@ def main():
             print(test.stdout)
             raise RuntimeError("The reversed exception must fail on statement mismatch")
         print("Wire negative control OK. Comparator rejected the reversed minimal exception.")
+        sign = test_ref.replace("Real.TwoSided P ↔ Silent P f", "Silent P f ↔ Real.TwoSided P", 1)
+        sign = sign.replace("silentIff P f", "(silentIff P f).symm", 1)
+        require(sign != test_ref, "The sign test mutation did not apply")
+        (d/"ComparatorChallenges"/"FlipProbe.lean").write_text(sign)
+        target = probes[PROBE.index("local_test")]
+        probe.update(challenge_module="ComparatorChallenges.FlipProbe", theorem_names=[target])
+        (d/"FlipProbe.json").write_text(json.dumps(probe))
+        test = subprocess.run(["lake", "env", "comparator", "FlipProbe.json"], cwd=d,
+                              stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+        expect = "Challenge and solution theorem statement do not match: '" + target + "'"
+        if test.returncode == 0 or expect not in test.stdout:
+            print(test.stdout)
+            raise RuntimeError("The reversed sign test must fail on statement mismatch")
+        print("Probe negative control OK. Comparator rejected the reversed sign test.")
 if __name__=="__main__":
     main()

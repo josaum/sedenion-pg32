@@ -42,10 +42,10 @@ def visit(name):
     visiting.remove(name)
     order.append(name)
 
-visit("WireResults")
+visit("ProbeResults")
 if set(order) != set(sources):
     raise RuntimeError(f"Unreachable modules {set(sources) - set(order)}")
-audit = "import SedenionPG32.WireResults\n\n" + "".join(f"#print axioms {n}\n" for n in checks)
+audit = "import SedenionPG32.ProbeResults\n\n" + "".join(f"#print axioms {n}\n" for n in checks)
 if (ROOT / "Audit.lean").read_text(encoding="utf-8") != audit:
     raise RuntimeError("Audit.lean does not list precisely the expected declarations")
 env = os.environ.copy()

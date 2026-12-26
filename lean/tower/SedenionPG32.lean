@@ -1,1 +1,1 @@
-import SedenionPG32.WireResults
+import SedenionPG32.ProbeResults
