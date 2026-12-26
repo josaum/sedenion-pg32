@@ -1,0 +1,101 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: PG32 — Free coordinate supports in the Cayley–Dickson tower
+  authors:
+  - PG32 project contributors
+  license: NOASSERTION
+  description: Real ambient freedom, lifted GL(3,2) actions, sparse and closed orbits, optimal coordinate
+    covers and finite real and complex measurement laws.
+sources:
+- title: Free coordinate supports in the Cayley–Dickson tower
+  id: ../../preprints/Free-Supports-Cayley-Dickson/FreeSupports.pdf
+  type: article
+  relationship: formalizes
+- title: Zero-Divisor-Free Coordinate Cells in the Cayley-Dickson Tower
+  authors:
+  - Pedro Barone Agourakis
+  - Dionisio Chiuratto Agourakis
+  id: https://doi.org/10.5281/zenodo.21665205
+  type: article
+  relationship: formalizes
+- title: Cayley–Dickson Terrace Frontier, v3.0.0
+  authors:
+  - Alexander Stephen Donahue
+  id: https://github.com/0thernes/cayley-dickson-terrace-frontier/blob/7e2a03df34c91e57e4466758fc255456bfbff4af/paper/main.tex
+  type: article
+  relationship: background
+related_formalizations:
+- id: https://github.com/josaum/sedenion-pg32/tree/0695c6140df8b6d4e9c930296b6a4d6def7246ab/lean/pg32
+  relationship: adapts
+  note: The CDZ file credits earlier integer identities. The projects compile separately.
+- id: https://github.com/0thernes/cayley-dickson-terrace-frontier/blob/7e2a03df34c91e57e4466758fc255456bfbff4af/lean/CDTerrace/HurwitzRupture.lean
+  relationship: other
+  note: The right sign condition is restated in our own index types. No import of the external code.
+classification:
+  arxiv:
+  - math.RA
+  - math.CO
+status:
+  scope: The new Lean 4.34.1 package in lean/tower only. Closed-cell results do not include the earlier
+    paper's separate equivariant-refinement problem.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+  main_results:
+  - comparator_config: ComparatorChallenges/Tower.json
+    declaration: SedenionPG32.CD.Real.two_sided
+    file: SedenionPG32/Results.lean
+    sorry_count: 0
+    axioms: []
+  - comparator_config: ComparatorChallenges/Tower.json
+    declaration: SedenionPG32.CD.Universal.rigidity
+    file: SedenionPG32/Results.lean
+    sorry_count: 0
+    axioms: []
+  - comparator_config: ComparatorChallenges/Tower.json
+    declaration: SedenionPG32.CD.Universal.universal
+    file: SedenionPG32/Results.lean
+    sorry_count: 0
+    axioms: []
+  - comparator_config: ComparatorChallenges/Tower.json
+    declaration: SedenionPG32.CD.Sparse.Action.universal
+    file: SedenionPG32/Results.lean
+    sorry_count: 0
+    axioms: []
+  - comparator_config: ComparatorChallenges/Tower.json
+    declaration: SedenionPG32.CD.Passes.optimal
+    file: SedenionPG32/Results.lean
+    sorry_count: 0
+    axioms: []
+  - comparator_config: ComparatorChallenges/Tower.json
+    declaration: SedenionPG32.CD.Passes.joint_scale
+    file: SedenionPG32/Results.lean
+    sorry_count: 0
+    axioms: []
+  - comparator_config: ComparatorChallenges/Tower.json
+    declaration: SedenionPG32.CD.IQ.tower
+    file: SedenionPG32/Results.lean
+    sorry_count: 0
+    axioms: []
+  - comparator_config: ComparatorChallenges/Tower.json
+    declaration: SedenionPG32.CD.IQ.unit_phase
+    file: SedenionPG32/Results.lean
+    sorry_count: 0
+    axioms: []
+  - comparator_config: ComparatorChallenges/Tower.json
+    declaration: SedenionPG32.CD.RightGraph.ambient
+    file: SedenionPG32/Results.lean
+    sorry_count: 0
+    axioms: []
+automation:
+  methods:
+  - method: agent
+  notes: AI-assisted port and extensions of the PG32 development. Witnesses generated in Python are
+    checked by Lean.
+review:
+  status: unchecked
+  notes: Kernel replay, statement comparison and regression checks have run. Independent human and
+    authorship review are pending.
+acknowledgements: Thanks to the authors of Lean, Lake, Comparator, lean4export and landrun. Prior
+  results and provenance are documented in the accompanying manuscript and audit.
