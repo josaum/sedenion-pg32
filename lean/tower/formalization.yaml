@@ -12,6 +12,11 @@ sources:
   id: ../../preprints/Free-Supports-Cayley-Dickson/FreeSupports.pdf
   type: article
   relationship: formalizes
+- title: Heptagon stability in the Cayley–Dickson tower
+  id: ../../preprints/Heptagon-Stability/HeptagonStability.pdf
+  type: article
+  relationship: formalizes
+  note: Theorem 1 for the tower. The two generalizations on page 5 are paper arguments.
 - title: Zero-Divisor-Free Coordinate Cells in the Cayley-Dickson Tower
   authors:
   - Pedro Barone Agourakis

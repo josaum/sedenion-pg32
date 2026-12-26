@@ -1,161 +1,200 @@
 Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
 landrun version 0.2.0
 Building ComparatorChallenges.Tower
-[landrun:warn] 2026/12/26 00:49:55 not enforced: filesystem restrictions needs ABI v1 (kernel has v0)
-[landrun:warn] 2026/12/26 00:49:55 not enforced: --rw/--rwx on a directory (rename/link across directories) needs ABI v2 (kernel has v0)
-[landrun:warn] 2026/12/26 00:49:55 Landlock is not available on this kernel: the sandbox is disabled entirely
-✔ [2/64] Built SedenionPG32.CDSigns (661ms)
+[landrun:warn] 2026/12/26 01:36:14 not enforced: filesystem restrictions needs ABI v1 (kernel has v0)
+[landrun:warn] 2026/12/26 01:36:14 not enforced: --rw/--rwx on a directory (rename/link across directories) needs ABI v2 (kernel has v0)
+[landrun:warn] 2026/12/26 01:36:14 Landlock is not available on this kernel: the sandbox is disabled entirely
+✔ [2/64] Built SedenionPG32.CDSigns (695ms)
 ✔ [3/64] Built SedenionPG32.CDOrthogonal (296ms)
-✔ [4/64] Built SedenionPG32.CDObstruction (298ms)
-✔ [5/64] Built SedenionPG32.CDCells (624ms)
-✔ [6/64] Built SedenionPG32.CDProduct (506ms)
-✔ [7/64] Built SedenionPG32.CDClassification (280ms)
-✔ [8/64] Built SedenionPG32.CDBothSides (365ms)
-✔ [9/64] Built SedenionPG32.CDMaximal (496ms)
-✔ [10/64] Built SedenionPG32.CDZ (512ms)
+✔ [4/64] Built SedenionPG32.CDObstruction (259ms)
+✔ [5/64] Built SedenionPG32.CDCells (604ms)
+✔ [6/64] Built SedenionPG32.CDProduct (407ms)
+✔ [7/64] Built SedenionPG32.CDClassification (291ms)
+✔ [8/64] Built SedenionPG32.CDBothSides (385ms)
+✔ [9/64] Built SedenionPG32.CDZ (499ms)
+✔ [10/64] Built SedenionPG32.CDMaximal (572ms)
 ✔ [11/64] Built SedenionPG32.CDShape (314ms)
-✔ [12/64] Built SedenionPG32.CDQ (431ms)
-✔ [13/64] Built SedenionPG32.CDCount (506ms)
-✔ [14/64] Built SedenionPG32.CDMetric (364ms)
-✔ [15/64] Built SedenionPG32.CDCauchy (401ms)
-✔ [16/64] Built SedenionPG32.CDComplete (248ms)
+✔ [12/64] Built SedenionPG32.CDQ (473ms)
+✔ [13/64] Built SedenionPG32.CDCount (518ms)
+✔ [14/64] Built SedenionPG32.CDMetric (297ms)
+✔ [15/64] Built SedenionPG32.CDCauchy (373ms)
+✔ [16/64] Built SedenionPG32.CDComplete (228ms)
 ✔ [17/64] Built SedenionPG32.CDRealRing (321ms)
-✔ [18/64] Built SedenionPG32.CDInverse (280ms)
-✔ [19/64] Built SedenionPG32.CDEnumeration (1.7s)
-✔ [20/64] Built SedenionPG32.CDRealProduct (404ms)
-✔ [21/64] Built SedenionPG32.CDCodes (369ms)
-✔ [22/64] Built SedenionPG32.CDRealFree (437ms)
-✔ [23/64] Built SedenionPG32.CDCensus (421ms)
-✔ [24/64] Built SedenionPG32.CDDensify (401ms)
-✔ [25/64] Built SedenionPG32.SparseSplit (409ms)
-✔ [26/64] Built SedenionPG32.CDDenseProduct (507ms)
-✔ [27/64] Built SedenionPG32.CDGL (848ms)
-✔ [28/64] Built SedenionPG32.SparseGram (413ms)
-✔ [29/64] Built SedenionPG32.CDLines (1.1s)
-✔ [30/64] Built SedenionPG32.SparseRoom (345ms)
-✔ [31/64] Built SedenionPG32.SparsePasses (340ms)
+✔ [18/64] Built SedenionPG32.CDInverse (283ms)
+✔ [19/64] Built SedenionPG32.CDEnumeration (1.6s)
+✔ [20/64] Built SedenionPG32.CDRealProduct (340ms)
+✔ [21/64] Built SedenionPG32.CDCodes (446ms)
+✔ [22/64] Built SedenionPG32.CDRealFree (434ms)
+✔ [23/64] Built SedenionPG32.CDCensus (329ms)
+✔ [24/64] Built SedenionPG32.CDDensify (369ms)
+✔ [25/64] Built SedenionPG32.SparseSplit (410ms)
+✔ [26/64] Built SedenionPG32.CDDenseProduct (420ms)
+✔ [27/64] Built SedenionPG32.CDGL (859ms)
+✔ [28/64] Built SedenionPG32.SparseGram (436ms)
+✔ [29/64] Built SedenionPG32.CDLines (935ms)
+✔ [30/64] Built SedenionPG32.SparseRoom (318ms)
+✔ [31/64] Built SedenionPG32.SparsePasses (308ms)
 ✔ [32/64] Built SedenionPG32.SparseSeed (1.3s)
-✔ [33/64] Built SedenionPG32.CDOrbits (997ms)
-✔ [34/64] Built SedenionPG32.CDRealEcho (501ms)
-✔ [35/64] Built SedenionPG32.SparseCode (589ms)
-✔ [36/64] Built SedenionPG32.CDIncidence (499ms)
-✔ [37/64] Built SedenionPG32.CDOrbitCount (740ms)
-✔ [38/64] Built SedenionPG32.SparseUnique (371ms)
-✔ [39/64] Built SedenionPG32.CDRigidity (422ms)
-✔ [40/64] Built SedenionPG32.CDDoubling (977ms)
-✔ [41/64] Built SedenionPG32.SparseCover (354ms)
-✔ [42/64] Built SedenionPG32.SparseCensus (315ms)
-✔ [43/64] Built SedenionPG32.CDOrder (4.0s)
-✔ [44/64] Built SedenionPG32.CDDistribution (449ms)
-✔ [45/64] Built SedenionPG32.SparseAction (331ms)
-✔ [46/64] Built SedenionPG32.CDMasks (9.0s)
-✔ [47/64] Built SedenionPG32.SparseHints (1.9s)
-✔ [48/64] Built SedenionPG32.SparseFano (1.4s)
-✔ [49/64] Built SedenionPG32.SparseOrbits (390ms)
-✔ [50/64] Built SedenionPG32.SparseSizes (850ms)
-✔ [51/64] Built SedenionPG32.SparseFibers (328ms)
-✔ [52/64] Built SedenionPG32.SparseTheorem (350ms)
-✔ [53/64] Built SedenionPG32.CDRealOrbits (299ms)
-✔ [54/64] Built SedenionPG32.SparseDistribution (413ms)
-✔ [55/64] Built SedenionPG32.CDUniversal (283ms)
-✔ [56/64] Built SedenionPG32.CDPassCover (491ms)
-✔ [57/64] Built SedenionPG32.CDOptimal (283ms)
-✔ [58/64] Built SedenionPG32.CDDenseGram (292ms)
-✔ [59/64] Built SedenionPG32.CDManyPass (299ms)
-✔ [60/64] Built SedenionPG32.CDIQ (325ms)
-✔ [61/64] Built SedenionPG32.CDObserve (281ms)
-✔ [62/64] Built SedenionPG32.CDIQGain (316ms)
-✔ [63/64] Built SedenionPG32.CDRightGraph (533ms)
-✔ [64/64] Built ComparatorChallenges.Tower (348ms)
+✔ [33/64] Built SedenionPG32.CDOrbits (979ms)
+✔ [34/64] Built SedenionPG32.CDRealEcho (476ms)
+✔ [35/64] Built SedenionPG32.SparseCode (471ms)
+✔ [36/64] Built SedenionPG32.CDIncidence (393ms)
+✔ [37/64] Built SedenionPG32.SparseUnique (305ms)
+✔ [38/64] Built SedenionPG32.CDOrbitCount (637ms)
+✔ [39/64] Built SedenionPG32.CDRigidity (417ms)
+✔ [40/64] Built SedenionPG32.CDDoubling (823ms)
+✔ [41/64] Built SedenionPG32.SparseCover (315ms)
+✔ [42/64] Built SedenionPG32.SparseCensus (340ms)
+✔ [43/64] Built SedenionPG32.CDOrder (5.1s)
+✔ [44/64] Built SedenionPG32.CDDistribution (478ms)
+✔ [45/64] Built SedenionPG32.SparseAction (309ms)
+✔ [46/64] Built SedenionPG32.CDMasks (9.5s)
+✔ [47/64] Built SedenionPG32.SparseHints (1.8s)
+✔ [48/64] Built SedenionPG32.SparseFano (1.3s)
+✔ [49/64] Built SedenionPG32.SparseOrbits (432ms)
+✔ [50/64] Built SedenionPG32.SparseSizes (701ms)
+✔ [51/64] Built SedenionPG32.SparseFibers (339ms)
+✔ [52/64] Built SedenionPG32.SparseTheorem (328ms)
+✔ [53/64] Built SedenionPG32.CDRealOrbits (280ms)
+✔ [54/64] Built SedenionPG32.SparseDistribution (400ms)
+✔ [55/64] Built SedenionPG32.CDUniversal (441ms)
+✔ [56/64] Built SedenionPG32.CDPassCover (328ms)
+✔ [57/64] Built SedenionPG32.CDOptimal (262ms)
+✔ [58/64] Built SedenionPG32.CDDenseGram (282ms)
+✔ [59/64] Built SedenionPG32.CDManyPass (297ms)
+✔ [60/64] Built SedenionPG32.CDIQ (311ms)
+✔ [61/64] Built SedenionPG32.CDObserve (247ms)
+✔ [62/64] Built SedenionPG32.CDIQGain (347ms)
+✔ [63/64] Built SedenionPG32.CDRightGraph (241ms)
+✔ [64/64] Built ComparatorChallenges.Tower (280ms)
 Build completed successfully (64 jobs).
-[landrun:warn] 2026/12/26 00:50:19 not enforced: filesystem restrictions needs ABI v1 (kernel has v0)
-[landrun:warn] 2026/12/26 00:50:19 not enforced: --rw/--rwx on a directory (rename/link across directories) needs ABI v2 (kernel has v0)
-[landrun:warn] 2026/12/26 00:50:19 Landlock is not available on this kernel: the sandbox is disabled entirely
+[landrun:warn] 2026/12/26 01:36:37 not enforced: filesystem restrictions needs ABI v1 (kernel has v0)
+[landrun:warn] 2026/12/26 01:36:37 not enforced: --rw/--rwx on a directory (rename/link across directories) needs ABI v2 (kernel has v0)
+[landrun:warn] 2026/12/26 01:36:37 Landlock is not available on this kernel: the sandbox is disabled entirely
 Exporting #[SedenionPG32.CD.Real.two_sided, SedenionPG32.CD.Universal.rigidity, SedenionPG32.CD.Universal.universal, SedenionPG32.CD.Sparse.Action.universal, SedenionPG32.CD.Passes.optimal, SedenionPG32.CD.Passes.joint_scale, SedenionPG32.CD.IQ.tower, SedenionPG32.CD.IQ.unit_phase, SedenionPG32.CD.RightGraph.ambient, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from ComparatorChallenges.Tower
 Building SedenionPG32.Results
-[landrun:warn] 2026/12/26 00:50:21 not enforced: filesystem restrictions needs ABI v1 (kernel has v0)
-[landrun:warn] 2026/12/26 00:50:21 not enforced: --rw/--rwx on a directory (rename/link across directories) needs ABI v2 (kernel has v0)
-[landrun:warn] 2026/12/26 00:50:21 Landlock is not available on this kernel: the sandbox is disabled entirely
-✔ [64/64] Built SedenionPG32.Results (296ms)
+[landrun:warn] 2026/12/26 01:36:39 not enforced: filesystem restrictions needs ABI v1 (kernel has v0)
+[landrun:warn] 2026/12/26 01:36:39 not enforced: --rw/--rwx on a directory (rename/link across directories) needs ABI v2 (kernel has v0)
+[landrun:warn] 2026/12/26 01:36:39 Landlock is not available on this kernel: the sandbox is disabled entirely
+✔ [64/64] Built SedenionPG32.Results (305ms)
 Build completed successfully (64 jobs).
-[landrun:warn] 2026/12/26 00:50:21 not enforced: filesystem restrictions needs ABI v1 (kernel has v0)
-[landrun:warn] 2026/12/26 00:50:21 not enforced: --rw/--rwx on a directory (rename/link across directories) needs ABI v2 (kernel has v0)
-[landrun:warn] 2026/12/26 00:50:21 Landlock is not available on this kernel: the sandbox is disabled entirely
+[landrun:warn] 2026/12/26 01:36:40 not enforced: filesystem restrictions needs ABI v1 (kernel has v0)
+[landrun:warn] 2026/12/26 01:36:40 not enforced: --rw/--rwx on a directory (rename/link across directories) needs ABI v2 (kernel has v0)
+[landrun:warn] 2026/12/26 01:36:40 Landlock is not available on this kernel: the sandbox is disabled entirely
 Exporting #[SedenionPG32.CD.Real.two_sided, SedenionPG32.CD.Universal.rigidity, SedenionPG32.CD.Universal.universal, SedenionPG32.CD.Sparse.Action.universal, SedenionPG32.CD.Passes.optimal, SedenionPG32.CD.Passes.joint_scale, SedenionPG32.CD.IQ.tower, SedenionPG32.CD.IQ.unit_phase, SedenionPG32.CD.RightGraph.ambient, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from SedenionPG32.Results
 Running Lean default kernel on solution.
 Lean default kernel accepts the solution
 Your solution is okay!
 Building ComparatorChallenges.Adaptive
-[landrun:warn] 2026/12/26 00:50:33 not enforced: filesystem restrictions needs ABI v1 (kernel has v0)
-[landrun:warn] 2026/12/26 00:50:33 not enforced: --rw/--rwx on a directory (rename/link across directories) needs ABI v2 (kernel has v0)
-[landrun:warn] 2026/12/26 00:50:33 Landlock is not available on this kernel: the sandbox is disabled entirely
-✔ [65/73] Built SedenionPG32.CDAdaptive (484ms)
-✔ [66/73] Built SedenionPG32.CDCartesian (419ms)
-✔ [67/73] Built SedenionPG32.CDOddCycle (1.6s)
-✔ [68/73] Built SedenionPG32.CDRowCount (874ms)
-✔ [69/73] Built SedenionPG32.CDGap (300ms)
-✔ [70/73] Built SedenionPG32.CDSearch (439ms)
-✔ [71/73] Built SedenionPG32.CDPlanner (475ms)
-✔ [72/73] Built SedenionPG32.CDAdaptiveIQ (1.4s)
-✔ [73/73] Built ComparatorChallenges.Adaptive (273ms)
+[landrun:warn] 2026/12/26 01:36:51 not enforced: filesystem restrictions needs ABI v1 (kernel has v0)
+[landrun:warn] 2026/12/26 01:36:51 not enforced: --rw/--rwx on a directory (rename/link across directories) needs ABI v2 (kernel has v0)
+[landrun:warn] 2026/12/26 01:36:51 Landlock is not available on this kernel: the sandbox is disabled entirely
+✔ [65/73] Built SedenionPG32.CDAdaptive (308ms)
+✔ [66/73] Built SedenionPG32.CDCartesian (352ms)
+✔ [67/73] Built SedenionPG32.CDOddCycle (1.5s)
+✔ [68/73] Built SedenionPG32.CDRowCount (777ms)
+✔ [69/73] Built SedenionPG32.CDGap (267ms)
+✔ [70/73] Built SedenionPG32.CDSearch (382ms)
+✔ [71/73] Built SedenionPG32.CDPlanner (418ms)
+✔ [72/73] Built SedenionPG32.CDAdaptiveIQ (1.5s)
+✔ [73/73] Built ComparatorChallenges.Adaptive (280ms)
 Build completed successfully (73 jobs).
-[landrun:warn] 2026/12/26 00:50:39 not enforced: filesystem restrictions needs ABI v1 (kernel has v0)
-[landrun:warn] 2026/12/26 00:50:39 not enforced: --rw/--rwx on a directory (rename/link across directories) needs ABI v2 (kernel has v0)
-[landrun:warn] 2026/12/26 00:50:39 Landlock is not available on this kernel: the sandbox is disabled entirely
+[landrun:warn] 2026/12/26 01:36:57 not enforced: filesystem restrictions needs ABI v1 (kernel has v0)
+[landrun:warn] 2026/12/26 01:36:57 not enforced: --rw/--rwx on a directory (rename/link across directories) needs ABI v2 (kernel has v0)
+[landrun:warn] 2026/12/26 01:36:57 Landlock is not available on this kernel: the sandbox is disabled entirely
 Exporting #[SedenionPG32.CD.Adaptive.cube_law, SedenionPG32.CD.Adaptive.cycle_gap, SedenionPG32.CD.Adaptive.threshold, SedenionPG32.CD.Adaptive.exact_plan, SedenionPG32.CD.Adaptive.planned_iq, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from ComparatorChallenges.Adaptive
 Building SedenionPG32.AdaptiveResults
-[landrun:warn] 2026/12/26 00:50:41 not enforced: filesystem restrictions needs ABI v1 (kernel has v0)
-[landrun:warn] 2026/12/26 00:50:41 not enforced: --rw/--rwx on a directory (rename/link across directories) needs ABI v2 (kernel has v0)
-[landrun:warn] 2026/12/26 00:50:41 Landlock is not available on this kernel: the sandbox is disabled entirely
-✔ [73/73] Built SedenionPG32.AdaptiveResults (295ms)
+[landrun:warn] 2026/12/26 01:36:58 not enforced: filesystem restrictions needs ABI v1 (kernel has v0)
+[landrun:warn] 2026/12/26 01:36:58 not enforced: --rw/--rwx on a directory (rename/link across directories) needs ABI v2 (kernel has v0)
+[landrun:warn] 2026/12/26 01:36:58 Landlock is not available on this kernel: the sandbox is disabled entirely
+✔ [73/73] Built SedenionPG32.AdaptiveResults (230ms)
 Build completed successfully (73 jobs).
-[landrun:warn] 2026/12/26 00:50:41 not enforced: filesystem restrictions needs ABI v1 (kernel has v0)
-[landrun:warn] 2026/12/26 00:50:41 not enforced: --rw/--rwx on a directory (rename/link across directories) needs ABI v2 (kernel has v0)
-[landrun:warn] 2026/12/26 00:50:41 Landlock is not available on this kernel: the sandbox is disabled entirely
+[landrun:warn] 2026/12/26 01:36:58 not enforced: filesystem restrictions needs ABI v1 (kernel has v0)
+[landrun:warn] 2026/12/26 01:36:58 not enforced: --rw/--rwx on a directory (rename/link across directories) needs ABI v2 (kernel has v0)
+[landrun:warn] 2026/12/26 01:36:58 Landlock is not available on this kernel: the sandbox is disabled entirely
 Exporting #[SedenionPG32.CD.Adaptive.cube_law, SedenionPG32.CD.Adaptive.cycle_gap, SedenionPG32.CD.Adaptive.threshold, SedenionPG32.CD.Adaptive.exact_plan, SedenionPG32.CD.Adaptive.planned_iq, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from SedenionPG32.AdaptiveResults
 Running Lean default kernel on solution.
 Lean default kernel accepts the solution
 Your solution is okay!
 Building ComparatorChallenges.Ratio
-[landrun:warn] 2026/12/26 00:50:45 not enforced: filesystem restrictions needs ABI v1 (kernel has v0)
-[landrun:warn] 2026/12/26 00:50:45 not enforced: --rw/--rwx on a directory (rename/link across directories) needs ABI v2 (kernel has v0)
-[landrun:warn] 2026/12/26 00:50:45 Landlock is not available on this kernel: the sandbox is disabled entirely
-✔ [74/92] Built SedenionPG32.CDTree (516ms)
-✔ [75/92] Built SedenionPG32.CDSlices (294ms)
-✔ [76/92] Built SedenionPG32.CDFanoBound (413ms)
-✔ [77/92] Built SedenionPG32.CDThresholds (472ms)
-✔ [78/92] Built SedenionPG32.CDPacking (307ms)
-✔ [79/92] Built SedenionPG32.CDBridge (423ms)
-✔ [80/92] Built SedenionPG32.CDSmall (306ms)
-✔ [81/92] Built SedenionPG32.CDLowRatio (279ms)
-✔ [82/92] Built SedenionPG32.CDMeet (309ms)
-✔ [83/92] Built SedenionPG32.CDWing (330ms)
-✔ [84/92] Built SedenionPG32.CDRobust (281ms)
-✔ [85/92] Built SedenionPG32.CDSixtyFour (278ms)
-✔ [86/92] Built SedenionPG32.CDAdditive (486ms)
-✔ [87/92] Built SedenionPG32.CDAmplify (337ms)
-✔ [88/92] Built SedenionPG32.CDSchema (287ms)
-✔ [89/92] Built SedenionPG32.CDShannon (700ms)
-✔ [90/92] Built SedenionPG32.CDCutGame (974ms)
-✔ [91/92] Built SedenionPG32.CDCredit (311ms)
-✔ [92/92] Built ComparatorChallenges.Ratio (412ms)
+[landrun:warn] 2026/12/26 01:37:02 not enforced: filesystem restrictions needs ABI v1 (kernel has v0)
+[landrun:warn] 2026/12/26 01:37:02 not enforced: --rw/--rwx on a directory (rename/link across directories) needs ABI v2 (kernel has v0)
+[landrun:warn] 2026/12/26 01:37:02 Landlock is not available on this kernel: the sandbox is disabled entirely
+✔ [74/92] Built SedenionPG32.CDTree (329ms)
+✔ [75/92] Built SedenionPG32.CDSlices (326ms)
+✔ [76/92] Built SedenionPG32.CDFanoBound (542ms)
+✔ [77/92] Built SedenionPG32.CDThresholds (445ms)
+✔ [78/92] Built SedenionPG32.CDPacking (308ms)
+✔ [79/92] Built SedenionPG32.CDBridge (357ms)
+✔ [80/92] Built SedenionPG32.CDSmall (283ms)
+✔ [81/92] Built SedenionPG32.CDLowRatio (396ms)
+✔ [82/92] Built SedenionPG32.CDMeet (276ms)
+✔ [83/92] Built SedenionPG32.CDWing (294ms)
+✔ [84/92] Built SedenionPG32.CDRobust (278ms)
+✔ [85/92] Built SedenionPG32.CDSixtyFour (273ms)
+✔ [86/92] Built SedenionPG32.CDAdditive (287ms)
+✔ [87/92] Built SedenionPG32.CDAmplify (308ms)
+✔ [88/92] Built SedenionPG32.CDSchema (281ms)
+✔ [89/92] Built SedenionPG32.CDShannon (515ms)
+✔ [90/92] Built SedenionPG32.CDCutGame (751ms)
+✔ [91/92] Built SedenionPG32.CDCredit (256ms)
+✔ [92/92] Built ComparatorChallenges.Ratio (260ms)
 Build completed successfully (92 jobs).
-[landrun:warn] 2026/12/26 00:50:53 not enforced: filesystem restrictions needs ABI v1 (kernel has v0)
-[landrun:warn] 2026/12/26 00:50:53 not enforced: --rw/--rwx on a directory (rename/link across directories) needs ABI v2 (kernel has v0)
-[landrun:warn] 2026/12/26 00:50:53 Landlock is not available on this kernel: the sandbox is disabled entirely
+[landrun:warn] 2026/12/26 01:37:09 not enforced: filesystem restrictions needs ABI v1 (kernel has v0)
+[landrun:warn] 2026/12/26 01:37:09 not enforced: --rw/--rwx on a directory (rename/link across directories) needs ABI v2 (kernel has v0)
+[landrun:warn] 2026/12/26 01:37:09 Landlock is not available on this kernel: the sandbox is disabled entirely
 Exporting #[SedenionPG32.CD.Ratio.bounds, SedenionPG32.CD.Ratio.through_64, SedenionPG32.CD.Ratio.violation, SedenionPG32.CD.Ratio.intervals, SedenionPG32.CD.Ratio.replication, SedenionPG32.CD.Ratio.constant_iff, SedenionPG32.CD.Ratio.asymptotic_iff, SedenionPG32.CD.Ratio.strong_square, SedenionPG32.CD.Ratio.fractional, SedenionPG32.CD.Ratio.fano_game, SedenionPG32.CD.Ratio.violation_budget, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from ComparatorChallenges.Ratio
 Building SedenionPG32.RatioResults
-[landrun:warn] 2026/12/26 00:50:54 not enforced: filesystem restrictions needs ABI v1 (kernel has v0)
-[landrun:warn] 2026/12/26 00:50:54 not enforced: --rw/--rwx on a directory (rename/link across directories) needs ABI v2 (kernel has v0)
-[landrun:warn] 2026/12/26 00:50:54 Landlock is not available on this kernel: the sandbox is disabled entirely
-✔ [92/92] Built SedenionPG32.RatioResults (284ms)
+[landrun:warn] 2026/12/26 01:37:10 not enforced: filesystem restrictions needs ABI v1 (kernel has v0)
+[landrun:warn] 2026/12/26 01:37:10 not enforced: --rw/--rwx on a directory (rename/link across directories) needs ABI v2 (kernel has v0)
+[landrun:warn] 2026/12/26 01:37:10 Landlock is not available on this kernel: the sandbox is disabled entirely
+✔ [92/92] Built SedenionPG32.RatioResults (271ms)
 Build completed successfully (92 jobs).
-[landrun:warn] 2026/12/26 00:50:55 not enforced: filesystem restrictions needs ABI v1 (kernel has v0)
-[landrun:warn] 2026/12/26 00:50:55 not enforced: --rw/--rwx on a directory (rename/link across directories) needs ABI v2 (kernel has v0)
-[landrun:warn] 2026/12/26 00:50:55 Landlock is not available on this kernel: the sandbox is disabled entirely
+[landrun:warn] 2026/12/26 01:37:11 not enforced: filesystem restrictions needs ABI v1 (kernel has v0)
+[landrun:warn] 2026/12/26 01:37:11 not enforced: --rw/--rwx on a directory (rename/link across directories) needs ABI v2 (kernel has v0)
+[landrun:warn] 2026/12/26 01:37:11 Landlock is not available on this kernel: the sandbox is disabled entirely
 Exporting #[SedenionPG32.CD.Ratio.bounds, SedenionPG32.CD.Ratio.through_64, SedenionPG32.CD.Ratio.violation, SedenionPG32.CD.Ratio.intervals, SedenionPG32.CD.Ratio.replication, SedenionPG32.CD.Ratio.constant_iff, SedenionPG32.CD.Ratio.asymptotic_iff, SedenionPG32.CD.Ratio.strong_square, SedenionPG32.CD.Ratio.fractional, SedenionPG32.CD.Ratio.fano_game, SedenionPG32.CD.Ratio.violation_budget, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from SedenionPG32.RatioResults
 Running Lean default kernel on solution.
 Lean default kernel accepts the solution
 Your solution is okay!
-✔ [93/94] Built SedenionPG32 (314ms)
-Build completed successfully (94 jobs).
+Building ComparatorChallenges.Slim
+[landrun:warn] 2026/12/26 01:37:16 not enforced: filesystem restrictions needs ABI v1 (kernel has v0)
+[landrun:warn] 2026/12/26 01:37:16 not enforced: --rw/--rwx on a directory (rename/link across directories) needs ABI v2 (kernel has v0)
+[landrun:warn] 2026/12/26 01:37:16 Landlock is not available on this kernel: the sandbox is disabled entirely
+✔ [93/109] Built SedenionPG32.CDExpose (346ms)
+✔ [94/109] Built SedenionPG32.CDTransfer (281ms)
+✔ [95/109] Built SedenionPG32.CDShort (369ms)
+✔ [96/109] Built SedenionPG32.CDCore (269ms)
+✔ [97/109] Built SedenionPG32.CDTwoRows (366ms)
+✔ [98/109] Built SedenionPG32.CDDensity (413ms)
+✔ [99/109] Built SedenionPG32.CDDeck (2.5s)
+✔ [100/109] Built SedenionPG32.CDFocus (11s)
+✔ [101/109] Built SedenionPG32.CDNarrow (326ms)
+✔ [102/109] Built SedenionPG32.CDPentagon (401ms)
+✔ [103/109] Built SedenionPG32.CDHeptagon (789ms)
+✔ [104/109] Built SedenionPG32.CDLayers (309ms)
+✔ [105/109] Built SedenionPG32.CDDetect (325ms)
+✔ [106/109] Built SedenionPG32.CDCopies (288ms)
+✔ [107/109] Built SedenionPG32.CDStability (261ms)
+✔ [108/109] Built SedenionPG32.CDSharpRows (451ms)
+✔ [109/109] Built ComparatorChallenges.Slim (239ms)
+Build completed successfully (109 jobs).
+[landrun:warn] 2026/12/26 01:37:36 not enforced: filesystem restrictions needs ABI v1 (kernel has v0)
+[landrun:warn] 2026/12/26 01:37:36 not enforced: --rw/--rwx on a directory (rename/link across directories) needs ABI v2 (kernel has v0)
+[landrun:warn] 2026/12/26 01:37:36 Landlock is not available on this kernel: the sandbox is disabled entirely
+Exporting #[SedenionPG32.CD.Ratio.row_criterion, SedenionPG32.CD.Ratio.row_density, SedenionPG32.CD.Ratio.tailored_bound, SedenionPG32.CD.Ratio.critical_shape, SedenionPG32.CD.Ratio.row_ratio, SedenionPG32.CD.Ratio.row_stability, SedenionPG32.CD.Ratio.row_excess, SedenionPG32.CD.Ratio.equality_iff, SedenionPG32.CD.Ratio.attained, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from ComparatorChallenges.Slim
+Building SedenionPG32.SlimResults
+[landrun:warn] 2026/12/26 01:37:37 not enforced: filesystem restrictions needs ABI v1 (kernel has v0)
+[landrun:warn] 2026/12/26 01:37:37 not enforced: --rw/--rwx on a directory (rename/link across directories) needs ABI v2 (kernel has v0)
+[landrun:warn] 2026/12/26 01:37:37 Landlock is not available on this kernel: the sandbox is disabled entirely
+✔ [109/109] Built SedenionPG32.SlimResults (259ms)
+Build completed successfully (109 jobs).
+[landrun:warn] 2026/12/26 01:37:37 not enforced: filesystem restrictions needs ABI v1 (kernel has v0)
+[landrun:warn] 2026/12/26 01:37:37 not enforced: --rw/--rwx on a directory (rename/link across directories) needs ABI v2 (kernel has v0)
+[landrun:warn] 2026/12/26 01:37:37 Landlock is not available on this kernel: the sandbox is disabled entirely
+Exporting #[SedenionPG32.CD.Ratio.row_criterion, SedenionPG32.CD.Ratio.row_density, SedenionPG32.CD.Ratio.tailored_bound, SedenionPG32.CD.Ratio.critical_shape, SedenionPG32.CD.Ratio.row_ratio, SedenionPG32.CD.Ratio.row_stability, SedenionPG32.CD.Ratio.row_excess, SedenionPG32.CD.Ratio.equality_iff, SedenionPG32.CD.Ratio.attained, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from SedenionPG32.SlimResults
+Running Lean default kernel on solution.
+Lean default kernel accepts the solution
+Your solution is okay!
+✔ [110/111] Built SedenionPG32 (255ms)
+Build completed successfully (111 jobs).

@@ -90,6 +90,23 @@ OK CDShannon
 OK CDCutGame
 OK CDCredit
 OK RatioResults
+OK CDExpose
+OK CDTransfer
+OK CDShort
+OK CDCore
+OK CDTwoRows
+OK CDDensity
+OK CDDeck
+OK CDFocus
+OK CDNarrow
+OK CDPentagon
+OK CDHeptagon
+OK CDLayers
+OK CDDetect
+OK CDCopies
+OK CDStability
+OK CDSharpRows
+OK SlimResults
 'SedenionPG32.CD.Adaptive.cube_law' does not depend on any axioms
 'SedenionPG32.CD.Adaptive.cycle_gap' does not depend on any axioms
 'SedenionPG32.CD.Adaptive.threshold' does not depend on any axioms
@@ -269,6 +286,20 @@ OK RatioResults
 'SedenionPG32.CD.Real.limit' does not depend on any axioms
 'SedenionPG32.CD.Real.complete' does not depend on any axioms
 'SedenionPG32.CD.Real.unique_limit' does not depend on any axioms
+'SedenionPG32.CD.Ratio.Copies' does not depend on any axioms
+'SedenionPG32.CD.Ratio.copiesSub' does not depend on any axioms
+'SedenionPG32.CD.Ratio.noCopies' does not depend on any axioms
+'SedenionPG32.CD.Ratio.oneCopy' does not depend on any axioms
+'SedenionPG32.CD.Ratio.joinCopies' does not depend on any axioms
+'SedenionPG32.CD.Ratio.gridSize' does not depend on any axioms
+'SedenionPG32.CD.Ratio.chooseFour' does not depend on any axioms
+'SedenionPG32.CD.Ratio.copiesLower' does not depend on any axioms
+'SedenionPG32.CD.Ratio.separatedPack' does not depend on any axioms
+'SedenionPG32.CD.Ratio.Core' does not depend on any axioms
+'SedenionPG32.CD.Ratio.Bound' does not depend on any axioms
+'SedenionPG32.CD.Ratio.boundJoin' does not depend on any axioms
+'SedenionPG32.CD.Ratio.coreInduction' does not depend on any axioms
+'SedenionPG32.CD.Ratio.coreBound' does not depend on any axioms
 'SedenionPG32.CD.depth' does not depend on any axioms
 'SedenionPG32.CD.index' does not depend on any axioms
 'SedenionPG32.CD.bound' does not depend on any axioms
@@ -302,6 +333,22 @@ OK RatioResults
 'SedenionPG32.CD.Ratio.cutAt' does not depend on any axioms
 'SedenionPG32.CD.Ratio.fanoDeck' does not depend on any axioms
 'SedenionPG32.CD.Ratio.minimaxHit' does not depend on any axioms
+'SedenionPG32.CD.Ratio.move' does not depend on any axioms
+'SedenionPG32.CD.Ratio.relabel' does not depend on any axioms
+'SedenionPG32.CD.Ratio.stencil' does not depend on any axioms
+'SedenionPG32.CD.Ratio.deck' does not depend on any axioms
+'SedenionPG32.CD.Ratio.pay' does not depend on any axioms
+'SedenionPG32.CD.Ratio.payLe' does not depend on any axioms
+'SedenionPG32.CD.Ratio.payAdd' does not depend on any axioms
+'SedenionPG32.CD.Ratio.payConst' does not depend on any axioms
+'SedenionPG32.CD.Ratio.reward' does not depend on any axioms
+'SedenionPG32.CD.Ratio.ActualPair' does not depend on any axioms
+'SedenionPG32.CD.Ratio.pairDec' does not depend on any axioms
+'SedenionPG32.CD.Ratio.separated17' does not depend on any axioms
+'SedenionPG32.CD.Ratio.separated21' does not depend on any axioms
+'SedenionPG32.CD.Ratio.rewardBound' does not depend on any axioms
+'SedenionPG32.CD.Ratio.paid' does not depend on any axioms
+'SedenionPG32.CD.Ratio.paidBound' does not depend on any axioms
 'SedenionPG32.CD.Real.energy' does not depend on any axioms
 'SedenionPG32.CD.Real.subVec' does not depend on any axioms
 'SedenionPG32.CD.Real.dot_congr' does not depend on any axioms
@@ -344,6 +391,18 @@ OK RatioResults
 'SedenionPG32.CD.Real.null_iff' does not depend on any axioms
 'SedenionPG32.CD.Real.fill' does not depend on any axioms
 'SedenionPG32.CD.Real.expansion' does not depend on any axioms
+'SedenionPG32.CD.Ratio.twoRowsVotes' does not depend on any axioms
+'SedenionPG32.CD.Ratio.twoRowsDensity' does not depend on any axioms
+'SedenionPG32.CD.Ratio.coreDeficit' does not depend on any axioms
+'SedenionPG32.CD.Ratio.denseCore' does not depend on any axioms
+'SedenionPG32.CD.Ratio.byVotes' does not depend on any axioms
+'SedenionPG32.CD.Ratio.twoRowsRatio' does not depend on any axioms
+'SedenionPG32.CD.Ratio.otherNeighbor' does not depend on any axioms
+'SedenionPG32.CD.Ratio.pairRemainder' does not depend on any axioms
+'SedenionPG32.CD.Ratio.coreSeven' does not depend on any axioms
+'SedenionPG32.CD.Ratio.criticalWitness' does not depend on any axioms
+'SedenionPG32.CD.Ratio.stability' does not depend on any axioms
+'SedenionPG32.CD.Ratio.detection' does not depend on any axioms
 'SedenionPG32.CD.GL.Slice' does not depend on any axioms
 'SedenionPG32.CD.GL.sum_slice' does not depend on any axioms
 'SedenionPG32.CD.GL.tail' does not depend on any axioms
@@ -391,6 +450,29 @@ OK RatioResults
 'SedenionPG32.CD.base_exhaustive' does not depend on any axioms
 'SedenionPG32.CD.include_zero' does not depend on any axioms
 'SedenionPG32.CD.encode_base' does not depend on any axioms
+'SedenionPG32.CD.Ratio.Plain' does not depend on any axioms
+'SedenionPG32.CD.Ratio.TriangleFree' does not depend on any axioms
+'SedenionPG32.CD.Ratio.Plain.sub' does not depend on any axioms
+'SedenionPG32.CD.Ratio.TriangleFree.sub' does not depend on any axioms
+'SedenionPG32.CD.Ratio.uniteCover' does not depend on any axioms
+'SedenionPG32.CD.Ratio.oneClass' does not depend on any axioms
+'SedenionPG32.CD.Ratio.pairClass' does not depend on any axioms
+'SedenionPG32.CD.Ratio.cost' does not depend on any axioms
+'SedenionPG32.CD.Ratio.leastCost' does not depend on any axioms
+'SedenionPG32.CD.Ratio.costMono' does not depend on any axioms
+'SedenionPG32.CD.Ratio.addAxis' does not depend on any axioms
+'SedenionPG32.CD.Ratio.addPair' does not depend on any axioms
+'SedenionPG32.CD.Ratio.omitLabel' does not depend on any axioms
+'SedenionPG32.CD.Ratio.Single' does not depend on any axioms
+'SedenionPG32.CD.Ratio.Double' does not depend on any axioms
+'SedenionPG32.CD.Ratio.singleDec' does not depend on any axioms
+'SedenionPG32.CD.Ratio.doubleDec' does not depend on any axioms
+'SedenionPG32.CD.Ratio.Single.mem' does not depend on any axioms
+'SedenionPG32.CD.Ratio.Double.flip' does not depend on any axioms
+'SedenionPG32.CD.Ratio.Double.exposed' does not depend on any axioms
+'SedenionPG32.CD.Ratio.Double.far' does not depend on any axioms
+'SedenionPG32.CD.Ratio.Double.distinct' does not depend on any axioms
+'SedenionPG32.CD.Ratio.peel' does not depend on any axioms
 'SedenionPG32.CD.Ratio.activeIff' does not depend on any axioms
 'SedenionPG32.CD.Ratio.bitEq' does not depend on any axioms
 'SedenionPG32.CD.Ratio.widthEq' does not depend on any axioms
@@ -412,6 +494,10 @@ OK RatioResults
 'SedenionPG32.CD.Ratio.manyDec' does not depend on any axioms
 'SedenionPG32.CD.Ratio.votes' does not depend on any axioms
 'SedenionPG32.CD.Ratio.pairVotes' does not depend on any axioms
+'SedenionPG32.CD.Ratio.payOne' does not depend on any axioms
+'SedenionPG32.CD.Ratio.deckStep' does not depend on any axioms
+'SedenionPG32.CD.Ratio.payBase' does not depend on any axioms
+'SedenionPG32.CD.Ratio.focus' does not depend on any axioms
 'SedenionPG32.CD.A' does not depend on any axioms
 'SedenionPG32.CD.GL' does not depend on any axioms
 'SedenionPG32.CD.GL.unit' does not depend on any axioms
@@ -450,6 +536,15 @@ OK RatioResults
 'SedenionPG32.CD.Adaptive.gap' does not depend on any axioms
 'SedenionPG32.CD.Adaptive.fails' does not depend on any axioms
 'SedenionPG32.CD.Adaptive.cutoff' does not depend on any axioms
+'SedenionPG32.CD.Ratio.SevenCycle' does not depend on any axioms
+'SedenionPG32.CD.Ratio.liftSeven' does not depend on any axioms
+'SedenionPG32.CD.Ratio.WalkSeven' does not depend on any axioms
+'SedenionPG32.CD.Ratio.walkSevenDec' does not depend on any axioms
+'SedenionPG32.CD.Ratio.detour' does not depend on any axioms
+'SedenionPG32.CD.Ratio.twinFree' does not depend on any axioms
+'SedenionPG32.CD.Ratio.inducedSeven' does not depend on any axioms
+'SedenionPG32.CD.Ratio.slotList' does not depend on any axioms
+'SedenionPG32.CD.Ratio.walkInduced' does not depend on any axioms
 'SedenionPG32.CD.IQ' does not depend on any axioms
 'SedenionPG32.CD.IQ.Signal' does not depend on any axioms
 'SedenionPG32.CD.IQ.Carriers' does not depend on any axioms
@@ -501,6 +596,14 @@ OK RatioResults
 'SedenionPG32.CD.Real.reciprocal_rat' does not depend on any axioms
 'SedenionPG32.CD.Real.reciprocal_near' does not depend on any axioms
 'SedenionPG32.CD.Real.invert' does not depend on any axioms
+'SedenionPG32.CD.Ratio.countSplit' does not depend on any axioms
+'SedenionPG32.CD.Ratio.layer2' does not depend on any axioms
+'SedenionPG32.CD.Ratio.layer3' does not depend on any axioms
+'SedenionPG32.CD.Ratio.l2Dec' does not depend on any axioms
+'SedenionPG32.CD.Ratio.l3Dec' does not depend on any axioms
+'SedenionPG32.CD.Ratio.l2Free' does not depend on any axioms
+'SedenionPG32.CD.Ratio.l3Free' does not depend on any axioms
+'SedenionPG32.CD.Ratio.smallLayer' does not depend on any axioms
 'SedenionPG32.CD.IsLine' does not depend on any axioms
 'SedenionPG32.CD.line_low' does not depend on any axioms
 'SedenionPG32.CD.old_line' does not depend on any axioms
@@ -589,6 +692,11 @@ OK RatioResults
 'SedenionPG32.CD.Q.product_large' does not depend on any axioms
 'SedenionPG32.CD.Q.near_bound' does not depend on any axioms
 'SedenionPG32.CD.Q.finite_bound' does not depend on any axioms
+'SedenionPG32.CD.Ratio.sharpCount' does not depend on any axioms
+'SedenionPG32.CD.Ratio.narrowCost' does not depend on any axioms
+'SedenionPG32.CD.Ratio.smallPeak' does not depend on any axioms
+'SedenionPG32.CD.Ratio.smallValues' does not depend on any axioms
+'SedenionPG32.CD.Ratio.narrowCore' does not depend on any axioms
 'SedenionPG32.CD.Real.energy_pos' does not depend on any axioms
 'SedenionPG32.CD.Real.extract' does not depend on any axioms
 'SedenionPG32.CD.Real.energy_zero' does not depend on any axioms
@@ -730,6 +838,13 @@ OK RatioResults
 'SedenionPG32.CD.Passes.separated' does not depend on any axioms
 'SedenionPG32.CD.Passes.incompatible' does not depend on any axioms
 'SedenionPG32.CD.Passes.at_most_one' does not depend on any axioms
+'SedenionPG32.CD.Ratio.NoFive' does not depend on any axioms
+'SedenionPG32.CD.Ratio.turnBack' does not depend on any axioms
+'SedenionPG32.CD.Ratio.turnLo' does not depend on any axioms
+'SedenionPG32.CD.Ratio.turnHi' does not depend on any axioms
+'SedenionPG32.CD.Ratio.bridgeLo' does not depend on any axioms
+'SedenionPG32.CD.Ratio.bridgeHi' does not depend on any axioms
+'SedenionPG32.CD.Ratio.twoRowsFive' does not depend on any axioms
 'SedenionPG32.CD.Adaptive.required' does not depend on any axioms
 'SedenionPG32.CD.Adaptive.pieceSet' does not depend on any axioms
 'SedenionPG32.CD.Adaptive.pieceFree' does not depend on any axioms
@@ -998,6 +1113,27 @@ OK RatioResults
 'SedenionPG32.CD.Slots.norm_identity' does not depend on any axioms
 'SedenionPG32.CD.Slots.star_right_mix' does not depend on any axioms
 'SedenionPG32.CD.Slots.star_right' does not depend on any axioms
+'SedenionPG32.CD.Ratio.atLabel' does not depend on any axioms
+'SedenionPG32.CD.Ratio.row' does not depend on any axioms
+'SedenionPG32.CD.Ratio.rowDec' does not depend on any axioms
+'SedenionPG32.CD.Ratio.rowTest' does not depend on any axioms
+'SedenionPG32.CD.Ratio.pattern7' does not depend on any axioms
+'SedenionPG32.CD.Ratio.patternDec' does not depend on any axioms
+'SedenionPG32.CD.Ratio.thinPattern' does not depend on any axioms
+'SedenionPG32.CD.Ratio.sectionAt' does not depend on any axioms
+'SedenionPG32.CD.Ratio.sectionDec' does not depend on any axioms
+'SedenionPG32.CD.Ratio.sections' does not depend on any axioms
+'SedenionPG32.CD.Ratio.demandThin' does not depend on any axioms
+'SedenionPG32.CD.Ratio.thinSharp' does not depend on any axioms
+'SedenionPG32.CD.Ratio.countSub' does not depend on any axioms
+'SedenionPG32.CD.Ratio.countStrict' does not depend on any axioms
+'SedenionPG32.CD.Ratio.oneLess' does not depend on any axioms
+'SedenionPG32.CD.Ratio.noPoint' does not depend on any axioms
+'SedenionPG32.CD.Ratio.exposeOne' does not depend on any axioms
+'SedenionPG32.CD.Ratio.exposeTwo' does not depend on any axioms
+'SedenionPG32.CD.Ratio.Separated' does not depend on any axioms
+'SedenionPG32.CD.Ratio.Split' does not depend on any axioms
+'SedenionPG32.CD.Ratio.splitCritical' does not depend on any axioms
 'SedenionPG32.CD.Level' does not depend on any axioms
 'SedenionPG32.CD.level' does not depend on any axioms
 'SedenionPG32.CD.V' does not depend on any axioms
@@ -1053,6 +1189,13 @@ OK RatioResults
 'SedenionPG32.CD.Ratio.few' does not depend on any axioms
 'SedenionPG32.CD.Ratio.augment' does not depend on any axioms
 'SedenionPG32.CD.Ratio.threeFour' does not depend on any axioms
+'SedenionPG32.CD.Ratio.Certificate' does not depend on any axioms
+'SedenionPG32.CD.Ratio.combineCert' does not depend on any axioms
+'SedenionPG32.CD.Ratio.localCert' does not depend on any axioms
+'SedenionPG32.CD.Ratio.certify' does not depend on any axioms
+'SedenionPG32.CD.Ratio.quantify' does not depend on any axioms
+'SedenionPG32.CD.Ratio.fullCharge' does not depend on any axioms
+'SedenionPG32.CD.Ratio.exactCases' does not depend on any axioms
 'SedenionPG32.CD.Ratio.singles' does not depend on any axioms
 'SedenionPG32.CD.Ratio.countOne' does not depend on any axioms
 'SedenionPG32.CD.Ratio.average' does not depend on any axioms
@@ -1061,6 +1204,11 @@ OK RatioResults
 'SedenionPG32.CD.Ratio.limit' does not depend on any axioms
 'SedenionPG32.CD.Ratio.threshold' does not depend on any axioms
 'SedenionPG32.CD.Ratio.twice' does not depend on any axioms
+'SedenionPG32.CD.Ratio.singleInRest' does not depend on any axioms
+'SedenionPG32.CD.Ratio.reduceTwo' does not depend on any axioms
+'SedenionPG32.CD.Ratio.shiftBack' does not depend on any axioms
+'SedenionPG32.CD.Ratio.transfer' does not depend on any axioms
+'SedenionPG32.CD.Ratio.neighbor' does not depend on any axioms
 'SedenionPG32.CD.Ratio.left' does not depend on any axioms
 'SedenionPG32.CD.Ratio.right' does not depend on any axioms
 'SedenionPG32.CD.Ratio.leftDec' does not depend on any axioms
@@ -1075,6 +1223,14 @@ OK RatioResults
 'SedenionPG32.CD.Ratio.cancel' does not depend on any axioms
 'SedenionPG32.CD.Ratio.joinCover' does not depend on any axioms
 'SedenionPG32.CD.Ratio.treeCover' does not depend on any axioms
+'SedenionPG32.CD.Ratio.TwoRows' does not depend on any axioms
+'SedenionPG32.CD.Ratio.twoRowsSub' does not depend on any axioms
+'SedenionPG32.CD.Ratio.twoRowsPlain' does not depend on any axioms
+'SedenionPG32.CD.Ratio.atMostTwo' does not depend on any axioms
+'SedenionPG32.CD.Ratio.crossLo' does not depend on any axioms
+'SedenionPG32.CD.Ratio.crossHi' does not depend on any axioms
+'SedenionPG32.CD.Ratio.twoRowsGraph' does not depend on any axioms
+'SedenionPG32.CD.Ratio.twoRowsSize' does not depend on any axioms
 'SedenionPG32.CD.ℝ' does not depend on any axioms
 'SedenionPG32.CD.Universal.Support' does not depend on any axioms
 'SedenionPG32.CD.Universal.FreeCell' does not depend on any axioms
@@ -1166,6 +1322,15 @@ OK RatioResults
 'SedenionPG32.CD.IQ.tower' does not depend on any axioms
 'SedenionPG32.CD.IQ.unit_phase' does not depend on any axioms
 'SedenionPG32.CD.RightGraph.ambient' does not depend on any axioms
+'SedenionPG32.CD.Ratio.row_criterion' does not depend on any axioms
+'SedenionPG32.CD.Ratio.row_density' does not depend on any axioms
+'SedenionPG32.CD.Ratio.tailored_bound' does not depend on any axioms
+'SedenionPG32.CD.Ratio.critical_shape' does not depend on any axioms
+'SedenionPG32.CD.Ratio.row_ratio' does not depend on any axioms
+'SedenionPG32.CD.Ratio.row_stability' does not depend on any axioms
+'SedenionPG32.CD.Ratio.row_excess' does not depend on any axioms
+'SedenionPG32.CD.Ratio.equality_iff' does not depend on any axioms
+'SedenionPG32.CD.Ratio.attained' does not depend on any axioms
 'SedenionPG32.CD.Sparse.Action.Pred' does not depend on any axioms
 'SedenionPG32.CD.Sparse.Action.Sends' does not depend on any axioms
 'SedenionPG32.CD.Sparse.Action.Orbit' does not depend on any axioms
@@ -1356,9 +1521,10 @@ OK RatioResults
 'SedenionPG32.CD.Sparse.sameBody' does not depend on any axioms
 'SedenionPG32.CD.Sparse.layerInj' does not depend on any axioms
 'SedenionPG32.CD.Sparse.uniqueCode' does not depend on any axioms
-Verified 91 modules, 1266 declarations, 860 theorems, 0 axiom dependencies.
-Inventory {'abbrev': 31, 'class': 1, 'def': 323, 'inductive': 3, 'instance': 42, 'structure': 6, 'theorem': 860}
-Reference imports, 25 targets, masks, orbits, seeds, IQ and adaptive controls OK
+Verified 108 modules, 1414 declarations, 970 theorems, 0 axiom dependencies.
+Inventory {'abbrev': 31, 'class': 1, 'def': 352, 'inductive': 3, 'instance': 51, 'structure': 6, 'theorem': 970}
+Reference imports, 34 targets, masks, orbits, seeds, IQ and adaptive controls OK
 Negative control OK. Comparator rejected the proved converse on statement mismatch.
 Adaptive negative control OK. Comparator rejected the proved threshold converse.
 Ratio negative control OK. Comparator rejected the reversed sublinear criterion.
+Slim negative control OK. Comparator rejected the reversed equality criterion.

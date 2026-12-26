@@ -1,0 +1,21 @@
+# Originality screen · Heptagon stability
+
+26 December 2026. This is a focused comparison for [note 003](HeptagonStability.pdf). It complements the [algebra and orbit review](../Free-Supports-Cayley-Dickson/Originality.md). No priority, authorship or publication claim is made.
+
+## Assessment
+
+The strongest claim for review is **quantitative stability with a simultaneous induced union**. In each induced subgraph of the two-label class, some $r$ disjoint heptagons with no cross edges certify $10\theta-13\alpha\le r\le\alpha/3$. Equality in $3\theta\le4\alpha$ occurs precisely when such an induced union accounts for all of $\alpha$. The four-thirds bound on its own is less distinctive. An elementary random cut and a critical-graph reduction also explain it with unrestricted palette size when the list length is still at most two.
+
+| Ingredient | Earlier evidence | Claim boundary |
+|---|---|---|
+| Critical complements and the order bound $N\ge2c-1$ | [Stehlík (2003)](https://doi.org/10.1016/S0095-8956(03)00069-8), [Gyárfás, Sebő and Trotignon (2012)](https://doi.org/10.1016/j.jctb.2012.06.001), Propositions 3.11–3.13 | Gallai's inequality and its matching interpretation are classical. The tower code constructs a deletion and separation proof for its own predicates. The additive gap $\theta-\alpha$ studied in that literature differs from the excess $10\theta-13\alpha$. |
+| Partial list coloring | [Albertson, Grossman and Haas (2000)](https://doi.org/10.1016/S0012-365X(99)00315-5) and [Voigt (2000)](https://doi.org/10.1017/S0963548300004259) | The classical bipartite guarantee $1-2^{-t}$ gives three quarters for uniform lists of length two. It already explains a four-thirds bound in that uniform case via a row cover. Mixed one- and two-element lists, integral matching costs and the simultaneous witness require more argument. |
+| Cartesian products and odd holes | [Ravindra and Parthasarathy (1977)](https://www.sciencedirect.com/science/article/pii/0012365X77900565) and the earlier PG32 [cycle construction](../../lean/tower/SedenionPG32/CDOddCycle.lean) | The cycle, its elementary optima, the product viewpoint and the alternating copies predate this note. An induced cycle alone is insufficient for equality. |
+| Color cuts | [Linear-Time MaxCut in Multigraphs Parameterized Above the Poljak–Turzík Bound](https://doi.org/10.1007/s00453-025-01306-y) and classical random-side averaging | The generic cut argument is elementary. The 11 masks give a short kernel-checkable certificate conditioned on a demanded pair. No uniqueness, minimality or priority of this binary array is claimed. |
+| Cayley–Dickson graph | [Donahue's sign graph](https://github.com/0thernes/cayley-dickson-terrace-frontier/blob/7e2a03df34c91e57e4466758fc255456bfbff4af/lean/CDTerrace/HurwitzRupture.lean), [earlier PG32 review](../Free-Supports-Cayley-Dickson/Originality.md) | This note starts from the established tower adjacency law. Its stability mechanism depends only on bipartite row adjacency and short lists. Avoid claiming that the inequality is specific to nonassociative multiplication. |
+
+## What was searched
+
+Targeted searches combined Cayley–Dickson compatibility, anticommutation, clique covers, packing, hypercubes, Cartesian products, partial list coloring of bipartite graphs, critical complements, triangle-free chromatic gap, odd girth seven, matching, independence, maximum cuts, $4/3$ and induced unions of seven-cycles. The comparison uses accessible paper text, abstracts, DOI records and the project sources. Several journal records supplied only abstracts. None of the inspected items stated the complete simultaneous certificate with these coefficients and this equality criterion. Other terminology or a stronger general theorem could subsume the result.
+
+The mathematical claims on page 5 deserve a separate search in the language of list assignments and matching. They have paper proofs only. The Lean statements concern the tower domain on page 1. An independent referee should check the conventions for covered axes, the role of excluded internal generators, the witness injection across distinct cycles and the mapping to partial list coloring. Independent review of authorship and the use of AI is pending.

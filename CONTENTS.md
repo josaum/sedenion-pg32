@@ -25,3 +25,11 @@ The [earlier closed-cell preprint](https://doi.org/10.5281/zenodo.21665205) and 
 The sharp bound $3\theta\le4\alpha$ holds through 64D. The tower admits exact parity replication, so a uniform sublinear error would imply the exact inequality in every dimension. The note gives necessary conditions on violations, a finite minimax certificate for the Fano cuts and a separate calculation for the strong square of the seven-cycle.
 
 [Eleven additional statements](lean/tower/SedenionPG32/RatioResults.lean) · [Reference](lean/tower/ComparatorChallenges/Ratio.lean) · [Verification record](lean/tower/evidence/README.md)
+
+## 003 · Stability and equality
+
+### [Heptagon stability in the Cayley–Dickson tower](preprints/Heptagon-Stability/HeptagonStability.pdf)
+
+At every stage, when each row uses at most two labels from $1,\ldots,7$ and no zero label, there is an induced union of $r$ disjoint seven-cycles with $3r\le\alpha$ and $10\theta\le13\alpha+r$. Equality in $3\theta\le4\alpha$ is equivalent to the existence of such an induced union with $\alpha=3r$.
+
+[Nine targets](lean/tower/SedenionPG32/SlimResults.lean) · [Reference](lean/tower/ComparatorChallenges/Slim.lean) · [Proof map](lean/tower/docs/003.md) · [Source and originality review](preprints/Heptagon-Stability/)
